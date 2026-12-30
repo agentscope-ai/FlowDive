@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowdive-latency-probe"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[project.entry-points."vllm.endpoint_plugins"]
+flowdive_timing = "fd_timing:Timing"
+
+[tool.setuptools]
+py-modules = ["fd_timing", "fd_controls"]

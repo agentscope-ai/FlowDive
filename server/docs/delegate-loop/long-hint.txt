@@ -1,0 +1,2 @@
+front 391.92 click:320,360
+front 509.148 delegate:读取 materials/quotes.csv，按含税总价排名三家供应商，不计运费，列出最低价及各家与最低价的差额，输出中文采购简报。

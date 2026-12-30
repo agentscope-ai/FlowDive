@@ -1,0 +1,18 @@
+{
+  "model": "qwen3.8-max",
+  "provider_first_ms": 56188.35,
+  "provider_done_ms": 59431.27,
+  "sent_ms": 1617.74,
+  "first_ms": 57146.54,
+  "done_ms": 59438.76,
+  "deltas": 54,
+  "input_tokens": 420,
+  "output_tokens": 2813,
+  "echoed_effort": "xhigh",
+  "reasoning_tokens": 2599,
+  "cutoff": "T0063",
+  "arrival_ms": 1823.99,
+  "input_chars": 269,
+  "output_chars": 302,
+  "missing": []
+}

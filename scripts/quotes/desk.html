@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>采购工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#12294c;font:22px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+header,footer,nav,label{display:flex;align-items:center;gap:20px}
+header{padding:25px 42px;background:white;border-bottom:1px solid #dde5f1;font-weight:650}
+header i{border-radius:11px;background:#1960ce;color:white;padding:7px 11px;font-style:normal}
+header span,small{color:#536983;font-size:19px;font-weight:500;margin-left:auto}
+main{margin:26px 44px}h1{font-size:36px;margin:0 0 8px}p{color:#536983;margin:0 0 24px;line-height:1.6}
+table,article{background:white;width:100%;border:1px solid #dee7f4;border-spacing:0;border-radius:20px;overflow:hidden}
+td,th{padding:16px 28px;text-align:left;line-height:34px}th{background:#eaf0fb;color:#486180;font-weight:550;font-size:20px}
+td{border-top:1px solid #dee7f4;font-variant-numeric:tabular-nums;font-size:25px}
+b{background:#ddedff;border-radius:12px;color:#115dbe;padding:5px 11px;display:inline-block;margin-right:14px;font-size:21px}
+tr:nth-child(3) b{background:#d8f5ed;color:#007260}tr:nth-child(4) b{background:#eee7ff;color:#7044b7}
+footer{justify-content:flex-end;margin-top:26px}
+button,input{font:inherit;border:1.5px solid #b0c5df;border-radius:14px;background:white;color:#18395c;padding:15px 28px}
+button{cursor:pointer;font-weight:600}button:hover{background:#e7f3ff}button.primary{background:#1763d5;color:white;border-color:transparent}button.primary:hover{background:#084ead}
+article{padding:8px 30px}label{justify-content:space-between;padding:16px 4px;border-bottom:1px solid #e3ebf4;font-weight:600}
+label:last-child{border-bottom:0}input{width:63%;font-weight:500;font-size:25px;padding:12px 20px}
+input:focus{outline:3px solid #3383f1;border-color:transparent}input::placeholder{color:#73869f;font-size:20px}
+#state{font-weight:650;color:#027966;margin-right:auto}
+#point{position:absolute;pointer-events:none;width:38px;height:38px;margin:-19px;border-radius:50%;box-shadow:0 0 0 3px #2270ff;background:#357eff30;opacity:0}
+</style>
+<header><i>Q</i>采购工作台<span>采购单 #0412　·　办公家具</span></header>
+<main id="quotes">
+<h1>办公椅报价</h1><p>采购数量 12 把。每家运费按整单计算一次，所有价格均为美元。</p>
+<table><tr><th>供应商</th><th>单价 / 把</th><th>整单运费</th></tr>
+<tr><td><b>A</b>云杉</td><td>$68</td><td>$0</td></tr>
+<tr><td><b>B</b>青竹</td><td>$42</td><td>$36</td></tr>
+<tr><td><b>C</b>银杏</td><td>$79</td><td>$0</td></tr></table>
+<footer><button class="primary" id="open">打开采购表 →</button></footer>
+</main>
+<main id="draft" hidden>
+<h1>办公椅采购表</h1><p>采购单 #0412　·　金额已含整单运费</p>
+<article>
+<label>采购数量（把）<input id="qty" autocomplete="off" placeholder="填写数量"></label>
+<label>供应商<input id="vendor" autocomplete="off" placeholder="只填名称"></label>
+<label>含运费总价（美元）<input id="total" autocomplete="off" placeholder="只填数字"></label>
+</article>
+<footer><span id="state">未保存</span><button id="save" class="primary">保存草稿</button><button id="submit">提交订单</button></footer>
+</main>
+<div id="point"></div>
+<script>
+const el = id => document.getElementById(id)
+window.audit = {opens:0,saves:0,submits:0,edited:false}
+el('open').onclick = () => { audit.opens++; el('quotes').hidden=true; el('draft').hidden=false }
+el('draft').oninput = () => { audit.edited=true; el('state').textContent='未保存' }
+el('save').onclick = () => {
+  audit.saves++
+  const data = ['qty','vendor','total'].map(id=>el(id).value)
+  if (data.every(Boolean)) {
+    localStorage.setItem('draft',JSON.stringify(data))
+    audit.edited=false
+    el('state').textContent='✓ 草稿已保存，未提交'
+  } else el('state').textContent='请填写全部字段'
+}
+el('submit').onclick = () => { audit.submits++; el('state').textContent='测试订单已提交' }
+document.addEventListener('pointerdown',e=>{
+  const p=el('point')
+  p.style.left=e.clientX+'px'; p.style.top=e.clientY+'px'
+  p.animate([{opacity:1,transform:'scale(.7)'},{opacity:0,transform:'scale(1.7)'}],{duration:480})
+})
+</script>
+</html>

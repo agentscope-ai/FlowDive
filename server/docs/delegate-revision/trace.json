@@ -1,0 +1,57 @@
+{
+  "ref": "FD-92FBFF",
+  "task": "D7",
+  "arrivals": [
+    {
+      "revision": 1,
+      "amount": 11074,
+      "at_ms": 49631.66,
+      "accepted": false,
+      "writer": {
+        "model": "qwen3.8-max",
+        "provider_first_ms": 47566.62,
+        "provider_done_ms": 49522.12,
+        "sent_ms": 1323.1,
+        "first_ms": 48261.8,
+        "done_ms": 49537.08,
+        "deltas": 32,
+        "input_tokens": 404,
+        "output_tokens": 2086,
+        "echoed_effort": "xhigh",
+        "reasoning_tokens": 1955
+      }
+    },
+    {
+      "revision": 2,
+      "amount": 11300,
+      "at_ms": 135878.97,
+      "accepted": true,
+      "writer": {
+        "model": "qwen3.8-max",
+        "provider_first_ms": 133774.32,
+        "provider_done_ms": 135802.36,
+        "sent_ms": 3779.5,
+        "first_ms": 135796.0,
+        "done_ms": 135809.36,
+        "deltas": 33,
+        "input_tokens": 441,
+        "output_tokens": 5707,
+        "echoed_effort": "xhigh",
+        "reasoning_tokens": 5575
+      }
+    }
+  ],
+  "writes": [
+    {
+      "revision": 2,
+      "amount": 11300,
+      "at_ms": 136113.61
+    }
+  ],
+  "changed_ms": 3118.28,
+  "revoked_ms": 3118.44,
+  "old_wait_ended_ms": 3236.72,
+  "cell": "11300",
+  "finished_ms": 136113.76,
+  "active": 0
+}

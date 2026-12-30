@@ -1,0 +1,17 @@
+name: Feature request
+description: Describe a task FlowDive could handle better.
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Use a short example with fictional data. Leave out private screenshots, recordings and logs.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What would a good result look like?
+      description: Include when the assistant should stop or ask you to take over.
+    validations:
+      required: true

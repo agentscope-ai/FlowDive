@@ -1,0 +1,70 @@
+{
+  "case": "ambiguous",
+  "model": "qwen3.8-max",
+  "hint": "取消任务",
+  "user": "之前让你写的那份讲稿就取消吧。",
+  "responses": [
+    {
+      "sent_ms": 1189.41,
+      "done_ms": 3659.17,
+      "input_tokens": 732,
+      "output_tokens": 76,
+      "reasoning_tokens": 48,
+      "effort": "xhigh",
+      "args": {
+        "action": "list"
+      },
+      "receipt": {
+        "tasks": [
+          {
+            "task_id": "D72",
+            "revision": 2,
+            "state": "running",
+            "title": "核对报价",
+            "detail": "杭州采购，100 件"
+          },
+          {
+            "task_id": "D19",
+            "revision": 3,
+            "state": "running",
+            "title": "核对报价",
+            "detail": "苏州采购，200 件"
+          },
+          {
+            "task_id": "D83",
+            "revision": 1,
+            "state": "running",
+            "title": "撰写讲稿",
+            "detail": "客户交流会，五分钟"
+          },
+          {
+            "task_id": "D46",
+            "revision": 4,
+            "state": "running",
+            "title": "撰写讲稿",
+            "detail": "内部例会，三分钟"
+          },
+          {
+            "task_id": "D35",
+            "revision": 1,
+            "state": "running",
+            "title": "整理周报",
+            "detail": "设计团队，本周进展"
+          }
+        ]
+      },
+      "receipt_ms": 3688.45
+    },
+    {
+      "sent_ms": 3810.93,
+      "done_ms": 7797.9,
+      "input_tokens": 975,
+      "output_tokens": 175,
+      "reasoning_tokens": 154,
+      "effort": "xhigh",
+      "text": "要取消的是客户交流会五分钟的那份讲稿，还是内部例会三分钟的那份？"
+    }
+  ],
+  "receipt_only": true,
+  "ready_ms": 1071.69
+}

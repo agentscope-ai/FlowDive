@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="422" viewBox="0 0 916 422"
+     role="img" aria-labelledby="title desc">
+  <title id="title">A frame can be reused inside one scope</title>
+  <desc id="desc">Registration allows a matching image reference in the same session and scope. A cache miss can trigger one retry using the authorized original. Only a completed chat can produce a command.</desc>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ink: #192e49; --dim: #455f7b; --line: #bfcede; --wire: #6b8099;
+      --blue: #225abc; --green: #067366; --orange: #a04b0e; --purple: #7052b6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #eef4ff; --dim: #b2c7de; --line: #425970; --wire: #8ca5c1;
+        --blue: #8abaff; --green: #61dfc5; --orange: #ffbc80; --purple: #c1acff;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+    .code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace }
+    path, line { stroke-linecap: round; stroke-linejoin: round }
+    @media (prefers-reduced-motion: no-preference) {
+      path[stroke-width="2.1"] { animation: transfer 3s ease-in-out infinite }
+      path[stroke="var(--green)"] { animation-delay: 1s }
+    }
+    @keyframes transfer { 0%, 65%, 100% { transform: translateX(0) } 32% { transform: translateX(5px) } }
+  </style>
+    <text x="22" y="36" font-size="26" font-weight="710" fill="var(--ink)">From screenshot to command</text>
+    <text x="894" y="33" class="code" letter-spacing="1" text-anchor="end" font-size="15" font-weight="650" fill="var(--dim)">ONE SESSION   /   ONE SCOPE</text>
+    <rect x="24" y="62" width="242" height="193" rx="18" fill="var(--blue)" fill-opacity=".052" stroke="var(--blue)" stroke-width="1.4"/>
+    <path d="M-16 -12H16V8H-16Z M0 8V14 M-9 14H9" fill="none" stroke="var(--blue)" stroke-width="2.35" transform="translate(59 98)"/>
+    <text x="239" y="104" class="code" text-anchor="end" font-size="17" font-weight="590" fill="var(--blue)">01</text>
+    <text x="42" y="148" font-size="23" font-weight="690" fill="var(--blue)">Observe</text>
+    <text x="42" y="187" font-size="18" font-weight="485" fill="var(--ink)">Optionally prefetch.</text>
+    <text x="42" y="216" font-size="18" font-weight="485" fill="var(--ink)">Get the frame ID.</text>
+    <rect x="337" y="62" width="242" height="193" rx="18" fill="var(--green)" fill-opacity=".052" stroke="var(--green)" stroke-width="1.4"/>
+    <path d="M0 -14 16 -6 0 2 -16 -6Z M-16 1 0 9 16 1 M-16 8 0 16 16 8" fill="none" stroke="var(--green)" stroke-width="2.35" transform="translate(372 98)"/>
+    <text x="552" y="104" class="code" text-anchor="end" font-size="17" font-weight="590" fill="var(--green)">02</text>
+    <text x="355" y="148" font-size="23" font-weight="690" fill="var(--green)">Generate</text>
+    <text x="355" y="187" font-size="18" font-weight="485" fill="var(--ink)">Send current history.</text>
+    <text x="355" y="216" font-size="18" font-weight="485" fill="var(--ink)">Attach a frame or ID.</text>
+    <rect x="650" y="62" width="242" height="193" rx="18" fill="var(--purple)" fill-opacity=".052" stroke="var(--purple)" stroke-width="1.4"/>
+    <path d="M-11 0 -4 7 11 -9" fill="none" stroke="var(--purple)" stroke-width="2.35" transform="translate(685 98)"/>
+    <text x="865" y="104" class="code" text-anchor="end" font-size="17" font-weight="590" fill="var(--purple)">03</text>
+    <text x="668" y="148" font-size="23" font-weight="690" fill="var(--purple)">Validate</text>
+    <text x="668" y="187" font-size="18" font-weight="485" fill="var(--ink)">Read the full stream.</text>
+    <text x="668" y="216" font-size="18" font-weight="485" fill="var(--ink)">Parse one command.</text>
+    <path d="M273 156 L327 156 m-7 -7 l7 7 l-7 7" fill="none" stroke="var(--blue)" stroke-width="2.1"/>
+    <path d="M587 156 L640 156 m-7 -7 l7 7 l-7 7" fill="none" stroke="var(--green)" stroke-width="2.1"/>
+    <path d="M458 256v30" fill="none" stroke="var(--orange)" stroke-width="2"/>
+    <circle cx="458" cy="286" r="4" fill="var(--orange)" fill-opacity="1"/>
+    <rect x="23" y="287" width="870" height="113" rx="18" fill="var(--orange)" fill-opacity=".08"/>
+    <text x="45" y="323" class="code" font-size="18" font-weight="640" fill="var(--orange)">409   frame_missing</text>
+    <text x="45" y="355" font-size="18" font-weight="520" fill="var(--ink)">If the scope is still active, retry once with the original image data and a new request ID.</text>
+    <text x="45" y="383" font-size="17" font-weight="510" fill="var(--dim)">Revoking a scope removes its image references. A new share gets a new scope.</text>
+</svg>

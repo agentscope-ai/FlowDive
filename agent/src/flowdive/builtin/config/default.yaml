@@ -1,0 +1,79 @@
+language: ${FLOWDIVE_LANGUAGE:-zh}
+workspace:
+  root: ${FLOWDIVE_HOME:-~/.flowdive}
+service:
+  mcp:
+    enabled: false
+
+components:
+  inference:
+    default:
+      backend: bailian
+      settings: &bailian
+        base_url: ${FLOWDIVE_INFERENCE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+        api_key: ${DASHSCOPE_API_KEY:-}
+  speech:
+    default:
+      backend: local_speech
+      settings:
+        silence_ms: 300
+  session:
+    default:
+      backend: local_session
+  foreground:
+    default:
+      backend: desktop
+      settings:
+        max_steps: 40
+        burst_steps: 12
+        context_window: 1000000
+        compact_percent: 40
+        wait_percent: 90
+  background:
+    default:
+      backend: codex_background
+      refs:
+        delegate: delegate
+        compact: compact
+      settings:
+        concurrency: 10
+  codex_app_server:
+    default:
+      backend: sdk
+      settings:
+        <<: *bailian
+        auth_mode: api_key
+        config_overrides:
+          - model_context_window=1000000
+          - model_auto_compact_token_limit=600000
+  agent_wrapper:
+    delegate:
+      backend: codex
+      settings:
+        effort: xhigh
+        ephemeral: true
+        native_tools: true
+        sandbox: full-access
+        job_tools: [read_material, manage]
+    compact:
+      backend: codex
+      settings:
+        effort: xhigh
+        isolated: true
+        sandbox: read-only
+        job_tools: [read_material]
+
+jobs:
+  history:
+    steps:
+      - backend: history_step
+  manage:
+    expose: false
+    description: List other active tasks. Update or cancel only an explicit target with the observed revision.
+    steps:
+      - backend: manage_step
+  read_material:
+    expose: false
+    description: Read history.md or one of its linked materials using the exact relative path.
+    steps:
+      - backend: read_material_step

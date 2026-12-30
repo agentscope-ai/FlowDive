@@ -1,0 +1,16 @@
+{
+  "model": "qwen3.8-max",
+  "provider_first_ms": 43190.81,
+  "provider_done_ms": 45017.76,
+  "sent_ms": 5858.84,
+  "first_ms": 44033.21,
+  "done_ms": 45025.46,
+  "deltas": 35,
+  "input_tokens": 448,
+  "output_tokens": 1749,
+  "echoed_effort": "xhigh",
+  "reasoning_tokens": 1611,
+  "read_ms": 4570.83,
+  "published_ms": 45128.56,
+  "ref": "FD-C85F48"
+}

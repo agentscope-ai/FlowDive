@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible problem with a synthetic example.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security or privacy issue, follow SECURITY.md and keep details private.
+        Remove personal paths, credentials, screen content, audio, transcripts and raw logs.
+  - type: input
+    id: version
+    attributes:
+      label: Environment
+      description: Include the commit, OS, Python version and affected feature.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use made-up data and a disposable document.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What did you expect, and what happened?
+      description: Mention any unexpected desktop action and whether stopping worked.
+    validations:
+      required: true

@@ -1,0 +1,5 @@
+trial,first_pcm_ms,voice_to_cut_ms,queued_ms,sentences_started,packets,rejected
+0,427.622,85.371,921.678,1,6,0
+1,490.811,84.018,864.651,1,5,0
+2,463.096,85.214,844.406,1,5,0
+3,445.339,81.183,949.865,1,6,0

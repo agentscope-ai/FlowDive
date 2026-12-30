@@ -1,0 +1,26 @@
+.DS_Store
+.idea/
+.env
+.env.*
+!.env.example
+.venv/
+.build/
+.swiftpm/
+DerivedData/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+.flowdive/
+/logs/
+
+# Publish only the reviewed ReMe demo and its preview.
+/docs/demo/*
+!/docs/demo/*.md
+!/docs/demo/reme-flowdive.mp4
+!/docs/demo/reme-flowdive.jpg
+!/docs/demo/reme-flowdive.gif

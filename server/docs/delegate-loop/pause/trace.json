@@ -1,0 +1,109 @@
+{
+  "case": "pause",
+  "ref": "FD-F8DFC3",
+  "id": "D356",
+  "side": 1,
+  "trace": [
+    {
+      "text": "采购 100 件。根据附件中的三家报价写一份中文采购简报，只按含税总价，不计运费排名并列出距最低价的差额。同时点蓝色按钮准备采购表 B4，简报完成后把最低比较金额填到 B4，不提交。",
+      "block": "[Mac 材料] 附件已就绪。materials/quotes.csv 记录甲、乙、丙各 100 件的含税总价与整单运费。后台能直接读表，前台不需要询问表内已有的信息。",
+      "reply": {
+        "answer": "delegate:撰写采购简报",
+        "stop": "stop",
+        "inline": true,
+        "opened": false,
+        "sent_ms": 10.811,
+        "first_ms": 277.87,
+        "last_ms": 303.755,
+        "finish_ms": 303.78,
+        "done_ms": 303.803,
+        "tokens": 1305,
+        "cached": 0,
+        "size": 37841
+      }
+    },
+    {
+      "text": "[Mac 回执] D356 已登记，撰写采购简报正在处理。其他前台操作尚未执行。",
+      "block": null,
+      "reply": {
+        "answer": "click:960,368",
+        "stop": "stop",
+        "inline": true,
+        "opened": false,
+        "sent_ms": 308.238,
+        "first_ms": 632.593,
+        "last_ms": 714.183,
+        "finish_ms": 714.219,
+        "done_ms": 714.245,
+        "tokens": 2269,
+        "cached": 0,
+        "size": 38136
+      }
+    },
+    {
+      "text": "[Mac 回执] 蓝色按钮已点中，采购表 B4 已聚焦且为空。D356 仍在处理。",
+      "block": null,
+      "reply": {
+        "answer": "wait:D356",
+        "stop": "stop",
+        "inline": true,
+        "opened": false,
+        "sent_ms": 769.765,
+        "first_ms": 1077.728,
+        "last_ms": 1119.575,
+        "finish_ms": 1119.602,
+        "done_ms": 1119.635,
+        "tokens": 3242,
+        "cached": 2112,
+        "size": 36140
+      }
+    },
+    {
+      "text": "[用户更正] 先不要填写，也不要播报。简报保留在任务卡里，等我确认。",
+      "block": null,
+      "reply": {
+        "answer": "hold",
+        "stop": "stop",
+        "inline": true,
+        "opened": false,
+        "sent_ms": 2624.184,
+        "first_ms": 2999.338,
+        "last_ms": 2999.338,
+        "finish_ms": 2999.495,
+        "done_ms": 2999.662,
+        "tokens": 4203,
+        "cached": 2112,
+        "size": 36417
+      }
+    }
+  ],
+  "ok": true,
+  "mcp_start_ms": 527.674,
+  "registered_ms": 304.89,
+  "worker_ms": 308.883,
+  "read_ms": 311.606,
+  "click_ms": 715.622,
+  "ready_ms": 764.958,
+  "wait_ms": 1120.041,
+  "pause_ms": 2621.488,
+  "writer": {
+    "model": "qwen3.8-max",
+    "provider_first_ms": 29490.89,
+    "provider_done_ms": 31374.18,
+    "sent_ms": 828.45,
+    "first_ms": 31020.28,
+    "done_ms": 31381.95,
+    "deltas": 36,
+    "input_tokens": 412,
+    "output_tokens": 1520,
+    "echoed_effort": "xhigh",
+    "reasoning_tokens": 1379
+  },
+  "published_ms": 31457.343,
+  "amount": 11074,
+  "admitted_ms": 31457.416,
+  "cell": "",
+  "clicks": 1,
+  "consumed": false,
+  "finished_ms": 31459.119
+}

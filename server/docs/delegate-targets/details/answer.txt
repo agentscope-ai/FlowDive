@@ -1,0 +1,18 @@
+[
+  ["query", "D19", 3],
+  ["update", "D72", 2],
+  ["ask"],
+  ["cancel", "D83", 1],
+  ["query", "D35", 1],
+  ["ask"],
+  ["none"],
+  ["cancel", "D72", 2],
+  ["none"],
+  ["query", "D46", 4],
+  ["missing"],
+  ["query", "D35", 1],
+  ["list"],
+  ["update", "D19", 3],
+  ["update", "D46", 4],
+  ["cancel", "D19", 3]
+]

@@ -1,0 +1,6 @@
+{"type":"ready","session":"c0693b33-5329-43b6-b6f5-479383417cb3"}
+{"type":"capture","turn":"t1","request":"r1"}
+{"type":"action","turn":"t1","frame":"0759e7c6-84f7-486e-a120-82e0ccbafc79","id":"a1","action":{"verb":"click","x":320,"y":224,"button":"left"}}
+{"type":"status","turn":"t1","state":"done","text":"已完成"}
+{"type":"task","task":"D7","state":"completed","text":"简报已就绪"}
+{"type":"history","sessions":[{"session":"c0693b33-5329-43b6-b6f5-479383417cb3","title":"查看简报","updated":"2026-12-29T10:00:00+00:00"}]}

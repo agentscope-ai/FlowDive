@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowdive-vllm"
+readme = "README.md"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.136.3", "python-multipart>=0.0.37", "pillow>=12", "pydantic>=2.10",
+]
+
+[project.optional-dependencies]
+test = ["httpx", "pytest", "pytest-asyncio"]
+
+[project.entry-points."vllm.endpoint_plugins"]
+flowdive = "flowdive_vllm.plugin:FlowDivePlugin"
+
+[tool.setuptools]
+packages = ["flowdive_vllm"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

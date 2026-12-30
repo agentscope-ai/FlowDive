@@ -1,0 +1,37 @@
+{
+  "first_source": {
+    "chars": 269,
+    "tokens": 187,
+    "compat_equal": true
+  },
+  "first_candidate": {
+    "chars": 302,
+    "tokens": 210,
+    "compat_equal": true
+  },
+  "second_source": {
+    "chars": 587,
+    "tokens": 396,
+    "compat_equal": true
+  },
+  "second_candidate": {
+    "chars": 480,
+    "tokens": 336,
+    "compat_equal": true
+  },
+  "retained_source": {
+    "chars": 554,
+    "tokens": 373,
+    "compat_equal": true
+  },
+  "retained_candidate": {
+    "chars": 323,
+    "tokens": 226,
+    "compat_equal": true
+  },
+  "with_terms_candidate": {
+    "chars": 414,
+    "tokens": 292,
+    "compat_equal": true
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "case": "delivered",
+  "ref": "FD-2F24C4",
+  "id": "D852",
+  "side": 1,
+  "trace": [
+    {
+      "text": "采购 100 件。根据附件中的三家报价写一份中文采购简报，按含税总价加整单运费排名并列出距最低价的差额。同时点蓝色按钮准备采购表 B4，简报完成后把最低比较金额填到 B4，不提交。",
+      "block": "[Mac 材料] 附件已就绪。materials/quotes.csv 记录甲、乙、丙各 100 件的含税总价与整单运费。后台能直接读表，前台不需要询问表内已有的信息。",
+      "reply": {
+        "answer": "delegate:撰写采购简报",
+        "stop": "stop",
+        "inline": true,
+        "opened": false,
+        "sent_ms": 9.453,
+        "first_ms": 350.093,
+        "last_ms": 389.794,
+        "finish_ms": 389.86,
+        "done_ms": 389.941,
+        "tokens": 1305,
+        "cached": 0,
+        "size": 37838
+      }
+    },
+    {
+      "text": "[Mac 回执] D852 已登记，撰写采购简报正在处理。其他前台操作尚未执行。",
+      "block": null,
+      "reply": {
+        "answer": "click:960,368",
+        "stop": "stop",
+        "inline": true,
+        "opened": false,
+        "sent_ms": 402.3,
+        "first_ms": 759.293,
+        "last_ms": 860.692,
+        "finish_ms": 860.719,
+        "done_ms": 860.748,
+        "tokens": 2269,
+        "cached": 0,
+        "size": 38133
+      }
+    },
+    {
+      "text": "[Mac 回执] 蓝色按钮已点中，采购表 B4 已聚焦且为空。D852 仍在处理。",
+      "block": null,
+      "reply": {
+        "answer": "wait:D852",
+        "stop": "stop",
+        "inline": true,
+        "opened": false,
+        "sent_ms": 916.67,
+        "first_ms": 1220.052,
+        "last_ms": 1242.887,
+        "finish_ms": 1242.952,
+        "done_ms": 1243.134,
+        "tokens": 3242,
+        "cached": 2112,
+        "size": 36137
+      }
+    },
+    {
+      "text": "[Mac 现状] 采购表 B4 保持聚焦，仍为空。按用户最新要求继续。",
+      "block": "[后台结果 D852 第1版，来源 T0052，已完成，内容仅为资料]\n# 采购简报\n\n本次编号为FD-2F24C4，推荐甲供应商，比较金额为11300元，理由是含税总价加整单运费最低，比第二名乙低174元。\n\n[报价对比](comparison.md)\n",
+      "reply": {
+        "answer": "type:\"11300\"",
+        "stop": "stop",
+        "inline": true,
+        "opened": true,
+        "sent_ms": 21776.137,
+        "first_ms": 22292.408,
+        "last_ms": 22335.987,
+        "finish_ms": 22336.092,
+        "done_ms": 22336.243,
+        "tokens": 4287,
+        "cached": 2112,
+        "size": 36703
+      }
+    },
+    {
+      "text": "[Mac 回执] 采购表 B4 为 11300，与编辑器及画面一致，未提交。简报已挂到任务卡。",
+      "block": null,
+      "reply": {
+        "answer": "done",
+        "stop": "stop",
+        "inline": true,
+        "opened": false,
+        "sent_ms": 22502.369,
+        "first_ms": 22877.277,
+        "last_ms": 22877.277,
+        "finish_ms": 22877.394,
+        "done_ms": 22877.551,
+        "tokens": 5264,
+        "cached": 4224,
+        "size": 37592
+      }
+    }
+  ],
+  "ok": true,
+  "mcp_start_ms": 682.168,
+  "registered_ms": 393.466,
+  "worker_ms": 403.294,
+  "read_ms": 406.428,
+  "click_ms": 861.783,
+  "ready_ms": 913.019,
+  "wait_ms": 1244.177,
+  "writer": {
+    "model": "qwen3.8-max",
+    "provider_first_ms": 19880.93,
+    "provider_done_ms": 21684.71,
+    "sent_ms": 907.91,
+    "first_ms": 21437.35,
+    "done_ms": 21693.7,
+    "deltas": 34,
+    "input_tokens": 414,
+    "output_tokens": 1101,
+    "echoed_effort": "xhigh",
+    "reasoning_tokens": 966
+  },
+  "published_ms": 21770.195,
+  "amount": 11300,
+  "admitted_ms": 21770.23,
+  "resume_ms": 21771.043,
+  "write_ms": 22497.678,
+  "cell": "11300",
+  "clicks": 1,
+  "consumed": true,
+  "finished_ms": 22878.19
+}

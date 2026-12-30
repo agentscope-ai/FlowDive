@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowdive"
+version = "0.1.0"
+description = "Local orchestration for the FlowDive macOS desktop agent"
+readme = {text = "FlowDive provides the local Python application for the macOS desktop agent. It uses reme-app to run foreground actions and background Codex tasks.", content-type = "text/plain"}
+requires-python = ">=3.12"
+dependencies = ["reme-app[agents]==0.1.1", "httpx", "pydantic>=2", "uvicorn", "starlette", "pillow", "numpy", "sherpa-onnx==2.0.4"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-asyncio", "websockets", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+flowdive = ["builtin/config/*.yaml", "builtin/prompts/*/*.md"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110

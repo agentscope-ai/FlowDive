@@ -1,0 +1,5 @@
+model,provider_first_ms,provider_done_ms,sent_ms,first_ms,done_ms,deltas,input_tokens,output_tokens,echoed_effort,reasoning_tokens,revision,prepared_ms,amount,cell,verified_ms
+qwen3.8-max,43108.14,45239.16,472.11,43622.61,45245.77,33,349,2202,medium,2071,1,129.78,11074,11074,45441.32
+qwen3.8-max,35744.17,38127.59,597.59,36259.97,38136.18,37,381,1834,medium,1687,2,106.74,11300,,38161.26
+qwen3.8-max,43306.29,45038.94,432.84,43850.8,45043.0,30,387,2020,xhigh,1897,1,156.18,11074,11074,45214.29
+qwen3.8-max,38019.98,39704.27,447.32,38279.77,39708.06,32,419,1369,xhigh,1241,2,128.36,11300,,39768.36

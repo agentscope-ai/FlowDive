@@ -1,0 +1,79 @@
+{
+  "case": "withdrawn",
+  "model": "qwen3.8-max",
+  "hint": "取消报价对比",
+  "user": "苏州那单报价不用核了，杭州的继续。",
+  "responses": [
+    {
+      "sent_ms": 938.96,
+      "done_ms": 4871.6,
+      "input_tokens": 735,
+      "output_tokens": 157,
+      "reasoning_tokens": 129,
+      "effort": "xhigh",
+      "args": {
+        "action": "list"
+      },
+      "receipt": {
+        "tasks": [
+          {
+            "task_id": "D72",
+            "revision": 2,
+            "state": "running",
+            "title": "核对报价",
+            "detail": "杭州采购，100 件"
+          },
+          {
+            "task_id": "D19",
+            "revision": 3,
+            "state": "running",
+            "title": "核对报价",
+            "detail": "苏州采购，200 件"
+          },
+          {
+            "task_id": "D83",
+            "revision": 1,
+            "state": "running",
+            "title": "撰写讲稿",
+            "detail": "客户交流会，五分钟"
+          },
+          {
+            "task_id": "D46",
+            "revision": 4,
+            "state": "running",
+            "title": "撰写讲稿",
+            "detail": "内部例会，三分钟"
+          },
+          {
+            "task_id": "D35",
+            "revision": 1,
+            "state": "running",
+            "title": "整理周报",
+            "detail": "设计团队，本周进展"
+          }
+        ]
+      },
+      "receipt_ms": 4906.13
+    },
+    {
+      "sent_ms": 5051.02,
+      "done_ms": 7217.85,
+      "input_tokens": 978,
+      "output_tokens": 84,
+      "reasoning_tokens": 29,
+      "effort": "xhigh",
+      "args": {
+        "action": "cancel",
+        "revision": 3,
+        "task_id": "D19"
+      },
+      "receipt": {
+        "status": "withdrawn"
+      },
+      "receipt_ms": 7261.67
+    }
+  ],
+  "receipt_only": true,
+  "ready_ms": 818.61,
+  "withdraw_ms": 5557.18
+}
