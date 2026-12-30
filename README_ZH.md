@@ -3,24 +3,24 @@
 </h1>
 
 <p align="center">
-  <a href="macos/Package.swift"><img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-1f334c"></a>
-  <a href="macos/Package.swift"><img alt="Swift 5.10+" src="https://img.shields.io/badge/Swift-5.10%2B-ed603c"></a>
-  <a href="agent/pyproject.toml"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-2675b9"></a>
+  <a href="macos/Package.swift"><img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-1f334c?logo=apple&amp;logoColor=white"></a>
+  <a href="macos/Package.swift"><img alt="Swift 5.10+" src="https://img.shields.io/badge/Swift-5.10%2B-d64b2a?logo=swift&amp;logoColor=white"></a>
+  <a href="agent/pyproject.toml"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-2675b9?logo=python&amp;logoColor=white"></a>
   <a href="https://github.com/agentscope-ai/FlowDive/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/agentscope-ai/FlowDive/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-047f72"></a>
-  <a href="https://agentscope-ai.github.io/FlowDive/zh/"><img alt="Docs FlowDive" src="https://img.shields.io/badge/Docs-FlowDive-4957cc"></a>
+  <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/Apache_2.0-047f72?logo=opensourceinitiative&amp;logoColor=white"></a>
+  <a href="README.md"><img alt="English" src="https://img.shields.io/badge/English-475569?logo=googletranslate&amp;logoColor=white"></a>
+  <a href="README_ZH.md"><img alt="简体中文" src="https://img.shields.io/badge/简体中文-0969da?logo=googletranslate&amp;logoColor=white"></a>
 </p>
 
 <p align="center"><strong>一台 Mac，一段对话，并行完成多项任务。</strong></p>
 
 <p align="center">
-  <a href="README.md">English</a> &nbsp;|&nbsp; <strong>简体中文</strong>
-</p>
-
-<p align="center">
-  [<a href="https://agentscope-ai.github.io/FlowDive/zh/">🌐 项目主页</a>] &nbsp;|&nbsp; [<a href="docs/guide/zh/start.md">🚀 快速开始</a>] &nbsp;|&nbsp; [<a href="docs/guide/zh/results.md">📊 评测结果</a>] &nbsp;|&nbsp; [<a href="CONTRIBUTING_ZH.md">🤝 参与贡献</a>]
-  <br />
-  [<a href="https://agentscope-ai.github.io/FlowDive/zh/#demo">🎬 分章节观看</a>] &nbsp;|&nbsp; [<a href="docs/demo/recording.md">📋 提示词与动作记录</a>]
+  <a href="https://agentscope-ai.github.io/FlowDive/zh/"><img alt="项目主页" height="22" src="https://img.shields.io/badge/项目主页-04796e?logo=safari&amp;logoColor=white"></a>
+  <a href="docs/guide/zh/start.md"><img alt="快速开始" height="22" src="https://img.shields.io/badge/快速开始-047e9b?logo=rocket&amp;logoColor=white"></a>
+  <a href="docs/guide/zh/results.md"><img alt="评测结果" height="22" src="https://img.shields.io/badge/评测结果-0969c3?logo=speedtest&amp;logoColor=white"></a>
+  <a href="CONTRIBUTING_ZH.md"><img alt="参与贡献" height="22" src="https://img.shields.io/badge/参与贡献-345ac4?logo=github&amp;logoColor=white"></a>
+  <a href="https://agentscope-ai.github.io/FlowDive/zh/#demo"><img alt="分章节观看" height="22" src="https://img.shields.io/badge/分章节观看-5149be?logo=airplayvideo&amp;logoColor=white"></a>
+  <a href="docs/demo/recording.md"><img alt="提示词与动作记录" height="22" src="https://img.shields.io/badge/提示词与动作记录-713eb3?logo=gnubash&amp;logoColor=white"></a>
 </p>
 
 https://github.com/user-attachments/assets/b40ec872-a4c3-4c5b-a518-fa48d7606def
