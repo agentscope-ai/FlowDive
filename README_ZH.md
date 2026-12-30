@@ -12,8 +12,6 @@
   <a href="README_ZH.md"><img alt="简体中文" src="https://img.shields.io/badge/简体中文-0969da?logo=googletranslate&amp;logoColor=white"></a>
 </p>
 
-<p align="center"><strong>一台 Mac，一段对话，并行完成多项任务。</strong></p>
-
 <p align="center">
   <a href="https://agentscope-ai.github.io/FlowDive/zh/"><img alt="项目主页" height="22" src="https://img.shields.io/badge/项目主页-04796e?logo=safari&amp;logoColor=white"></a>
   <a href="docs/guide/zh/start.md"><img alt="快速开始" height="22" src="https://img.shields.io/badge/快速开始-047e9b?logo=rocket&amp;logoColor=white"></a>
@@ -22,6 +20,8 @@
   <a href="https://agentscope-ai.github.io/FlowDive/zh/#demo"><img alt="分章节观看" height="22" src="https://img.shields.io/badge/分章节观看-5149be?logo=airplayvideo&amp;logoColor=white"></a>
   <a href="docs/demo/recording.md"><img alt="提示词与动作记录" height="22" src="https://img.shields.io/badge/提示词与动作记录-713eb3?logo=gnubash&amp;logoColor=white"></a>
 </p>
+
+<p align="center"><strong>一台 Mac，一段对话，并行完成多项任务。</strong></p>
 
 https://github.com/user-attachments/assets/b40ec872-a4c3-4c5b-a518-fa48d7606def
 

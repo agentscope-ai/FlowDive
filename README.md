@@ -12,8 +12,6 @@
   <a href="README_ZH.md"><img alt="简体中文" src="https://img.shields.io/badge/简体中文-475569?logo=googletranslate&amp;logoColor=white"></a>
 </p>
 
-<p align="center"><strong>One Mac, one conversation, many tasks in parallel.</strong></p>
-
 <p align="center">
   <a href="https://agentscope-ai.github.io/FlowDive/"><img alt="Homepage" height="22" src="https://img.shields.io/badge/Homepage-04796e?logo=safari&amp;logoColor=white"></a>
   <a href="docs/guide/en/start.md"><img alt="Quick Start" height="22" src="https://img.shields.io/badge/Quick_Start-047e9b?logo=rocket&amp;logoColor=white"></a>
@@ -22,6 +20,8 @@
   <a href="https://agentscope-ai.github.io/FlowDive/#demo"><img alt="Demo Chapters" height="22" src="https://img.shields.io/badge/Chapters-5149be?logo=airplayvideo&amp;logoColor=white"></a>
   <a href="docs/demo/recording.md"><img alt="Prompts &amp; Actions" height="22" src="https://img.shields.io/badge/Prompts_%26_Actions-713eb3?logo=gnubash&amp;logoColor=white"></a>
 </p>
+
+<p align="center"><strong>One Mac, one conversation, many tasks in parallel.</strong></p>
 
 https://github.com/user-attachments/assets/b40ec872-a4c3-4c5b-a518-fa48d7606def
 
