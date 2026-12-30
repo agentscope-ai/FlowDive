@@ -9,14 +9,24 @@
   <a href="https://github.com/agentscope-ai/FlowDive/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/agentscope-ai/FlowDive/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-047f72"></a>
   <a href="https://agentscope-ai.github.io/FlowDive/"><img alt="Docs FlowDive" src="https://img.shields.io/badge/Docs-FlowDive-4957cc"></a>
-  <a href="README.md"><img alt="English EN" src="https://img.shields.io/badge/English-EN-1768b4"></a>
-  <a href="README_ZH.md"><img alt="简体中文 ZH" src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-ZH-c95720"></a>
 </p>
 
 <p align="center"><strong>One Mac, one conversation, many tasks in parallel.</strong></p>
 
 <p align="center">
-  <a href="https://agentscope-ai.github.io/FlowDive/">Documentation</a> · <a href="docs/guide/en/start.md">Quick start</a> · <a href="https://agentscope-ai.github.io/FlowDive/#demo">Watch the demo</a> · <a href="docs/guide/en/results.md">Results</a> · <a href="CONTRIBUTING.md">Contribute</a>
+  <strong>English</strong> &nbsp;|&nbsp; <a href="README_ZH.md">简体中文</a>
+</p>
+
+<p align="center">
+  [<a href="https://agentscope-ai.github.io/FlowDive/">🌐 Project Homepage</a>] &nbsp;|&nbsp; [<a href="docs/guide/en/start.md">🚀 Quick Start</a>] &nbsp;|&nbsp; [<a href="docs/guide/en/results.md">📊 Evaluation</a>] &nbsp;|&nbsp; [<a href="CONTRIBUTING.md">🤝 Contribute</a>]
+  <br />
+  [<a href="https://agentscope-ai.github.io/FlowDive/#demo">🎬 Watch by Chapter</a>] &nbsp;|&nbsp; [<a href="docs/demo/recording.md">📋 Prompts and Actions</a>]
+</p>
+
+https://github.com/user-attachments/assets/b40ec872-a4c3-4c5b-a518-fa48d7606def
+
+<p align="center">
+  <strong>🔇 95-second silent demo · Cyan tracks the desktop. Purple tracks the background task.</strong>
 </p>
 
 ## 💡 What is FlowDive?
@@ -27,18 +37,7 @@
 
 FlowDive made a PowerPoint slide about ReMe while Codex CLI built an interactive guide. After saving the slide, FlowDive waited 8 minutes 30 seconds. When the guide arrived, it sent Chrome the open command 1.43 seconds later, without another prompt.
 
-<!-- demo:preview -->
-<p align="center">
-  <a href="https://agentscope-ai.github.io/FlowDive/#demo">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="docs/demo/reme-flowdive.jpg">
-      <img width="100%" src="docs/demo/reme-flowdive.gif" alt="FlowDive edits a PowerPoint slide while Codex builds a website. The two timelines meet when the site is ready.">
-    </picture>
-  </a>
-</p>
-
-**10-second highlights at 3× playback** · [Watch the 95-second demo](https://agentscope-ai.github.io/FlowDive/#demo) · [15 prompts and 81 commands](docs/demo/recording.md)
-<!-- /demo:preview -->
+<!-- demo:player -->
 
 The left side shows the Mac. The right side pairs each English prompt with the recorded commands. Follow the cyan line for desktop actions and the purple line for background work.
 

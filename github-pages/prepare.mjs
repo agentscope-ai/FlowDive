@@ -53,8 +53,7 @@ for (const lang of ['en', 'zh']) {
     if (path.startsWith('docs/demo/') && path.endsWith('.mp4')) return '](' + prefix + path.slice('docs/demo/'.length) + ')'
     return '](' + repo + path + ')'
   }).replaceAll('src="docs/figure/', 'src="/')
-  const preview = /<!-- demo:preview -->[\s\S]*?<!-- \/demo:preview -->/
-  const overview = fromReadme(sections.slice(1).join('').replace(preview, movie))
+  const overview = fromReadme(sections.slice(1).join('').replace('<!-- demo:player -->', movie))
   const demo = overview.split(/^#{2,3} /m).find(block => block.includes(movie))
   if (!demo) throw Error('Missing ReMe demo on ' + lang + ' overview')
   const [movieTitle, ...body] = demo.trim().split('\n\n')

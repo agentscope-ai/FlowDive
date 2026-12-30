@@ -16,7 +16,7 @@ Open the displayed localhost URL with the `/FlowDive/` prefix. For a working pre
 ## Update the site
 
 - Edit [README.md](../README.md) and [README_ZH.md](../README_ZH.md) together. They supply the overviews and the shared content in [home.md.tpl](home.md.tpl), including the slogan, scenario, examples, news and setup commands. Keep the same section order in both languages.
-- Update illustrations in [docs/figure](../docs/figure/) and recordings in [docs/demo](../docs/demo/). The homepage and overview use the full edit in place of the accelerated README preview. Update chapter times in [DemoPlayer.vue](theme/DemoPlayer.vue) when the edit changes.
+- Both READMEs use the same GitHub attachment URL on a line of its own. GitHub renders it as an inline player. The documentation site inserts [DemoPlayer.vue](theme/DemoPlayer.vue) at the `<!-- demo:player -->` marker and serves the video and poster from [docs/demo](../docs/demo/). When the edit changes, update the attachment in both languages, the site assets and the chapter times together.
 - Add pages in [routes.mjs](routes.mjs). This inventory drives navigation, the list of published guides, the bilingual `llms.txt` index and the build checks.
 - Edit the [English](../docs/guide/en/) and [Chinese](../docs/guide/zh/) Markdown together. Use relative links between guide pages. Links to files at the repository root start with `../../../` and are rewritten to GitHub.
 - [prepare.mjs](prepare.mjs) rebuilds the ignored `site/` directory from an explicit selection of sources. Do not place original files in that directory. The site uses a local search index.

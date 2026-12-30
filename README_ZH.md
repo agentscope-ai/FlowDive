@@ -9,14 +9,24 @@
   <a href="https://github.com/agentscope-ai/FlowDive/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/agentscope-ai/FlowDive/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-047f72"></a>
   <a href="https://agentscope-ai.github.io/FlowDive/zh/"><img alt="Docs FlowDive" src="https://img.shields.io/badge/Docs-FlowDive-4957cc"></a>
-  <a href="README.md"><img alt="English EN" src="https://img.shields.io/badge/English-EN-1768b4"></a>
-  <a href="README_ZH.md"><img alt="简体中文 ZH" src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-ZH-c95720"></a>
 </p>
 
 <p align="center"><strong>一台 Mac，一段对话，并行完成多项任务。</strong></p>
 
 <p align="center">
-  <a href="https://agentscope-ai.github.io/FlowDive/zh/">文档站</a> · <a href="docs/guide/zh/start.md">快速开始</a> · <a href="https://agentscope-ai.github.io/FlowDive/zh/#demo">观看演示</a> · <a href="docs/guide/zh/results.md">实测结果</a> · <a href="CONTRIBUTING_ZH.md">参与贡献</a>
+  <a href="README.md">English</a> &nbsp;|&nbsp; <strong>简体中文</strong>
+</p>
+
+<p align="center">
+  [<a href="https://agentscope-ai.github.io/FlowDive/zh/">🌐 项目主页</a>] &nbsp;|&nbsp; [<a href="docs/guide/zh/start.md">🚀 快速开始</a>] &nbsp;|&nbsp; [<a href="docs/guide/zh/results.md">📊 评测结果</a>] &nbsp;|&nbsp; [<a href="CONTRIBUTING_ZH.md">🤝 参与贡献</a>]
+  <br />
+  [<a href="https://agentscope-ai.github.io/FlowDive/zh/#demo">🎬 分章节观看</a>] &nbsp;|&nbsp; [<a href="docs/demo/recording.md">📋 提示词与动作记录</a>]
+</p>
+
+https://github.com/user-attachments/assets/b40ec872-a4c3-4c5b-a518-fa48d7606def
+
+<p align="center">
+  <strong>🔇 95 秒无声实录 · 青色是前台操作，紫色是后台任务。</strong>
 </p>
 
 ## 💡 FlowDive 是什么？
@@ -27,18 +37,7 @@
 
 FlowDive 在 PowerPoint 里做了一页 ReMe 介绍，后台的 Codex CLI 同时制作交互网页。幻灯片保存后，前台等了 8 分 30 秒。网页交付后仅 1.43 秒，FlowDive 就向 Chrome 发出了打开网页的指令，无需再次提醒。
 
-<!-- demo:preview -->
-<p align="center">
-  <a href="https://agentscope-ai.github.io/FlowDive/zh/#demo">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="docs/demo/reme-flowdive.jpg">
-      <img width="100%" src="docs/demo/reme-flowdive.gif" alt="FlowDive 编辑 PowerPoint 时，Codex 正在生成网页。两条时间线在交付时汇合。">
-    </picture>
-  </a>
-</p>
-
-**10 秒精选，按成片 3 倍速播放** · [观看 95 秒完整演示](https://agentscope-ai.github.io/FlowDive/zh/#demo) · [15 条提示词与 81 条动作记录](docs/demo/recording.md)
-<!-- /demo:preview -->
+<!-- demo:player -->
 
 左侧是 Mac 实录，右侧是英文指令和动作记录。底部的青色线跟踪前台，紫色线跟踪后台。
 
