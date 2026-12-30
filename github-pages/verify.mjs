@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { parse } from 'parse5'
 
-import { website, project, pages as routes } from './routes.mjs'
+import { website, project, groups, pages as routes } from './routes.mjs'
 
 const base = new URL(website)
 const repo = project + '/blob/main/'
@@ -11,28 +11,47 @@ const pages = new Map()
 const errors = []
 for (const path of readdirSync(dist, { recursive: true })) {
   if (!path.endsWith('.html')) continue
-  const page = { ids: new Set(), links: [], lang: '' }
-  function visit(node) {
+  const page = { ids: new Set(), links: [], lang: '', tabs: [], active: [], sidebar: [] }
+  function visit(node, inSidebar = false) {
     const attrs = Object.fromEntries((node.attrs || []).map(attr => [attr.name, attr.value]))
+    const classes = attrs.class?.split(' ') || []
+    if (classes.includes('VPSidebar')) inSidebar = true
+    if (inSidebar && attrs.href) page.sidebar.push(attrs.href)
+    if (classes.includes('VPNavBarMenuLink')) {
+      page.tabs.push(attrs.href)
+      if (classes.includes('active')) page.active.push(attrs.href)
+    }
     if (node.tagName === 'html') page.lang = attrs.lang
     if (attrs.id) page.ids.add(attrs.id)
+    if (node.tagName === 'img' && !classes.includes('logo') && !attrs.alt?.trim())
+      errors.push('Missing alt text for ' + attrs.src + ' on ' + path)
     if (attrs.href) page.links.push(attrs.href)
     if (attrs.src) page.links.push(attrs.src)
     if (attrs.poster) page.links.push(attrs.poster)
-    for (const child of node.childNodes || []) visit(child)
+    for (const child of node.childNodes || []) visit(child, inSidebar)
   }
   visit(parse(readFileSync(join(dist, path), 'utf8')))
   pages.set(path, page)
 }
 for (const prefix of ['', 'zh/']) {
+  const href = ([slug]) => base.pathname + prefix + slug + '.html'
+  const tabs = groups.map(group => href(group.pages[0]))
   for (const name of ['index', ...routes.map(([slug]) => slug)]) {
     const file = prefix + name + '.html'
-    if (!pages.has(file)) errors.push('Missing ' + file)
-    else if (pages.get(file).lang !== (prefix ? 'zh-CN' : 'en-US')) errors.push('Wrong language on ' + file)
-    if (name === 'index' || name === 'overview') {
-      for (const asset of ['reme-flowdive.mp4', 'reme-flowdive.jpg']) {
+    const page = pages.get(file)
+    if (!page) {
+      errors.push('Missing ' + file)
+      continue
+    }
+    if (page.lang !== (prefix ? 'zh-CN' : 'en-US')) errors.push('Wrong language on ' + file)
+    const group = groups.find(group => group.pages.some(([slug]) => slug === name))
+    if (page.tabs.join() !== tabs.join()) errors.push('Wrong navigation on ' + file)
+    if (page.active.join() !== (group ? href(group.pages[0]) : '')) errors.push('Wrong active tab on ' + file)
+    if (page.sidebar.join() !== (group ? group.pages.map(href).join() : '')) errors.push('Wrong sidebar on ' + file)
+    if (name === 'index') {
+      for (const asset of ['reme-flowdive.mp4', 'reme-flowdive.jpg', 'parallel.svg', 'desktop.svg', 'delegate.svg', 'compaction.svg']) {
         const expected = new URL(asset, base).pathname
-        if (!pages.get(file)?.links.includes(expected)) errors.push('Missing ' + expected + ' on ' + file)
+        if (!page.links.includes(expected)) errors.push('Missing ' + expected + ' on ' + file)
       }
     }
   }

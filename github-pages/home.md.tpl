@@ -8,6 +8,7 @@ next: false
 pageClass: flow-home
 title: {{title}}
 description: {{headline}}
+diagrams: {{diagrams}}
 ---
 
 <div class="masthead">
@@ -26,19 +27,13 @@ description: {{headline}}
 
 {{demo}}
 
-{{intro}}
-
-{{why}}
-
 ## {{quick}} {#install}
 
 {{setup}}
 
-{{optional}}
-
 {{design}}
 
-{{news}}
+<DiagramGallery />
 
 ## {{docs}} {#docs}
 

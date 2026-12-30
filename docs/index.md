@@ -4,16 +4,18 @@
 
 [观看 ReMe 并行任务实录](demo/reme-flowdive.mp4) · [演示脚本](demo/README.md) · [逐条查看提示词、动作与回执](demo/recording.md)
 
-默认使用百炼 DeepSeek，只填 [`FLOWDIVE_API_KEY`](guide/zh/start.md#模型配置) 即可。前后台共用 Responses API。需要[语音输入](guide/zh/controls.md#说话或打字)时执行 `make models`。麦克风音频仅在 Mac 上识别，回复以文字显示。
+默认使用百炼 DeepSeek，只填 [`FLOWDIVE_API_KEY`](guide/zh/settings.md#模型配置) 即可。前后台共用 Responses API。需要[语音输入](guide/zh/controls.md#说话或打字)时执行 `make models`。麦克风音频仅在 Mac 上识别，回复以文字显示。
 
 ## 用户指南 / Guides
 
 | 主题 | 简体中文 | English |
 | --- | --- | --- |
-| 快速上手 | [项目概览](../README_ZH.md) · [安装与排错](guide/zh/start.md) · [复现实测](guide/zh/examples.md) | [Overview](../README.md) · [Installation](guide/en/start.md) · [Recorded examples](guide/en/examples.md) |
-| 使用指南 | [语音与浮条](guide/zh/controls.md) · [数据与权限](guide/zh/privacy.md) | [Voice and controls](guide/en/controls.md) · [Data and permissions](guide/en/privacy.md) |
+| 快速开始 | [运行第一个任务](guide/zh/start.md) · [模型与可选功能](guide/zh/settings.md) | [Run your first task](guide/en/start.md) · [Models and features](guide/en/settings.md) |
+| 使用指南 | [项目概览](../README_ZH.md) · [语音与浮条](guide/zh/controls.md) · [数据与权限](guide/zh/privacy.md) · [复现实测](guide/zh/examples.md) | [FlowDive overview](../README.md) · [Voice and controls](guide/en/controls.md) · [Data and permissions](guide/en/privacy.md) · [Recorded examples](guide/en/examples.md) |
 | 工作原理 | [双控与打断](guide/zh/workflow.md) · [任务委派](guide/zh/tasks.md) · [上下文压缩](guide/zh/context.md) | [Shared control](guide/en/workflow.md) · [Background tasks](guide/en/tasks.md) · [Context compaction](guide/en/context.md) |
-| 开发与评测 | [开发指南](guide/zh/develop.md) · [提示词与动作](guide/zh/prompts.md) · [评测与研究](guide/zh/results.md) | [Development](guide/en/develop.md) · [Prompts and actions](guide/en/prompts.md) · [Evaluation and research](guide/en/results.md) |
+| 开发者 | [开发与测试](guide/zh/develop.md) · [接入后台框架](guide/zh/harness.md) · [桌面通信协议](guide/zh/protocol.md) | [Development setup](guide/en/develop.md) · [Background Harness](guide/en/harness.md) · [Desktop protocol](guide/en/protocol.md) |
+| 提示词 | [模型角色](guide/zh/prompts.md) · [动作速查](guide/zh/actions.md) | [Model roles](guide/en/prompts.md) · [Action reference](guide/en/actions.md) |
+| 评测与研究 | [桌面端评测](guide/zh/results.md) · [H20 前缀复用实验](guide/zh/experiments.md) | [Desktop evaluation](guide/en/results.md) · [H20 experiments](guide/en/experiments.md) |
 
 ## 工程文档
 

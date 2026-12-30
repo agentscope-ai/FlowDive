@@ -1,6 +1,15 @@
 # FlowDive documentation site
 
-VitePress builds the [English](https://agentscope-ai.github.io/FlowDive/) and [Chinese](https://agentscope-ai.github.io/FlowDive/zh/) sites. Each language includes a homepage, a full project overview and ten guides. Search runs locally in the browser.
+VitePress builds the [English](https://agentscope-ai.github.io/FlowDive/) and [Chinese](https://agentscope-ai.github.io/FlowDive/zh/) sites. Each tab opens its first page. The sidebar, Previous and Next stay within that tab. Search covers the entire site and runs locally in the browser.
+
+| Tab | Reader goal |
+| --- | --- |
+| Quick start | Install the app, try one action and configure optional features. |
+| Guides | Understand the product, share a display, use the floating bar and reproduce a demo. |
+| How it works | Trace an interruption, a background handoff or a context change. |
+| Developers | Set up a checkout, connect a Background Harness and inspect desktop messages. |
+| Prompts | Compare the four roles and look up a command in a trace. |
+| Research | Check desktop outcomes or reproduce the separate H20 experiments. |
 
 ## Preview locally
 
@@ -15,13 +24,15 @@ Open the displayed localhost URL with the `/FlowDive/` prefix. For a working pre
 
 ## Update the site
 
-- Edit [README.md](../README.md) and [README_ZH.md](../README_ZH.md) together. They supply the overviews and the shared content in [home.md.tpl](home.md.tpl), including What, Why, Quick Start and the technical walkthrough. Keep the three Quick Start command blocks identical to those in each language’s installation guide. Keep the same section order in both languages.
+- Edit [README.md](../README.md) and [README_ZH.md](../README_ZH.md) together. The overview uses the introduction, purchase example and Why section. [The homepage](home.md.tpl) uses the demo, Quick Start and architecture introduction. Keep the three Quick Start command blocks identical to those in each language’s installation guide.
+- The English tagline also appears in [package metadata](../agent/pyproject.toml) and the GitHub About description. The build checks the two files. After a tagline change, update About through the GitHub CLI and verify it with `gh repo view agentscope-ai/FlowDive --json description`.
 - Both READMEs use the same GitHub attachment URL on a line of its own. GitHub renders it as an inline player. The documentation site inserts [DemoPlayer.vue](theme/DemoPlayer.vue) at the `<!-- demo:player -->` marker and serves the video and poster from [docs/demo](../docs/demo/). When the edit changes, update the attachment in both languages, the site assets and the chapter times together.
-- The illustrated sections use standalone SVGs in [docs/figure](../docs/figure/). Use the same SVGs in the guides and keep the asset list in [prepare.mjs](prepare.mjs) in sync. Homepage readers can click each diagram to enlarge it.
-- Add pages in [routes.mjs](routes.mjs). This inventory drives navigation, the list of published guides, the bilingual `llms.txt` index and the build checks.
+- [DiagramGallery.vue](theme/DiagramGallery.vue) uses standalone SVGs in [docs/figure](../docs/figure/) and the translated alt text in the READMEs. Keep the asset list in [prepare.mjs](prepare.mjs) in sync. Readers can click a diagram to enlarge it.
+- Add pages in [routes.mjs](routes.mjs). Page order drives the tabs, sidebars, homepage directory, bilingual `llms.txt` index and build checks. Keep the tables in both READMEs and [the documentation index](../docs/index.md) in sync.
+- The prompts guide uses the opening paragraph of each [built-in prompt](../agent/src/flowdive/builtin/prompts/) at the `<!-- prompt:reader -->` marker. Keep the source links in the guide for readers on GitHub.
 - Edit the [English](../docs/guide/en/) and [Chinese](../docs/guide/zh/) Markdown together. Use relative links between guide pages. Links to files at the repository root start with `../../../` and are rewritten to GitHub.
 - [prepare.mjs](prepare.mjs) rebuilds the ignored `site/` directory from an explicit selection of sources. Do not place original files in that directory. The site uses a local search index.
-- [verify.mjs](verify.mjs) checks the rendered languages, page links, anchors, repository files and assets after each build. Only `site/.vitepress/dist/` is a deployment artifact.
+- [verify.mjs](verify.mjs) checks the rendered languages, active tabs, sidebar contents, page links, anchors, repository files and assets after each build. Only `site/.vitepress/dist/` is a deployment artifact.
 
 ## First public deployment
 

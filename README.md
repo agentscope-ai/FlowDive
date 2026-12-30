@@ -56,7 +56,7 @@ In the [purchase form test](docs/guide/en/examples.md#save-a-draft-in-the-local-
 | You want to check shipping before it enters the total. | **[Shared control](docs/guide/en/workflow.md)** lets you say “Leave the amount blank for now.” FlowDive pauses pending actions. You can also take over with the keyboard or mouse. |
 | The quantity is clear, but comparing quotes takes time. | **[Delegation](docs/guide/en/tasks.md)** lets FlowDive check the quotes in the background while it fills in the quantity. The desktop only waits when it needs the total. |
 | An early instruction still matters after a long session. | **[Context compaction](docs/guide/en/context.md)** summarizes earlier constraints and progress in the background. New corrections and results stay intact. The original log stays on your Mac. |
-| Your team already uses a background execution framework. | Developers can [integrate another Background Harness](docs/guide/en/develop.md#integrate-another-background-harness) through an adapter and keep the same desktop actions and task cards. |
+| Your team already uses a background execution framework. | Developers can [integrate another Background Harness](docs/guide/en/harness.md) through an adapter and keep the same desktop actions and task cards. |
 
 ## 🚀 Quick start
 
@@ -98,7 +98,7 @@ During sharing, FlowDive can click and type automatically. Screenshots, instruct
 | --- | --- |
 | Voice input | Run `make models` once, then [turn on the microphone](docs/guide/en/controls.md). Silero VAD detects speech and SenseVoice transcribes it. Audio stays on your Mac. |
 | Delegation and compaction | `make setup` installs the default runtime. [Enable background work](docs/guide/en/tasks.md) in **Sharing & permissions**. Ordinary tasks can run commands, access the network and read or write local files. Compaction is read-only. [Review permissions](docs/guide/en/privacy.md) |
-| Other models | Edit the [Responses API settings](docs/guide/en/start.md#model-settings), reload `.env` and restart. Leave `FLOWDIVE_MODEL` empty to select a model in the Mac app. |
+| Other models | Edit the [Responses API settings](docs/guide/en/settings.md#model-settings), reload `.env` and restart. Leave `FLOWDIVE_MODEL` empty to select a model in the Mac app. |
 
 ## 🧠 How FlowDive works
 
@@ -142,7 +142,7 @@ After **Esc** stops the foreground, a late result cannot restart desktop actions
 
 ## 📰 Latest updates
 
-- **December 2026** · The Mac app now uses the [Responses API](docs/guide/en/start.md#model-settings) throughout. [Voice input](docs/guide/en/controls.md#talk-or-type) runs on your Mac and needs no speech service key.
+- **December 2026** · The Mac app now uses the [Responses API](docs/guide/en/settings.md#model-settings) throughout. [Voice input](docs/guide/en/controls.md#talk-or-type) runs on your Mac and needs no speech service key.
 - **December 2026** · Watch the [parallel ReMe session](docs/demo/reme-flowdive.mp4), inspect the [command timeline](docs/demo/recording.md), or try [voice control in QQ Music and Word](docs/guide/en/examples.md#voice-commands).
 - **December 2026** · [Long sessions](docs/guide/en/context.md) now use the token count reported by the foreground model to schedule compaction. [View the changelog](CHANGELOG.md).
 
@@ -165,12 +165,14 @@ These are individual successful runs on synthetic data, measured from the instru
 
 ## 📚 Documentation
 
-| I want to… | Read |
+| Section | Pages |
 | --- | --- |
-| Get started | [Installation](docs/guide/en/start.md) · [Demos](docs/guide/en/examples.md) |
-| Use the Mac app | [Voice and controls](docs/guide/en/controls.md) · [Data and permissions](docs/guide/en/privacy.md) |
-| Understand the agent | [Action loop](docs/guide/en/workflow.md) · [Delegation](docs/guide/en/tasks.md) · [Context compaction](docs/guide/en/context.md) |
-| Extend or evaluate FlowDive | [Development](docs/guide/en/develop.md) · [Prompts](docs/guide/en/prompts.md) · [Results](docs/guide/en/results.md) |
+| Quick start | [Run your first task](docs/guide/en/start.md) · [Models and features](docs/guide/en/settings.md) |
+| Guides | [FlowDive overview](https://agentscope-ai.github.io/FlowDive/overview.html) · [Voice and controls](docs/guide/en/controls.md) · [Data and permissions](docs/guide/en/privacy.md) · [Recorded examples](docs/guide/en/examples.md) |
+| How it works | [Shared control](docs/guide/en/workflow.md) · [Background tasks](docs/guide/en/tasks.md) · [Context compaction](docs/guide/en/context.md) |
+| Developers | [Development setup](docs/guide/en/develop.md) · [Background Harness](docs/guide/en/harness.md) · [Desktop protocol](docs/guide/en/protocol.md) |
+| Prompts | [Model roles](docs/guide/en/prompts.md) · [Action reference](docs/guide/en/actions.md) |
+| Research | [Desktop evaluation](docs/guide/en/results.md) · [H20 experiments](docs/guide/en/experiments.md) |
 
 ## 👥 Contributors
 

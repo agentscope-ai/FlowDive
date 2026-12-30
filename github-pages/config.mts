@@ -1,27 +1,27 @@
 import { defineConfig } from 'vitepress'
+import type { DefaultTheme } from 'vitepress'
 
 import { base, groups, project } from './routes.mjs'
 
 function language(zh: boolean) {
   const root = zh ? '/zh/' : '/'
-  const sidebar = groups.map(group => ({
-    text: zh ? group.zh : group.en,
-    items: group.pages.map(([slug, en, cn]) => ({ text: zh ? cn : en, link: root + slug }))
-  }))
+  const nav: DefaultTheme.NavItem[] = []
+  const sidebar: DefaultTheme.SidebarMulti = {}
+  for (const group of groups) {
+    const text = zh ? group.zh : group.en
+    const items = group.pages.map(([slug, en, cn]) => ({ text: zh ? cn : en, link: root + slug }))
+    const activeMatch = '^(?:' + items.map(item => item.link).join('|') + ')$'
+    nav.push({ text, link: items[0].link, activeMatch })
+    for (const { link } of items) sidebar[link + '.md'] = [{ text, items }]
+  }
   return {
     label: zh ? '简体中文' : 'English',
     lang: zh ? 'zh-CN' : 'en-US',
     description: zh ? '语音在 Mac 上识别，回复以文字显示。前台操作和后台任务共用 Responses API。' :
       'Control your Mac with local voice input or text. Desktop actions and background tasks share one Responses API configuration.',
     themeConfig: {
-      sidebar,
-      nav: [
-        { text: zh ? '快速开始' : 'Quick start', link: root + 'start' },
-        { text: zh ? '使用指南' : 'Guides', items: sidebar.slice(0, 2) },
-        { text: zh ? '工作原理' : 'How it works', items: sidebar[2].items },
-        { text: zh ? '开发与评测' : 'Developers', items: sidebar[3].items }
-      ],
-      outline: { label: zh ? '本页目录' : 'On this page' },
+      sidebar, nav,
+      outline: { level: [2, 3], label: zh ? '本页目录' : 'On this page' },
       docFooter: { prev: zh ? '上一页' : 'Previous', next: zh ? '下一页' : 'Next' },
       sidebarMenuLabel: zh ? '目录' : 'Menu',
       returnToTopLabel: zh ? '返回顶部' : 'Return to top',

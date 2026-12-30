@@ -1,25 +1,31 @@
-# Prompts and actions
+# Model roles and prompts
 
-The Mac accepts a user request in ordinary language. The foreground model writes a short action in English. Choose the interface and prompt language with `FLOWDIVE_LANGUAGE=en` or `FLOWDIVE_LANGUAGE=zh` before launch. The default is Chinese.
+You can ask FlowDive to “compare the three quotes and save the cheapest one as a draft.” One [model configuration](settings.md) serves four roles. Each role gets its own instructions and returns a different kind of result.
 
 ## Four model roles
 
-| Role | Expected result | Source |
+<!-- prompt:reader -->
+
+| Prompt | When it runs | What it returns |
 | --- | --- | --- |
-| Foreground | One complete action for the latest frame | [Action prompt](../../../agent/src/flowdive/builtin/prompts/en/foreground.md) |
-| Review | A verdict, evidence and the next step if needed | [Review prompt](../../../agent/src/flowdive/builtin/prompts/en/review.md) |
-| Delegation | A short brief and, when useful, a longer artifact | [Task prompt](../../../agent/src/flowdive/builtin/prompts/en/delegate.md) |
-| Compaction | A replacement memory with goals, evidence, restrictions and unfinished work | [Memory prompt](../../../agent/src/flowdive/builtin/prompts/en/compact.md) |
+| [Fast](../../../agent/src/flowdive/builtin/prompts/en/foreground.md) | Every foreground step | One action based on the latest screen, such as `type:"12"` in the quantity field. |
+| [Slow](../../../agent/src/flowdive/builtin/prompts/en/review.md) | When optional review is enabled | A verdict, evidence and any next step. A keypress alone cannot prove a draft was saved. |
+| [Delegate](../../../agent/src/flowdive/builtin/prompts/en/delegate.md) | When the foreground hands off independent work | A brief with the lowest delivered price and its source. A longer report can accompany it. |
+| [Compact](../../../agent/src/flowdive/builtin/prompts/en/compact.md) | When a long session needs a shorter history | A summary that preserves the winning quote, the “draft only” constraint and any unresolved work. |
 
 ## Read a trace
 
-Each row below describes a separate step. These examples explain the protocol. Type natural language in the floating bar.
+Here is an illustrative sequence. Each row is one model response. Use ordinary language in the floating bar.
 
-| Example output | What the controller needs |
+| Output | What happens before the next step |
 | --- | --- |
-| `delegate:compare chair quotes` | Background permission and material for the comparison |
-| `key:cmd+end` | The intended Word document and a valid keyboard target |
-| `wait:D7` | A task registered as D7 and a reason to wait for its result |
-| `key:cmd+s` | The right document with the intended changes already visible |
+| `delegate:compare delivered prices` | The Mac registers a [background task](tasks.md) and returns its ID, such as `D7`. |
+| `type:"12"` | With the quantity field focused, the Mac enters the value. Fast checks a fresh screenshot. |
+| `wait:D7` | If the cost is still missing and all independent work is done, Fast waits for that specific result. |
+| `type:"540"` | Once the quotes confirm the lowest total and the amount field has focus, the Mac fills it in. |
 
-The [parser](../../../agent/src/flowdive/components/foreground/commands.py) rejects multiple commands in a single response. The optional [reviewer](../../../agent/src/flowdive/components/foreground/review.py) checks what happened. An input receipt alone cannot prove a save. The [Word example](examples.md) adds a separate disk check to verify the outcome.
+Saving and checking the draft still remain. The [action reference](actions.md) explains what each command does. The [purchase form test](examples.md#save-a-draft-in-the-local-form) checks the saved fields, save count and submission count separately.
+
+## Switch languages
+
+Launch with `FLOWDIVE_LANGUAGE=en make app` for English or `FLOWDIVE_LANGUAGE=zh make app` for Chinese, the default. This setting changes the interface and prompts. Action names and shortcuts stay in English.

@@ -1,25 +1,31 @@
-# 提示词与动作
+# 模型角色与提示词
 
-用户在浮条里用自然语言表达需求，前台模型输出简短的英文动作。启动前设置 `FLOWDIVE_LANGUAGE=zh` 或 `FLOWDIVE_LANGUAGE=en` 选择界面和提示词语言，默认中文。
+你可以直接说“帮我比一下这三份报价，选最便宜的，只存草稿”。FlowDive 共用[一套模型配置](settings.md)，根据当前要做的事切换提示词。每个角色负责一种结果。
 
 ## 四种模型职责
 
-| 角色 | 预期结果 | 原始提示词 |
+<!-- prompt:reader -->
+
+| 提示词 | 什么时候用 | 返回什么 |
 | --- | --- | --- |
-| 前台 | 针对最新画面的一条完整动作 | [动作提示词](../../../agent/src/flowdive/builtin/prompts/zh/foreground.md) |
-| 复核 | 结论、证据和必要的下一步 | [复核提示词](../../../agent/src/flowdive/builtin/prompts/zh/review.md) |
-| 委派 | 简报和可选的长文交付物 | [任务提示词](../../../agent/src/flowdive/builtin/prompts/zh/delegate.md) |
-| 压缩 | 保留目标、证据、限制和未完成事项的记忆 | [记忆提示词](../../../agent/src/flowdive/builtin/prompts/zh/compact.md) |
+| [Fast 前台](../../../agent/src/flowdive/builtin/prompts/zh/foreground.md) | 每一步桌面操作 | 根据最新画面给出一个动作。例如光标在数量栏里，就返回 `type:"12"`。 |
+| [Slow 复核](../../../agent/src/flowdive/builtin/prompts/zh/review.md) | 用户启用复核时 | 结论、证据和必要的下一步。只有按键回执，还无法证明草稿已保存。 |
+| [后台委派](../../../agent/src/flowdive/builtin/prompts/zh/delegate.md) | 前台交出一项独立工作时 | 一份简报，注明含运费的最低总价和依据。需要时可以附上完整报告。 |
+| [上下文压缩](../../../agent/src/flowdive/builtin/prompts/zh/compact.md) | 会话变长，需要整理早期记录时 | 保留最低价、“只存草稿”的限制和未完成事项，供后续继续操作。 |
 
 ## 怎样读一段操作记录？
 
-下面每一行分别代表一个步骤，用于解释内部协议。在浮条中直接说出需求即可。
+下面是一段示例，每行都是模型的一次独立回复。在浮条中直接说出需求即可。
 
-| 模型输出示例 | 控制器需要的条件 |
+| 模型输出 | 下一步之前发生了什么 |
 | --- | --- |
-| `delegate:比较办公椅报价` | 已授权后台，有可供比价的材料 |
-| `key:cmd+end` | 当前是目标 Word 文档，键盘输入目标有效 |
-| `wait:D7` | 已登记编号为 D7 的任务，确实需要等待该任务结果 |
-| `key:cmd+s` | 目标文档中已出现需要保存的修改 |
+| `delegate:比较含运费的总价` | Mac 登记[后台任务](tasks.md)，回执给出任务编号，假设为 `D7`。 |
+| `type:"12"` | 数量栏已有焦点，Mac 输入数量。Fast 从新截图确认数值。 |
+| `wait:D7` | 如果还缺总价，且能独立完成的工作都做完了，前台等这项任务返回。 |
+| `type:"540"` | 报价确认最低总价后，在金额栏已有焦点的前提下填入金额。 |
 
-[指令解析器](../../../agent/src/flowdive/components/foreground/commands.py)会拒绝一次回复中的多条指令。开启 Slow 后，[复核逻辑](../../../agent/src/flowdive/components/foreground/review.py)会检查实际变化。单凭按键回执无法证明保存成功，[Word 实测](examples.md)还会独立读回磁盘文件。
+接下来还要保存并核对草稿。[动作速查](actions.md)解释每条指令能做什么。[采购表实测](examples.md#在本地采购表里保存草稿)分别核对了保存的字段、保存次数和提交次数。
+
+## 切换语言
+
+默认中文。使用 `FLOWDIVE_LANGUAGE=en make app` 以英文启动，或用 `FLOWDIVE_LANGUAGE=zh make app` 切回中文。设置会同时切换界面和提示词，动作名和快捷键始终用英文。

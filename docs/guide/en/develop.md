@@ -1,40 +1,49 @@
 # Develop FlowDive
 
-A Swift app and a Python controller run on the Mac. The controller calls the configured Responses API endpoint. The [Linux server plugin](../../../server/README.md) is a separate experiment. No Linux service is required to develop the app.
+Start by tracing one click to decide where to make a change. The first test runs locally without calling a model or moving your mouse.
 
-| Change | Start here |
+## Set up a development environment
+
+Use macOS 14+, Python 3.12 and the Xcode Command Line Tools with Swift 5.10+. Run these commands from the repository root.
+
+```bash
+python3.12 -m venv .venv
+make setup
+.venv/bin/python -m pytest -q agent/tests/test_commands.py -k action_payload
+```
+
+The [command tests](../../../agent/tests/test_commands.py) parse `click:7,21` as a left click and check its coordinates and button. Once they pass, run `make build` to check the app configuration and build `macos/.build/FlowDive.app`. The Makefile finds the project's `.venv` automatically.
+
+To use the desktop, configure the model in the [installation guide](start.md) and run `source .env && make app` in the same terminal. The Swift app starts the Python controller on your Mac. The controller calls the configured Responses API. The [experimental Linux plugin](../../../server/README.md) is optional.
+
+## Trace a click through the code
+
+| Question | Start here |
 | --- | --- |
-| Capture and input | [Swift executor](../../../macos/FlowDive/Desktop/ActionExecutor.swift) |
-| Voice interruption and task cards | [App session](../../../macos/FlowDive/Agent/SessionModel.swift) |
-| One foreground turn | [Decision loop](../../../agent/src/flowdive/components/foreground/turn.py) |
-| Background work and cancellation | [BaseBackground interface](../../../agent/src/flowdive/components/background/base.py) |
-| History, snapshots and recovery | [Session journal](../../../agent/src/flowdive/components/session/local.py) |
-
-## Integrate another Background Harness
-
-The Background Harness runs delegated tasks and history compaction. See the [setup instructions](../../../docs/delegate.md#运行方式) for the current implementation. To integrate another framework, implement `BaseBackground`, register the adapter and adjust initialization in the [application](../../../agent/src/flowdive/application.py), then update the [component configuration](../../../agent/src/flowdive/builtin/config/default.yaml) and tool bindings. Editing `.env` alone cannot switch frameworks.
-
-| Method | Adapter responsibilities |
-| --- | --- |
-| `run` | Run asynchronously with the session, task ID, hint, snapshot directory and selected model. Return a brief for a delegate or a candidate summary for `compact=True`. |
-| `cancel` | Request cancellation by session and task ID. Return whether the request was accepted. Release the worker slot after cleanup. |
-| `manage` | List only other active delegates in the same session. Before updating or cancelling, check the user's words, a unique target, the task revision and whether the instruction is still valid. |
-| `materials` | Validate the execution grant supplied by the controller and return the task's snapshot directory to `read_material`. Reject expired grants. |
-
-Background access is off by default. The foreground checks user consent, registers tasks, records results and decides whether to continue on the desktop. Delegates currently have native tools, `read_material` and `manage`. Compaction has only `read_material`. Both internal tools require a valid execution grant. Review [permissions](privacy.md) and use the [background tests](../../../agent/tests/test_background.py) to check session isolation, cancellation and delivery.
+| Who decides the next step? | The [foreground loop](../../../agent/src/flowdive/components/foreground/turn.py) prepares the observation and calls the model. The [command parser](../../../agent/src/flowdive/components/foreground/commands.py) checks the action and coordinates. |
+| Why did the click never happen? | Match frame and action IDs on the [local WebSocket](protocol.md), then inspect the checks in the [Swift executor](../../../macos/FlowDive/Desktop/ActionExecutor.swift). |
+| Who pauses on a voice interruption? | The [app session](../../../macos/FlowDive/Agent/SessionModel.swift) controls input and the UI. The [Python session](../../../agent/src/flowdive/components/foreground/desktop.py) handles interruptions and resumption. |
+| What survives reopening a session? | The [local journal](../../../agent/src/flowdive/components/session/local.py) stores events and images. The [snapshot exporter](../../../agent/src/flowdive/components/session/snapshot.py) prepares materials for background work. |
+| How can I change background frameworks? | Follow the [Background Harness integration guide](harness.md) for execution, tool access, cancellation and delivery. |
 
 ## Test a change
 
-After [setup](start.md), use `make check` for controller lint and formatting. Run `make test` on the Mac to include the native offscreen loop. For focused work, use a single Python test file.
+| Scope | Run from the repository root |
+| --- | --- |
+| Controller lint and formatting | `make check` |
+| History compaction | `.venv/bin/python -m pytest -q agent/tests/test_compaction.py` |
+| Swift and Python integration | `.venv/bin/python tests/e2e/native.py` uses a local model stub and an offscreen text field. |
+| Regression tests before submission | `make test` includes the controller, experimental plugin and end-to-end tests. |
 
-```bash
-.venv/bin/python -m pytest -q agent/tests/test_compaction.py
-```
-
-The [contribution guide](../../../CONTRIBUTING.md) covers privacy, test evidence and pull requests. Check the [roadmap](../../../ROADMAP.md) before making a large change.
+Regular tests need no model key. The optional `make test-live` calls the configured service and may incur charges. Include a minimal reproduction, test results and untested cases in your report. Remove keys, personal paths and screen contents. Check the [roadmap](../../../ROADMAP.md) and [contribution guide](../../../CONTRIBUTING.md) before a larger change.
 
 ## Work on documentation
 
-The site builds from both READMEs and the matching guides in `docs/guide/`. Edit the READMEs for changes to the overview, the slogan or the homepage examples. Run `make docs` with Node 22.13 or newer, then `npm --prefix github-pages run preview`. See the [site instructions](../../../github-pages/README.md) and [engineering notes in Chinese](../../../docs/index.md).
+Both READMEs supply the homepage examples and project overviews. Keep guides in `docs/guide/en/` and `docs/guide/zh/` in sync. With Node 22.13+ and npm, build and preview from the repository root.
 
-[Trace a prompt](prompts.md) · [Reproduce the examples](examples.md) · [Evaluate the results](results.md)
+```bash
+make docs
+npm --prefix github-pages run preview
+```
+
+[Site instructions](../../../github-pages/README.md) · [Engineering notes in Chinese](../../../docs/index.md) · [Model roles](prompts.md) · [Recorded examples](examples.md) · [Evaluation results](results.md)

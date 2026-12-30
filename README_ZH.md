@@ -56,7 +56,7 @@ https://github.com/user-attachments/assets/b40ec872-a4c3-4c5b-a518-fa48d7606def
 | 刚要填金额，想先核对运费 | 借助[人机双控](docs/guide/zh/workflow.md)，开口补一句“金额先别填”，前台会暂停待发的操作。也可以直接接手键鼠。 |
 | 比价还要一会儿，数量已经确定 | 把比价[委派给后台](docs/guide/zh/tasks.md)，前台先填数量。只有需要金额时，前台才等结果。 |
 | 聊了很久，最早的要求还得算数 | [上下文压缩](docs/guide/zh/context.md)把早期要求和进度整理成摘要，期间新增的更正和结果完整保留。原始记录仍在 Mac 上。 |
-| 团队已有自己的后台框架 | 开发者可以通过适配器[接入其他 Background Harness](docs/guide/zh/develop.md#接入其他-background-harness)，复用现有桌面操作和任务卡。 |
+| 团队已有自己的后台框架 | 开发者可以通过适配器[接入其他 Background Harness](docs/guide/zh/harness.md)，复用现有桌面操作和任务卡。 |
 
 ## 🚀 快速开始
 
@@ -98,7 +98,7 @@ source .env && make app
 | --- | --- |
 | 语音输入 | 运行一次 `make models`，再[打开麦克风](docs/guide/zh/controls.md)。Silero VAD 判断何时说话，SenseVoice 在 Mac 上转写。音频留在本机。 |
 | 后台委派和历史压缩 | `make setup` 已安装默认框架的依赖。在「共享与权限」中[开启后台任务](docs/guide/zh/tasks.md)。普通委派可执行命令、联网和读写本机文件，压缩任务只读。[先了解权限](docs/guide/zh/privacy.md) |
-| 其他模型 | 修改 [Responses API 配置](docs/guide/zh/start.md#模型配置) 后重新加载 `.env` 并重启。将 `FLOWDIVE_MODEL` 留空可在 Mac 面板里选模型。 |
+| 其他模型 | 修改 [Responses API 配置](docs/guide/zh/settings.md#模型配置) 后重新加载 `.env` 并重启。将 `FLOWDIVE_MODEL` 留空可在 Mac 面板里选模型。 |
 
 ## 🧠 FlowDive 如何工作？
 
@@ -142,7 +142,7 @@ Fast 根据最新截图和本轮必要的参考画面，每次只选下一步。
 
 ## 📰 最新动态
 
-- **2026 年 12 月** · 前后台统一使用 [Responses API](docs/guide/zh/start.md#模型配置)。[语音输入](docs/guide/zh/controls.md#说话或打字)只在本机识别，无需语音服务密钥。
+- **2026 年 12 月** · 前后台统一使用 [Responses API](docs/guide/zh/settings.md#模型配置)。[语音输入](docs/guide/zh/controls.md#说话或打字)只在本机识别，无需语音服务密钥。
 - **2026 年 12 月** · 查看 [ReMe 并行任务实录](docs/demo/reme-flowdive.mp4)和[动作时间表](docs/demo/recording.md)，或试试[用语音操作 QQ 音乐和 Word](docs/guide/zh/examples.md#语音指令)。
 - **2026 年 12 月** · [长会话压缩](docs/guide/zh/context.md)根据前台模型返回的 token 用量触发。[查看更新记录](CHANGELOG.md)。
 
@@ -165,12 +165,14 @@ Fast 根据最新截图和本轮必要的参考画面，每次只选下一步。
 
 ## 📚 文档
 
-| 我想了解 | 推荐阅读 |
+| 栏目 | 文档 |
 | --- | --- |
-| 快速上手 | [安装与排错](docs/guide/zh/start.md) · [实测案例](docs/guide/zh/examples.md) |
-| 操作 Mac | [语音与浮条](docs/guide/zh/controls.md) · [数据与权限](docs/guide/zh/privacy.md) |
-| 理解智能体 | [动作循环](docs/guide/zh/workflow.md) · [任务委派](docs/guide/zh/tasks.md) · [上下文压缩](docs/guide/zh/context.md) |
-| 开发与评测 | [开发指南](docs/guide/zh/develop.md) · [提示词](docs/guide/zh/prompts.md) · [实测结果](docs/guide/zh/results.md) |
+| 快速开始 | [运行第一个任务](docs/guide/zh/start.md) · [模型与可选功能](docs/guide/zh/settings.md) |
+| 使用指南 | [项目概览](https://agentscope-ai.github.io/FlowDive/zh/overview.html) · [语音与浮条](docs/guide/zh/controls.md) · [数据与权限](docs/guide/zh/privacy.md) · [复现实测](docs/guide/zh/examples.md) |
+| 工作原理 | [双控与打断](docs/guide/zh/workflow.md) · [任务委派](docs/guide/zh/tasks.md) · [上下文压缩](docs/guide/zh/context.md) |
+| 开发者 | [开发与测试](docs/guide/zh/develop.md) · [接入后台框架](docs/guide/zh/harness.md) · [桌面通信协议](docs/guide/zh/protocol.md) |
+| 提示词 | [模型角色](docs/guide/zh/prompts.md) · [动作速查](docs/guide/zh/actions.md) |
+| 评测与研究 | [桌面端评测](docs/guide/zh/results.md) · [H20 前缀复用实验](docs/guide/zh/experiments.md) |
 
 ## 👥 贡献者
 

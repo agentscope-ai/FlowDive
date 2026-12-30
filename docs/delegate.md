@@ -1,6 +1,6 @@
 # Background Harness 与 Mac 后台任务
 
-FlowDive 通过 [`BaseBackground`](../agent/src/flowdive/components/background/base.py) 接入后台执行框架。前台持有桌面和会话，后台根据快照执行任务、返回结果。接入其他框架时，请按[适配指南](guide/zh/develop.md#接入其他-background-harness)实现执行、取消、管理和材料访问。
+FlowDive 通过 [`BaseBackground`](../agent/src/flowdive/components/background/base.py) 接入后台执行框架。前台持有桌面和会话，后台根据快照执行任务、返回结果。接入其他框架时，请按[适配指南](guide/zh/harness.md)实现执行、取消、管理和材料访问。
 
 用户说「对比三家报价，打开采购表」。前台发出 `delegate:对比报价`，收到 `D1` 后就能继续打开表格。需要金额时才发 `wait:D1`。后台只交付材料。是否继续填表由前台结合用户最新要求、新截图和焦点检查决定。
 
@@ -16,7 +16,7 @@ FlowDive 通过 [`BaseBackground`](../agent/src/flowdive/components/background/b
 
 ## 运行方式
 
-`make setup` 通过 `reme-app[agents]` 安装默认后台执行框架及其运行依赖。启动应用前按[模型配置](guide/zh/start.md#模型配置)设置 `FLOWDIVE_API_KEY`。前台和默认后台框架都调用 `FLOWDIVE_BASE_URL` 下的 `/responses`，后台还需要工具调用。只有本机回环地址允许留空密钥，此时默认适配器使用固定占位值 `local` 建立连接。
+`make setup` 通过 `reme-app[agents]` 安装默认后台执行框架及其运行依赖。启动应用前按[模型配置](guide/zh/settings.md#模型配置)设置 `FLOWDIVE_API_KEY`。前台和默认后台框架都调用 `FLOWDIVE_BASE_URL` 下的 `/responses`，后台还需要工具调用。只有本机回环地址允许留空密钥，此时默认适配器使用固定占位值 `local` 建立连接。
 
 「助手模型」默认是 DeepSeek（`deepseek-v4.1-flash-1214`）。Fast、Slow 和本轮新发起的委派、压缩共用 [`start.model`](protocol.md#一轮桌面操作)。切换后，已运行的任务沿用原模型。两个后台角色各有独立提示和工具，[思考强度](../agent/src/flowdive/builtin/config/default.yaml)均为 `xhigh`。
 

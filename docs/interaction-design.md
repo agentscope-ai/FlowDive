@@ -67,7 +67,7 @@ Responses API · Fast、Slow、委派和压缩共用本轮助手模型
 
 ### 助手模型
 
-设置 `FLOWDIVE_MODEL` 时，Mac「共享与权限」面板显示指定的模型 ID。留空时可以使用下表中的预设。Fast、Slow、委派和压缩共用所选模型和 [Responses API 配置](guide/zh/start.md#模型配置)。每个角色保留自己的提示与工具权限。语音识别只在本机进行。
+设置 `FLOWDIVE_MODEL` 时，Mac「共享与权限」面板显示指定的模型 ID。留空时可以使用下表中的预设。Fast、Slow、委派和压缩共用所选模型和 [Responses API 配置](guide/zh/settings.md#模型配置)。每个角色保留自己的提示与工具权限。语音识别只在本机进行。
 
 | 菜单名称 | 百炼模型 ID |
 | --- | --- |

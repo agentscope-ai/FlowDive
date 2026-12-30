@@ -1,6 +1,6 @@
 # 前台动作协议
 
-[本轮选择的模型](protocol.md#一轮桌面操作)默认只使用 Fast。Fast 关闭思考，每步只返回一行英文动作指令。可选的 Slow 开启思考，只返回[复核结果](#完成与复核)。Python 收到 `finish_reason=stop` 和 `[DONE]`、读完 SSE 后才解析指令，Swift 在派发前核对桌面状态和权限。
+[本轮选择的模型](protocol.md#一轮桌面操作)默认只使用 Fast。Fast 关闭思考，每步只返回一行英文动作指令。可选的 Slow 开启思考，只返回[复核结果](#完成与复核)。Python 收到 `response.completed`、读完事件流并[核对完整回复](../agent/src/flowdive/components/inference/responses.py)后才解析指令。Swift 在派发前核对桌面状态和权限。
 
 ## 不操作桌面，先验证一条指令
 

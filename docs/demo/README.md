@@ -27,7 +27,7 @@ The shorter script below is a rehearsal variant. For the exact wording and timin
 ## Setup
 
 - Enable [background tasks](../guide/en/tasks.md) in FlowDive. The recording used DeepSeek V4.1 Flash (`deepseek-v4.1-flash-1214`) through DashScope for both Fast and the background task, with Slow review off and background reasoning set to `xhigh`.
-- Use one shared display. Load [the model settings](../guide/en/start.md#model-settings) with `source .env`, then run `FLOWDIVE_LANGUAGE=en make app` for English controls, prompts and replies. Keep the Mac's own language settings unchanged.
+- Use one shared display. Load [the model settings](../guide/en/settings.md#model-settings) with `source .env`, then run `FLOWDIVE_LANGUAGE=en make app` for English controls, prompts and replies. Keep the Mac's own language settings unchanged.
 - Enable background tasks and history compaction. Delegated tasks have native tools and full access (`native_tools: true`, `sandbox: full-access`). They can run commands, access the network and read or write files with the current user's permissions. Compaction remains read-only.
 - Keep the microphone off and type each prompt. The demo needs no speech models. The floating bar shows the replies. This setup sends screenshots and instructions to DashScope. See [Data and permissions](../guide/en/privacy.md).
 - Run the full sequence once before recording a silent take. Use a fresh session and a blank Chrome window for each run.

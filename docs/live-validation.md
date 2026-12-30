@@ -1,6 +1,6 @@
 # FlowDive 实机联调记录
 
-**当前 Mac 版**使用本地 Silero VAD 和 SenseVoice，回复以文字显示。[语音自测](diagnostics.md#自测)和[模型配置](guide/zh/start.md#模型配置)适用于当前版本。下文保留旧版云端识别、语音合成和 H20 测试的历史记录。
+**当前 Mac 版**使用本地 Silero VAD 和 SenseVoice，回复以文字显示。[语音自测](diagnostics.md#自测)和[模型配置](guide/zh/settings.md#模型配置)适用于当前版本。下文保留旧版云端识别、语音合成和 H20 测试的历史记录。
 
 ## 本地语音与 Responses API
 
@@ -9,6 +9,7 @@
 | 验证 | 结果 |
 | --- | --- |
 | 构建与回归 | `make check build test` 通过。控制器 298 项，独立服务 485 项，插件联调 1 项，Swift 56 项，共 840 项。Swift 测试启用了 `FLOWDIVE_TEST_LOCAL_ASR=1` 和 `FLOWDIVE_LOG_LEVEL=off` |
+| [发布前复测](https://github.com/agentscope-ai/FlowDive/commit/ac9def58696417462afb6bb236fe6fd755fccaac) | 在单独的 Python 3.12 虚拟环境运行 `make check build test`。控制器 314 项，独立服务 485 项，插件联调 1 项，Swift 57 项。共 857 项全部通过，含本地语音识别 |
 | [中断后重开麦克风](../macos/FlowDiveTests/LocalSpeechTests.swift) | 第一条音频在起声时中断。重开后只收到一次「打开计算器」定稿 |
 | [默认 Fast](../tests/live/foreground.py) | `python tests/live/foreground.py --speech` 调用真实模型。播放中点击一次，已暂停时零点击 |
 | 启用 Slow | 加上 `--slow` 后两种初始状态各复核一次，点击次数仍为 1 和 0 |

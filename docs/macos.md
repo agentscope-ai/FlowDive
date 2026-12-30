@@ -4,7 +4,7 @@ Mac 上只打开一个应用。菜单栏的飞鸟图标用于开始、结束、�
 
 ## 运行开发版
 
-使用 macOS 14 或更新系统和 Swift 5.10 以上工具链。在仓库根目录按[安装说明](../README_ZH.md)安装 Python 依赖，按[模型配置](guide/zh/start.md#模型配置)导出 `FLOWDIVE_API_KEY`，再运行 `make app`。前台和默认后台框架共用模型配置。Swift 负责采音与界面，语音识别无需密钥。
+使用 macOS 14 或更新系统和 Swift 5.10 以上工具链。在仓库根目录按[安装说明](../README_ZH.md)安装 Python 依赖，按[模型配置](guide/zh/settings.md#模型配置)导出 `FLOWDIVE_API_KEY`，再运行 `make app`。前台和默认后台框架共用模型配置。Swift 负责采音与界面，语音识别无需密钥。
 
 用 Xcode 26 或更新版本构建时，同一个应用包会根据系统版本自动选择外观。macOS 26 及以上使用原生 Liquid Glass，macOS 14 和 15 使用系统磨砂材质。使用旧版 Xcode 构建时只提供磨砂材质。浮条和展开面板都跟随系统深浅色，开启「降低透明度」后改用不透明背景。
 
