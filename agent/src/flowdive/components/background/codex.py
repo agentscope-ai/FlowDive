@@ -10,7 +10,7 @@ from reme_app import FlowError, Ref, Settings, register
 from reme_app.components.agent_wrapper import BaseAgentWrapper
 
 from ...diagnostics import log
-from ...schema import DEFAULT_MODEL, Manage, Model
+from ...schema import Manage, Model, configured_model
 from .base import BaseBackground
 from .compact import candidate
 from .delegate import deliver, revise
@@ -136,11 +136,12 @@ class CodexBackground(BaseBackground):
         hint: str,
         directory: Path,
         *,
-        model: Model = DEFAULT_MODEL,
+        model: Model | None = None,
         compact: bool = False,
         user_text: str = "",
         edits_closed: asyncio.Event | None = None,
     ) -> str:
+        model = model or configured_model()
         key = (session, task)
         if key in self._active:
             raise ValueError("Duplicate active task")

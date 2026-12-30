@@ -2,7 +2,7 @@
 
 ## What the two tests measured
 
-Both tests used a native Mac test entry point, the Python controller, DeepSeek V4.1 Flash for foreground work and Codex with Qwen3.8 Max for the comparison. The inputs were fictional. Timings below start when the controller receives the instruction. They exclude startup and the final pause in the video.
+Both tests used a native Mac test entry point and the Python controller. DeepSeek V4.1 Flash handled desktop actions. A background task used Qwen3.8 Max to compare quotes. The inputs were fictional. Timings below start when the controller receives the instruction. They exclude startup and the final pause in the video.
 
 | Event | Word | Purchase form |
 | --- | ---: | ---: |

@@ -11,7 +11,7 @@ const site = 'site'
 rmSync(site, { recursive: true, force: true })
 for (const path of ['.vitepress', 'zh', 'public']) mkdirSync(join(site, path), { recursive: true })
 for (const path of ['config.mts', 'routes.mjs', 'theme']) cpSync(path, join(site, '.vitepress', path), { recursive: true })
-for (const file of ['parallel.svg', 'desktop.svg', 'flowdive.svg']) {
+for (const file of ['flowdive.svg', 'parallel.svg', 'desktop.svg', 'compaction.svg', 'delegate.svg']) {
   cpSync('../docs/figure/' + file, 'site/public/' + file)
 }
 for (const file of ['reme-flowdive.mp4', 'reme-flowdive.jpg']) {
@@ -43,8 +43,8 @@ for (const lang of ['en', 'zh']) {
     if (!block) throw Error('Missing README section ' + icon)
     return block.trim()
   }
-  const headline = zh ? '用语音或文字操作 Mac，后台同时处理耗时的任务。' :
-    'Control your Mac by voice or text while background agents work on longer tasks.'
+  const headline = zh ? '说一句，或打几个字。前台操作 Mac，后台并行工作，你可以随时接手。' :
+    'Use voice or text to control your Mac, delegate work in parallel and take over at any time.'
   const movie = '<DemoPlayer />'
   // Keep guide links on the site. Resolve other repository paths against the source tree.
   const fromReadme = text => text.replace(/\]\(([^)\s]+)\)/g, (whole, path) => {
@@ -73,31 +73,32 @@ for (const lang of ['en', 'zh']) {
       '<a href="./' + slug + '.html">' + (zh ? cn : en) + '</a>').join('')
     return '<section><h3>' + group[lang] + '</h3>' + items + '</section>'
   }).join('\n')
-  const intro = section('💡')
+  // The player already has a place above the introduction on the homepage.
+  const intro = section('💡').split(/(?=^### )/m).filter(part => !part.includes('<!-- demo:player -->')).join('')
+  const enlarge = zh ? '放大查看流程图 ↗' : 'Open full-size diagram ↗'
+  const illustrated = markdown => fromReadme(markdown).replace(
+    /^<img src="\/([\w-]+\.svg)" [^>]*>/gm,
+    (image, file) => '<a class="zoom" href="' + prefix + file + '" target="_blank" rel="noopener">' +
+      image + '<span>' + enlarge + '</span></a>'
+  )
   const quickStart = section('🚀')
-  const diagram = intro.match(/<img [^>]*parallel\.svg[^>]*>/)?.[0]
-  if (!diagram) throw Error('Missing overview diagram')
-  const features = intro.split('\n').filter(line => line.startsWith('- ')).join('\n')
-  const scenario = intro.match(/^### .+\n\n> .+/m)?.[0].replace(/^### /, '## ')
-  if (!scenario || !features) throw Error('Missing README example in ' + lang)
-  const install = quickStart.match(/```bash[\s\S]*?```/)?.[0]
-  if (!install || !read('../' + guide + 'start.md').includes(install.slice(0, -3)))
-    throw Error('README installation commands drifted from the guide')
+  const commands = quickStart.match(/```bash[\s\S]*?```/g) || []
+  const start = read('../' + guide + 'start.md')
+  if (commands.length !== 3 || !commands.every(block => start.includes(block)))
+    throw Error('Keep install, configuration and launch commands in sync for ' + lang)
   const variables = {
     title: zh ? 'Mac 桌面智能体' : 'Computer use for macOS',
-    headline, links, project, movieTitle, demo: body.join('\n\n'), install, scenario,
+    headline, links, project, movieTitle, demo: body.join('\n\n'),
+    setup: fromReadme(quickStart.slice(quickStart.indexOf('\n')).trim()),
     slogan: zh ? slogan.replace(/并行.*$/, '<span>$&</span>') : slogan,
     quick: zh ? '快速开始' : 'Quick start',
     watch: zh ? '看 95 秒演示' : 'Watch 95s demo',
     overview: zh ? '项目概览' : 'Overview',
-    features: fromReadme(features),
-    enlarge: zh ? '放大查看流程图 ↗' : 'Open full-size diagram ↗',
-    diagramURL: prefix + 'parallel.svg',
-    diagram: fromReadme(diagram),
+    intro: illustrated(intro.trim()),
+    optional: fromReadme(section('🔌')),
+    design: illustrated(section('🧠')),
     why: fromReadme(section('✨')),
     news: fromReadme(section('📰')),
-    nextStep: zh ? '参照 [配置示例](' + repo + '.env.example) 创建 `.env` 并填写 `DASHSCOPE_API_KEY`，依次执行 `source .env` 和 `make app`。[第一次选屏和输入](./start.md) · [数据与权限](./privacy.md)' :
-      'Copy [the example](' + repo + '.env.example) to `.env` and set `DASHSCOPE_API_KEY`. Run `source .env`, then `make app`. [Try your first action](./start.md) · [Data and permissions](./privacy.md)',
     docs: zh ? '文档' : 'Documentation',
     contribute: zh ? '参与贡献' : 'Contribute',
     guideURL: repo + (zh ? 'CONTRIBUTING_ZH.md' : 'CONTRIBUTING.md'),

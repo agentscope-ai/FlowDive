@@ -102,7 +102,7 @@ def _open_target(text: str) -> bool:
     )
 
 
-class SpeechPreview:
+class ReplyPreview:
     """Expose only monotonically growing sentence prefixes for a single say/ask response."""
 
     def __init__(self):

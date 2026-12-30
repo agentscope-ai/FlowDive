@@ -28,7 +28,7 @@ Set up [voice input](controls.md), open a session and speak one command at a tim
 
 ## Prepare the Mac for the two purchasing examples
 
-Follow the [installation steps](start.md). Recording requires macOS 15 or newer, the matching SDK and Codex CLI. Install Microsoft Word and uv for the Word example. Use a terminal with Screen Recording and Accessibility permissions for that example. Keep private content out of the target window.
+Follow the [installation steps](start.md). `make setup` includes the background dependencies. Recording requires macOS 15 or newer and the matching SDK. Install Microsoft Word and uv for the Word example. Use a terminal with Screen Recording and Accessibility permissions for that example. Keep private content out of the target window.
 
 From the repository root, check the input path without calling a provider.
 

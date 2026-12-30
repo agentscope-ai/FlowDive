@@ -8,7 +8,7 @@ import httpx
 import pytest
 
 from flowdive import routes
-from flowdive.components.inference import bailian
+from flowdive.components.inference import responses
 from flowdive.diagnostics import Diagnostics
 
 
@@ -22,20 +22,29 @@ def logs(tmp_path, monkeypatch):
 async def test_link_ws_to_stream_without_content(logs, monkeypatch):
     log = Diagnostics()
     monkeypatch.setattr(routes, "log", log)
-    monkeypatch.setattr(bailian, "log", log)
+    monkeypatch.setattr(responses, "log", log)
     session, scope, turn = (str(uuid4()) for _ in range(3))
     requests = []
 
     def handle(request):
         requests.append(request.headers["X-Request-Id"])
-        return httpx.Response(
-            200,
-            text=(
-                'data: {"choices":[{"delta":{"content":"say:secret-answer"},"finish_reason":"stop"}]}\n\n'
-                'data: {"choices":[],"usage":{"total_tokens":30,"prompt_tokens_details":{"cached_tokens":12}}}\n\n'
-                "data: [DONE]\n\n"
-            ),
-        )
+        text = "say:secret-answer"
+        done = {
+            "type": "response.completed",
+            "response": {
+                "status": "completed",
+                "output": [
+                    {
+                        "type": "message",
+                        "role": "assistant",
+                        "content": [{"type": "output_text", "text": text}],
+                    }
+                ],
+                "usage": {"total_tokens": 30, "input_tokens_details": {"cached_tokens": 12}},
+            },
+        }
+        delta = {"type": "response.output_text.delta", "delta": text}
+        return httpx.Response(200, text="".join(f"data: {json.dumps(item)}\n\n" for item in (delta, done)))
 
     original = httpx.AsyncClient
     monkeypatch.setattr(
@@ -44,7 +53,7 @@ async def test_link_ws_to_stream_without_content(logs, monkeypatch):
     with log.span("turn", turn=turn, session=session, scope=scope):
         routes._record("ws.receive", "start", {"text": "secret-speech", "turn": turn})
         routes._record("ws.receive", "frame", {"jpeg": "secret-jpeg", "after_ms": 180})
-        async with bailian.Bailian(settings={"api_key": "secret-key"}) as client:
+        async with responses.Responses(settings={"api_key": "secret-key"}) as client:
             result = await client.generate("qwen4-max", [{"role": "user", "content": "secret-prompt"}])
             assert result == ("say:secret-answer", 30)
     log.flush()
@@ -59,7 +68,7 @@ async def test_link_ws_to_stream_without_content(logs, monkeypatch):
     assert by_event["ws.receive"]["after_ms"] == 180
     assert by_event["inference.first_token"]["elapsed_ms"] >= 0
     assert by_event["inference.usage"]["cached_tokens"] == 12
-    assert by_event["http.chat.end"]["request"] == by_event["inference.usage"]["request"] == requests[0]
+    assert by_event["http.responses.end"]["request"] == by_event["inference.usage"]["request"] == requests[0]
 
 
 def test_levels_and_rotation(logs, monkeypatch):

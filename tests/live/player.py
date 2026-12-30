@@ -1,4 +1,4 @@
-"""Opt-in DashScope playback checks. Uses synthetic images, never the real desktop."""
+"""Opt-in Responses API playback checks. Uses synthetic images, never the real desktop."""
 
 import base64
 import os
@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 from reme_app.services.http import HttpService
 
 pytestmark = pytest.mark.skipif(
-    not os.getenv("DASHSCOPE_API_KEY"), reason="Requires DashScope credentials"
+    not os.getenv("FLOWDIVE_API_KEY"), reason="Requires model credentials"
 )
 
 
@@ -152,7 +152,7 @@ def check(ws, request, state, expected):
             )
             return
         else:
-            assert event["type"] == "speech" and state == "hidden", event
+            assert event["type"] == "reply" and state == "hidden", event
     pytest.fail("No final response")
 
 

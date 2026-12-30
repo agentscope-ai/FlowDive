@@ -1,45 +1,58 @@
 # Run your first task
 
-Start with typed input and a blank document. You can try the Mac controller without a microphone, a local GPU or Codex CLI.
+**Start with text and one DashScope API key.** You'll need macOS 14+, Git, Python 3.12 and Xcode command line tools with Swift 5.10+. Try the first action without a GPU, microphone or background access.
 
-## Check the installation
-
-Use macOS 14 or later with Git, Python 3.12 and Swift 5.10 or later. Check `swift --version` and `python3.12 --version` first. Install the Xcode command line tools if Swift is missing.
+## 1. Install
 
 ```bash
 git clone https://github.com/agentscope-ai/FlowDive.git
 cd FlowDive
 python3.12 -m venv .venv
 make setup
-make check
-make test
 ```
 
-The first setup downloads dependencies. The tests exercise the Python controller, the optional server plugin and a Swift loop with simulated responses. They need no paid inference. `make build` creates `macos/.build/FlowDive.app` without opening it. Use `make app` to launch FlowDive with the project’s Python interpreter.
+Setup downloads the dependencies. Check your tools with `swift --version` and `python3.12 --version`. The Makefile picks up the project’s `.venv` automatically.
 
-## Start with text
-
-1. Copy [the environment example](../../../.env.example) to `.env` if you do not have one. Keep the file private. Set `DASHSCOPE_API_KEY` and change `FLOWDIVE_LANGUAGE` to `en`. Cloud requests can incur charges.
-2. Run the commands below. The app appears as a bird in the Mac menu bar.
-3. Open a blank TextEdit document. Move sensitive windows off the display you plan to share.
-4. Start a session, choose that display and click the middle of the floating bar. Type **Point to the File menu**. Look for a temporary ring. Press **Esc** to stop the foreground task.
-5. Stop sharing from the display menu when finished.
+## 2. Set up .env
 
 ```bash
-source .env
-make app
+cp -n .env.example .env
+open -e .env
 ```
 
-Read [what sharing permits](privacy.md) before trying clicks or typing. The menu bar controls remain available when the floating bar is tucked against the right edge.
+Paste your DashScope key after `export FLOWDIVE_API_KEY=`, then save and close the file. The [template](../../../.env.example) sets `FLOWDIVE_BASE_URL` to DashScope and `FLOWDIVE_MODEL` to `deepseek-v4.1-flash-1214`. The copy command preserves any existing `.env`.
 
-Under **Sharing & permissions**, use **Assistant model** to select the model for actions, review, delegation and history compaction. DeepSeek (`deepseek-v4.1-flash-1214`) is the default. A change takes effect on your next instruction. Running tasks keep their original model.
+## 3. Launch
+
+```bash
+source .env && make app
+```
+
+Keep the terminal open. The interface defaults to Chinese. For English, use `source .env && FLOWDIVE_LANGUAGE=en make app` instead. Open a blank TextEdit document and move private windows off the display. Click the bird in the menu bar, start a session, select one display and grant Screen Recording and Accessibility when prompted.
+
+**Try “Point to the File menu.”** Click the middle of the floating bar and type the request. Look for a brief ring around the menu. **Esc** stops foreground actions. Turn off sharing from the display menu when finished.
+
+During sharing, FlowDive can click and type automatically. Screenshots, instructions and relevant history go to your model provider. Requests may incur charges. [Data and permissions](privacy.md)
+
+To launch again, repeat step 3 from the project directory. To verify the installation without paid inference, run `make check` and `make test` after step 1. Running `make build` alone creates `macos/.build/FlowDive.app`.
+
+## Model settings
+
+The app supports the OpenAI Responses API only. Desktop actions, review, delegation and compaction share these three settings. The default setup needs just your key.
+
+| Field | Default behavior |
+| --- | --- |
+| `FLOWDIVE_API_KEY` | Enter your provider key. Leave it empty for a loopback server that accepts requests without authentication. |
+| `FLOWDIVE_BASE_URL` | Defaults to `https://dashscope.aliyuncs.com/compatible-mode/v1`. Use an HTTP(S) URL and API path. Omit `/responses`, credentials, query parameters and fragments. |
+| `FLOWDIVE_MODEL` | Defaults to `deepseek-v4.1-flash-1214`. An explicit model ID overrides the saved choice. Leave it empty to select a model in **Sharing & permissions**. |
+
+Choose a service that supports image input, streaming and reasoning effort. Review also needs JSON output. Background tasks require tool calling. After changes, run `source .env` and restart. The UI defaults to Chinese. Run `FLOWDIVE_LANGUAGE=en make app` for English.
 
 ## Optional features
 
-- **Local speech.** Run `make models`, then enable the microphone. The installer verifies Silero VAD and SenseVoice files under `~/.flowdive/models/`. Set `FLOWDIVE_HOME` to choose another data directory.
+- **Local speech.** Run `make models`, then enable the microphone. Recognition needs no API key. Replies appear as text. The installer verifies Silero VAD and SenseVoice files under `~/.flowdive/models/`. Set `FLOWDIVE_HOME` to choose another data directory.
 - **Offline model import.** Put `silero_vad.onnx`, `sensevoice/model.int8.onnx` and `sensevoice/tokens.txt` under one directory. Run the command below. Existing destination files are verified before reuse.
-- **Cloud speech.** Select DashScope recognition to stream microphone audio to the service. Read replies aloud is a separate switch, off by default.
-- **Background work.** Install Codex CLI, check `codex --version` and enable background work in Sharing & permissions. Review [full access](privacy.md) first. Delegates can run commands, use the network and read or write local files. Codex uses the same DashScope key and base URL. Try the [quote example](workflow.md).
+- **Background work** is off by default. `make setup` includes the default runtime. [Enable delegation and compaction](tasks.md) in **Sharing & permissions**. Review [full access](privacy.md) first. Delegates can run commands, use the network and read or write local files. Try the [quote example](workflow.md).
 
 ```bash
 FLOWDIVE_MODEL_SOURCE=/path/to/models .venv/bin/python -m flowdive.components.speech.download --local-only

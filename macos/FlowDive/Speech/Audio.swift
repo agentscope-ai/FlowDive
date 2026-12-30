@@ -59,47 +59,11 @@ final class MicrophonePCM {
     }
 }
 
-/// Voice processing needs microphone and speaker on the same engine to cancel acoustic echo.
 final class SpeechAudio {
     private var engine: AVAudioEngine?
-    private var node: AVAudioPlayerNode?
-    private struct Packet {
-        let buffer: AVAudioPCMBuffer
-        let played: @MainActor () -> Void
-    }
-    private var pending: [Packet] = []
-    private let format = AVAudioFormat(standardFormatWithSampleRate: 16000, channels: 1)!
     private var finishInput: (() -> Void)?
 
-    // A fresh output-only graph never touches inputNode, even after a previous mic session.
-    private func startEngine(_ next: AVAudioEngine) throws {
-        let player = AVAudioPlayerNode()
-        next.attach(player)
-        next.connect(player, to: next.mainMixerNode, format: format)
-        let playing = node?.isPlaying == true
-        if playing { node?.pause() }
-        do {
-            try next.start()
-        } catch {
-            if playing { node?.play() }
-            throw error
-        }
-        node?.stop()
-        engine?.stop()
-        engine = next
-        node = player
-        for packet in pending { schedule(packet, on: player) }
-        if playing { player.play() }
-    }
-
-    func start() throws -> AsyncStream<Data> { try capture { $0 } }
-
-    func startLocal() throws -> AsyncStream<MicrophoneBlock> {
-        try capture(requireContinuous: true) { MicrophoneBlock(bytes: $0, endMS: UInt64(Date().timeIntervalSince1970 * 1000)) }
-    }
-
-    private func capture<T: Sendable>(requireContinuous: Bool = false,
-                                      _ transform: @escaping (Data) -> T) throws -> AsyncStream<T> {
+    func start() throws -> AsyncStream<MicrophoneBlock> {
         let engine = AVAudioEngine()
         let input = engine.inputNode
         let device = input.inputFormat(forBus: 0)
@@ -107,18 +71,21 @@ final class SpeechAudio {
         try input.setVoiceProcessingEnabled(true)
         let source = input.outputFormat(forBus: 0)
         let converter = try MicrophonePCM(source: source)
-        let (stream, output) = AsyncStream<T>.makeStream(bufferingPolicy: .bufferingNewest(25))
+        let (stream, output) = AsyncStream<MicrophoneBlock>.makeStream(bufferingPolicy: .bufferingNewest(25))
         input.installTap(onBus: 0, bufferSize: 2048, format: source) { buffer, _ in
             do {
                 let bytes = try converter.convert(buffer)
-                if !bytes.isEmpty, case .dropped = output.yield(transform(bytes)), requireContinuous { output.finish() }
+                guard !bytes.isEmpty else { return }
+                let block = MicrophoneBlock(bytes: bytes, endMS: UInt64(Date().timeIntervalSince1970 * 1000))
+                if case .dropped = output.yield(block) { output.finish() }
             } catch {
                 FlowLog.error("audio.conversion", ["code": (error as NSError).code])
                 output.finish()
             }
         }
         do {
-            try startEngine(engine)
+            try engine.start()
+            self.engine = engine
         } catch {
             input.removeTap(onBus: 0)
             output.finish()
@@ -134,64 +101,12 @@ final class SpeechAudio {
         return stream
     }
 
-    func stopRecording() throws {
-        guard let finishInput else { return }
-        finishInput()
-        self.finishInput = nil
-        if pending.isEmpty { stop() }
-        else { try startEngine(AVAudioEngine()) }
-    }
-
     func stop() {
+        guard let engine else { return }
         finishInput?()
         finishInput = nil
-        guard let engine else { return }
-        silence()
         engine.stop()
         self.engine = nil
-        node = nil
         FlowLog.info("audio.stop")
-    }
-
-    func enqueue(_ bytes: Data, played: @escaping @MainActor () -> Void) throws {
-        let count = bytes.count / 2
-        guard count > 0, bytes.count.isMultiple(of: 2),
-              let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(count)),
-              let samples = buffer.floatChannelData else { throw SpeechError.audio }
-        buffer.frameLength = AVAudioFrameCount(count)
-        bytes.withUnsafeBytes { raw in
-            for index in 0..<count {
-                samples[0][index] = Float(raw.loadUnaligned(fromByteOffset: index * 2, as: Int16.self)) / 32768
-            }
-        }
-        if engine == nil { try startEngine(AVAudioEngine()) }
-        guard let node, engine?.isRunning == true else { throw SpeechError.audio }
-        let packet = Packet(buffer: buffer, played: played)
-        pending.append(packet)
-        schedule(packet, on: node)
-    }
-
-    private func schedule(_ packet: Packet, on player: AVAudioPlayerNode) {
-        player.scheduleBuffer(packet.buffer, completionCallbackType: .dataPlayedBack) { [weak self, weak player] _ in
-            Task { @MainActor in
-                // Stopping or replacing a player also fires its outstanding completions.
-                guard let self, let player, self.node === player,
-                      let index = self.pending.firstIndex(where: { $0.buffer === packet.buffer }) else { return }
-                self.pending.remove(at: index).played()
-            }
-        }
-    }
-
-    func play() {
-        if let node, engine?.isRunning == true && !node.isPlaying { node.play() }
-    }
-
-    func pause() {
-        node?.pause()
-    }
-
-    func silence() {
-        pending.removeAll()
-        node?.stop()
     }
 }

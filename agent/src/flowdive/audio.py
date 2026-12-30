@@ -71,9 +71,10 @@ class Microphone:
             await emit("ready", "")
             await self.speech.recognize(self._audio(), emit)
         except FileNotFoundError:
-            command = "python -m flowdive.components.speech.download"
             await self._error(
-                stream, f"请安装本地语音模型 · {command}", f"Install local speech models · {command}"
+                stream,
+                "请在 FlowDive 项目目录运行 make models 安装本地语音模型",
+                "Run make models in the FlowDive project directory to install local speech models",
             )
         except Exception as exc:  # noqa: BLE001 — voice failures leave the desktop usable
             log("asr.failed", level="error", error=type(exc).__name__)

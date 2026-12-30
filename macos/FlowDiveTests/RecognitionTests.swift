@@ -37,7 +37,7 @@ final class RecognitionTests: XCTestCase {
         speech.onDiscard = { discarded += 1 }
         speech.onFinal = { finals.append($0) }
         speech.onUnconfirmed = { _ in XCTFail("Music must not stop the active task") }
-        speech.startLocal(RecordedTransport())
+        speech.start(RecordedTransport())
         let id = try XCTUnwrap(speech.streamID)
         speech.receive(ServerEvent(type: "asr", state: "started", stream: id))
         speech.receive(ServerEvent(type: "asr", state: "discarded", stream: UUID().uuidString))
@@ -54,18 +54,18 @@ final class RecognitionTests: XCTestCase {
     func testOnlyActiveStreamDeliversOneFinalPerUtterance() throws {
         let socket = RecordedTransport()
         let speech = SpeechController()
-        var busy: [Bool] = [], finals: [String] = [], errors: [String] = []
-        speech.onBusy = { busy.append($0) }
+        var starts = 0, finals: [String] = [], errors: [String] = []
+        speech.onBegan = { starts += 1 }
         speech.onFinal = { finals.append($0) }
         speech.onError = { errors.append($0) }
-        speech.startLocal(socket)
+        speech.start(socket)
         let first = try XCTUnwrap(speech.streamID)
         speech.receive(ServerEvent(type: "asr", state: "started", stream: first.uppercased()))
         speech.receive(ServerEvent(type: "asr", state: "partial", text: "稍候", stream: first))
-        speech.startLocal(socket)
+        speech.start(socket)
         XCTAssertEqual(first, speech.streamID)
         for _ in 0..<2 { speech.receive(ServerEvent(type: "asr", state: "final", text: "打开文档", stream: first)) }
-        speech.startLocal(socket)
+        speech.start(socket)
         let second = try XCTUnwrap(speech.streamID)
         XCTAssertNotEqual(first, second)
         speech.receive(ServerEvent(type: "asr", state: "started", stream: first))
@@ -76,7 +76,8 @@ final class RecognitionTests: XCTestCase {
         XCTAssertNil(speech.streamID)
         XCTAssertEqual(finals, ["打开文档"])
         XCTAssertEqual(errors, ["missing"])
-        XCTAssertEqual(busy, [true, false])
+        XCTAssertEqual(starts, 1)
+        XCTAssertFalse(speech.busy)
         XCTAssertEqual(socket.events.map(\.type), ["listen", "mute", "listen", "mute"])
         XCTAssertEqual(socket.events.map(\.stream), [first, first, second, second])
         XCTAssertTrue(socket.packets.isEmpty)
@@ -87,11 +88,9 @@ final class RecognitionTests: XCTestCase {
         let key = UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: key))
         defer { defaults.removePersistentDomain(forName: key) }
-        let model = SessionModel(preferences: defaults)
-        XCTAssertEqual(model.recognition, .local)
+        let model = SessionModel(preferences: defaults, environment: [:])
         XCTAssertEqual(model.agentModel, .deepSeek)
         let first = model.startEvent("A")
-        model.selectRecognition(.bailian)
         model.selectModel(.qwen38)
         model.setSlowReview(true)
         model.allowBackground(true)
@@ -102,12 +101,25 @@ final class RecognitionTests: XCTestCase {
         XCTAssertEqual(first.background, false)
         XCTAssertEqual(second.model, "qwen3.8-max")
         XCTAssertEqual(second.background, true)
-        let reopened = SessionModel(preferences: defaults)
-        XCTAssertEqual(reopened.recognition, .bailian)
+        let reopened = SessionModel(preferences: defaults, environment: [:])
         XCTAssertEqual(reopened.agentModel, .qwen38)
         XCTAssertTrue(reopened.slowReview)
         XCTAssertFalse(reopened.background)
         XCTAssertFalse(model.microphone)
         XCTAssertFalse(reopened.microphone)
+    }
+
+    @MainActor
+    func testConfiguredModelOverridesSavedChoice() throws {
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        defaults.set("qwen4-max", forKey: "foreground")
+        let model = SessionModel(preferences: defaults, environment: [
+            "FLOWDIVE_MODEL": "vendor/vision-v2", "FLOWDIVE_BASE_URL": "https://models.example/v1"
+        ])
+        XCTAssertEqual(model.modelHost, "models.example")
+        XCTAssertEqual(model.startEvent("test").model, "vendor/vision-v2")
+        XCTAssertEqual(defaults.string(forKey: "foreground"), "qwen4-max")
     }
 }

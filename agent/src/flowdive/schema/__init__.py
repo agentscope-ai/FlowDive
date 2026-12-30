@@ -2,7 +2,6 @@
 
 from .action import Action
 from .message import (
-    DEFAULT_MODEL,
     AudioControl,
     Cancel,
     Control,
@@ -17,6 +16,7 @@ from .message import (
     Receipt,
     Start,
     Turn,
+    configured_model,
     incoming,
 )
 from .review import Review
@@ -24,7 +24,6 @@ from .session import Event
 from .task import Manage, ReadMaterial
 
 __all__ = [
-    "DEFAULT_MODEL",
     "Action",
     "AudioControl",
     "Cancel",
@@ -44,5 +43,6 @@ __all__ = [
     "Review",
     "Start",
     "Turn",
+    "configured_model",
     "incoming",
 ]

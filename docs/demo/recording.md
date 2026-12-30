@@ -2,7 +2,7 @@
 
 [Watch the recording](./reme-flowdive.mp4) · [Rehearsal guide](./README.md)
 
-A local driver submitted 15 English text prompts through FlowDive’s Mac input panel. FlowDive controlled Chrome and PowerPoint. Codex CLI created the HTML. Both agents used DeepSeek V4.1 Flash with foreground Slow review off. Speech input, playback and audio capture were off.
+A local driver submitted 15 English text prompts through FlowDive’s Mac input panel. FlowDive controlled Chrome and PowerPoint while a background task created the HTML. Both used DeepSeek V4.1 Flash with foreground Slow review off. Speech input, playback and audio capture were off.
 
 ## Timeline
 

@@ -17,7 +17,7 @@ export PYTHONPATH="$PWD/agent/src${PYTHONPATH:+:$PYTHONPATH}"
 export FLOWDIVE_PYTHON=$("${PYTHON:-.venv/bin/python}" -c 'import sys; print(sys.executable)')
 export FLOWDIVE_LOG_LEVEL=info
 if [[ "${1:-}" != --smoke ]]; then
-    : "${DASHSCOPE_API_KEY:?Set DASHSCOPE_API_KEY to run the live model test}"
+    : "${FLOWDIVE_API_KEY:?Set FLOWDIVE_API_KEY to run the live model test}"
 fi
 swiftc -target "$(uname -m)-apple-macosx15.0" -parse-as-library \
   macos/FlowDive/FlowLog.swift macos/FlowDive/{Agent,Views,Desktop,Speech}/*.swift \

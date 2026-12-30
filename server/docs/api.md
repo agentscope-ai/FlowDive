@@ -2,7 +2,7 @@
 
 [服务入口](../README.md) · [可运行的 HTTP 示例](../smoke.py) · [接口实现](../flowdive_vllm/plugin.py)
 
-本页记录 H20 插件和历史 Mac 客户端的约定。当前桌面版使用[百炼客户端](../../agent/src/flowdive/components/inference/bailian.py)，可用上方 HTTP 示例单独验证插件。
+本页记录 H20 插件和历史 Mac 客户端的约定。当前桌面版使用[Responses API 客户端](../../agent/src/flowdive/components/inference/responses.py)，可用上方 HTTP 示例单独验证插件。
 
 ## 最短流程
 

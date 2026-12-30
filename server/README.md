@@ -1,6 +1,6 @@
 # FlowDive 推理服务
 
-这个目录是可独立构建的 H20 推理实验。Linux 运行一个 vLLM 实例，实验客户端通过 HTTP 和 SSE 调用它。当前 Mac 应用[直连百炼](../agent/src/flowdive/components/inference/bailian.py)，启动应用无需部署这个插件。会话调度、用户授权、语音、桌面动作和 Codex CLI 都留在 Mac。验证结果见 [H20 实测](docs/h20.md)，接入参数见 [接口说明](docs/api.md)，版本维护见 [更新与回退](docs/upgrade.md)。
+这个目录是可独立构建的 H20 推理实验。Linux 运行一个 vLLM 实例，实验客户端通过 HTTP 和 SSE 调用它。当前 Mac 应用[使用 Responses API](../agent/src/flowdive/components/inference/responses.py)，启动应用无需部署这个插件。会话调度、用户授权、语音、桌面动作和 Codex CLI 都留在 Mac。验证结果见 [H20 实测](docs/h20.md)，接入参数见 [接口说明](docs/api.md)，版本维护见 [更新与回退](docs/upgrade.md)。
 
 | 开发任务 | 阅读和验证 |
 | --- | --- |

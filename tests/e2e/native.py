@@ -1,4 +1,4 @@
-"""Run native tests against a local streaming DashScope fixture."""
+"""Run native tests against a local streaming Responses API fixture."""
 
 import asyncio
 import json
@@ -18,13 +18,13 @@ async def main():
     requests = []
     app = FastAPI()
 
-    @app.post("/v1/chat/completions")
-    async def chat(request: Request):
+    @app.post("/v1/responses")
+    async def responses(request: Request):
         assert request.headers["authorization"] == "Bearer fake"
         body = await request.json()
         requests.append(body)
         answer = 'type:"FlowDive"' if len(requests) == 1 else "done"
-        if body["enable_thinking"]:
+        if body["reasoning"]["effort"] != "none":
             answer = json.dumps(
                 {
                     "verdict": "complete",
@@ -35,12 +35,18 @@ async def main():
 
         async def stream():
             for part in (answer[:2], answer[2:]):
-                chunk = {
-                    "choices": [{"delta": {"content": part}, "finish_reason": None}]
-                }
+                chunk = {"type": "response.output_text.delta", "delta": part}
                 yield f"data: {json.dumps(chunk)}\n\n"
-            yield 'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\n'
-            yield "data: [DONE]\n\n"
+            message = {
+                "type": "message",
+                "role": "assistant",
+                "content": [{"type": "output_text", "text": answer}],
+            }
+            event = {
+                "type": "response.completed",
+                "response": {"status": "completed", "output": [message]},
+            }
+            yield f"data: {json.dumps(event)}\n\n"
 
         return StreamingResponse(stream(), media_type="text/event-stream")
 
@@ -59,10 +65,12 @@ async def main():
             )
             if code := await child.wait():
                 raise SystemExit(code)
-            assert [r["enable_thinking"] for r in requests] == [False, False]
-            assert len({r["model"] for r in requests}) == 1
-            first, second = (r["messages"] for r in requests[:2])
+            assert [r["reasoning"]["effort"] for r in requests] == ["none", "none"]
+            assert {r["model"] for r in requests} == {"test/vision"}
+            assert all(r["stream"] and not r["store"] for r in requests)
+            first, second = (r["input"] for r in requests[:2])
             assert second[: len(first)] == first
+            assert first[1]["content"][0]["type"] == "input_image"
             content = [str(message["content"]) for message in second]
             assert sum("[receipt] sent: verified" in line for line in content) == 1
             assert sum("250 ms after input" in line for line in content) == 1

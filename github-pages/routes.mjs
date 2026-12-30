@@ -10,7 +10,7 @@ export const groups = [
     ['privacy', 'Data and permissions', '数据与权限']
   ] },
   { en: 'How it works', zh: '工作原理', pages: [
-    ['workflow', 'Desktop actions', '桌面操作'],
+    ['workflow', 'Shared control', '双控与打断'],
     ['tasks', 'Background tasks', '任务委派'],
     ['context', 'Context compaction', '上下文压缩']
   ] },

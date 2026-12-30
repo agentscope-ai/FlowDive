@@ -11,8 +11,8 @@ function language(zh: boolean) {
   return {
     label: zh ? '简体中文' : 'English',
     lang: zh ? 'zh-CN' : 'en-US',
-    description: zh ? '使用语音和文字操作 Mac，后台异步处理任务和整理长对话。' :
-      'Control a Mac by voice or text, delegate work and summarize long sessions in the background.',
+    description: zh ? '语音在 Mac 上识别，回复以文字显示。前台操作和后台任务共用 Responses API。' :
+      'Control your Mac with local voice input or text. Desktop actions and background tasks share one Responses API configuration.',
     themeConfig: {
       sidebar,
       nav: [

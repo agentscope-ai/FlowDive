@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 umask 077
-: "${DASHSCOPE_API_KEY:?Set DASHSCOPE_API_KEY for the paid Word test}"
+: "${FLOWDIVE_API_KEY:?Set FLOWDIVE_API_KEY for the paid Word test}"
 base="${FLOWDIVE_RECORDINGS_DIR:-$HOME/Movies/FlowDive}/word"
 mkdir -p "$base"
 run=$(mktemp -d "$base/test.XXXXXXXX")

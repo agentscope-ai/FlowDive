@@ -3,39 +3,6 @@ import XCTest
 @testable import FlowDive
 
 final class SoftPauseTests: XCTestCase {
-    func testPauseBeforeFirstPacketDoesNotAutoplay() {
-        var playback = PlaybackProgress()
-        playback.paused = true
-        playback.queued += 640
-        XCTAssertFalse(playback.canPlay)
-        playback.paused = false
-        XCTAssertTrue(playback.canPlay)
-    }
-
-    func testResumeInGapWaitsForNextPacket() {
-        var playback = PlaybackProgress(queued: 640, played: 640, paused: true)
-        playback.paused = false
-        XCTAssertFalse(playback.canPlay)
-        XCTAssertFalse(playback.complete)
-        playback.queued += 3200
-        XCTAssertTrue(playback.canPlay)
-    }
-
-    func testSynthesisCanFinishWhilePaused() {
-        var playback = PlaybackProgress(queued: 3200, played: 640)
-        playback.paused = true
-        playback.queued += 3200
-        playback.synthesized = true
-        XCTAssertFalse(playback.canPlay)
-        XCTAssertFalse(playback.complete)
-        playback.paused = false
-        XCTAssertEqual(playback.played, 640)
-        XCTAssertTrue(playback.canPlay)
-        playback.played += 5760
-        XCTAssertFalse(playback.canPlay)
-        XCTAssertTrue(playback.complete)
-    }
-
     func testOnlyStandaloneCancellationStopsTheAssistant() {
         for text in ["停。", " 停止操作！", "取消", "Stop!", "CANCEL"] {
             XCTAssertTrue(VoiceInput.cancelsTask(text), text)
@@ -60,13 +27,31 @@ final class SoftPauseTests: XCTestCase {
 
     func testPauseDefersStatusAndLeavesActionsToThePausedExecutor() {
         var preview = VoicePreview(input: .command, priorState: "thinking", priorStatus: "打开 Word")
-        XCTAssertTrue(preview.hold(ServerEvent(type: "speech")))
-        XCTAssertNil(preview.deferred)
+        XCTAssertTrue(preview.hold(ServerEvent(type: "reply")))
+        XCTAssertTrue(preview.deferred.isEmpty)
         XCTAssertTrue(preview.hold(ServerEvent(type: "status", state: "thinking")))
         for kind in ["capture", "task", "action"] {
             XCTAssertFalse(preview.hold(ServerEvent(type: kind)))
         }
-        XCTAssertEqual(preview.deferred?.state, "thinking")
+        XCTAssertEqual(preview.deferred.compactMap(\.state), ["thinking"])
+    }
+
+    @MainActor
+    func testDiscardedVoicePreviewRestoresFinalAnswerBeforeCompletion() {
+        let model = SessionModel()
+        let turn = model.startEvent("比较报价").turn
+        model.receive(ServerEvent(type: "reply", turn: turn, state: "say", text: "青竹最便宜。"))
+        model.beginPreview()
+        let answer = "青竹最便宜。含运费总价 540 美元，比第二名少 276 美元。"
+        model.receive(ServerEvent(type: "status", turn: turn, state: "say", text: answer))
+        model.receive(ServerEvent(type: "status", turn: turn, state: "done", text: "已完成"))
+        XCTAssertEqual(model.state, "listening")
+        XCTAssertNil(model.page)
+
+        model.discardPreview()
+        XCTAssertEqual(model.state, "done")
+        XCTAssertEqual(model.status, answer)
+        XCTAssertEqual(model.page, .answer)
     }
 
     @MainActor

@@ -274,7 +274,8 @@ async def test_empty_completion_never_becomes_a_summary(pool, tmp_path):
     assert not (path / "summary.md").exists()
 
 
-async def test_codex_sdk_against_loopback_responses(tmp_path, monkeypatch):
+@pytest.mark.parametrize("api_key", ["local-responses-fixture", ""])
+async def test_codex_sdk_against_loopback_responses(tmp_path, monkeypatch, api_key):
     """Exercise both real SDK roles, routing all model calls to a scripted local endpoint."""
     import json
     import os
@@ -289,7 +290,8 @@ async def test_codex_sdk_against_loopback_responses(tmp_path, monkeypatch):
             monkeypatch.delenv(key)
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("FLOWDIVE_HOME", str(tmp_path / "app"))
-    monkeypatch.setenv("DASHSCOPE_API_KEY", "local-responses-fixture")
+    monkeypatch.setenv("FLOWDIVE_API_KEY", api_key)
+    monkeypatch.setenv("FLOWDIVE_MODEL", "team/vision")
     calls = []
 
     class Handler(BaseHTTPRequestHandler):
@@ -340,7 +342,7 @@ async def test_codex_sdk_against_loopback_responses(tmp_path, monkeypatch):
 
     with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         endpoint = f"http://127.0.0.1:{server.server_port}/v1"
-        monkeypatch.setenv("FLOWDIVE_INFERENCE_URL", endpoint)
+        monkeypatch.setenv("FLOWDIVE_BASE_URL", endpoint)
         Thread(target=server.serve_forever, daemon=True).start()
         try:
             async with asyncio.timeout(45), FlowDive() as app:
@@ -349,10 +351,10 @@ async def test_codex_sdk_against_loopback_responses(tmp_path, monkeypatch):
                 assert bg.compact.settings.sandbox == "read-only" and bg.compact.settings.isolated
                 sdk = bg.delegate.app_server
                 assert sdk is bg.compact.app_server and sdk.settings.base_url == endpoint
-                assert sdk.settings.api_key == "local-responses-fixture"
+                assert sdk.settings.api_key == (api_key or "local")
                 inference = (await app.component("inference")).settings
                 assert inference.base_url == endpoint
-                assert inference.api_key.get_secret_value() == sdk.settings.api_key
+                assert inference.api_key.get_secret_value() == api_key
                 assert await bg.run("s", "D1", "compare", snapshot(tmp_path, "D1")) == "Result 3"
                 summary = await bg.run(
                     "s", "compact", "save", snapshot(tmp_path, "C"), compact=True, model="qwen4-max"
@@ -362,7 +364,7 @@ async def test_codex_sdk_against_loopback_responses(tmp_path, monkeypatch):
             server.shutdown()
 
     assert len(calls) == 5
-    assert [call["model"] for call in calls] == ["deepseek-v4.1-flash-1214"] * 3 + ["qwen4-max"] * 2
+    assert [call["model"] for call in calls] == ["team/vision"] * 3 + ["qwen4-max"] * 2
     for call in calls:
         assert call["reasoning"]["effort"] == "xhigh"
         for tool in call["tools"]:

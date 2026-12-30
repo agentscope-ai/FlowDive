@@ -8,11 +8,14 @@ final class ContractTests: XCTestCase {
         let fixture = root.appendingPathComponent("tests/fixtures/desktop.jsonl")
         let events = try String(contentsOf: fixture, encoding: .utf8).split(whereSeparator: \.isNewline)
             .map { try JSONDecoder().decode(ServerEvent.self, from: Data($0.utf8)) }
-        XCTAssertEqual(events.map(\.type), ["ready", "capture", "action", "status", "task", "history"])
+        XCTAssertEqual(events.map(\.type), ["ready", "capture", "action", "reply", "status", "status", "task", "history"])
         XCTAssertEqual(events.first?.session, events.last?.sessions?.first?.session)
         XCTAssertEqual(events[1].turn, events[2].turn)
         XCTAssertEqual(events[2].action?.button, "left")
-        XCTAssertEqual(events[4].task, "D7")
+        XCTAssertEqual(events[3].text, events[4].text)
+        XCTAssertFalse(events[3].endsTurn)
+        XCTAssertTrue(events[5].endsTurn)
+        XCTAssertEqual(events[6].task, "D7")
     }
 
     @MainActor
@@ -31,8 +34,8 @@ final class ContractTests: XCTestCase {
         let received = expectation(description: "Read empty local history")
         var testEnv = env
         testEnv["FLOWDIVE_HOME"] = home.path
-        testEnv["FLOWDIVE_INFERENCE_URL"] = "http://127.0.0.1:1/v1"
-        testEnv["DASHSCOPE_API_KEY"] = ""
+        testEnv["FLOWDIVE_BASE_URL"] = "http://127.0.0.1:1/v1"
+        testEnv["FLOWDIVE_API_KEY"] = ""
         try agent.start(environment: testEnv) { port, token in
             socket = SessionSocket(port: port, token: token) { event in
                 switch event.type {

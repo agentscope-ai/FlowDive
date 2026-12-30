@@ -31,47 +31,38 @@ https://github.com/user-attachments/assets/b40ec872-a4c3-4c5b-a518-fa48d7606def
 
 ## 💡 FlowDive 是什么？
 
-**FlowDive 是一个开源的 macOS 桌面智能体。** 你用语音或文字说出目标，它就能在你选中的屏幕上操作。
+**FlowDive 是一个开源的 macOS 桌面智能体。** 用语音或文字告诉它想做什么。它能在你选的屏幕上操作应用，把耗时的工作交给后台，并在你改口时停下来听。语音在 Mac 上识别，回复显示在浮条里。
 
 ### 一边做 PPT，一边搭网页
 
-FlowDive 在 PowerPoint 里做了一页 ReMe 介绍，后台的 Codex CLI 同时制作交互网页。幻灯片保存后，前台等了 8 分 30 秒。网页交付后仅 1.43 秒，FlowDive 就向 Chrome 发出了打开网页的指令，无需再次提醒。
+实录里，FlowDive 在 PowerPoint 做了一页 ReMe 介绍，后台同时制作交互网页。幻灯片保存后，前台等了 8 分 30 秒。网页交付 1.43 秒后，前台向 Chrome 发出了打开网页的指令。中间没有人再提醒它。
 
 <!-- demo:player -->
 
-左侧是 Mac 实录，右侧是英文指令和动作记录。底部的青色线跟踪前台，紫色线跟踪后台。
+左侧是 Mac 实录，右侧是英文指令和动作记录。底部青线代表桌面操作，紫线代表后台任务。
 
-### 前台操作，后台比价
+### 比如，请它帮你填一张采购单
 
-> “买 12 把椅子，比较三家的含运费总价。把最低价填进采购表，只保存草稿，先别提交。”
+> “买 12 把椅子，后台帮我比一下这三家的报价，运费也算上。先把数量填好，挑最便宜的，只存草稿。”
 
-- **[异步任务委派](docs/guide/zh/tasks.md)**。后台 Codex 读报价时，前台就能打开采购表、填好数量。需要金额时，前台只等这次比价的结果。
-- **[异步上下文压缩](docs/guide/zh/context.md)**。对话变长后，独立的后台任务读取早期对话和截图，整理成摘要。前台可以继续操作，切换摘要时保留期间新增的记录。
+<img src="docs/figure/parallel.svg" width="100%" alt="前台填入 12 把椅子，同时后台比较 816、540 和 948 美元。两边汇合后，前台填入最低总价 540 美元，只保存草稿。">
 
-<img src="docs/figure/parallel.svg" width="100%" alt="前台填写数量 12，后台比较三家含运费总价 816、540、948 美元。长会话可同时整理旧记录，采购表最终保留为草稿。">
+在[采购表示例](docs/guide/zh/examples.md#在本地采购表里保存草稿)中，第二家每把 42 美元，整单运费 36 美元。前台填入了 **12、青竹、540 美元**，保存一次，提交零次。
 
 ## ✨ 为什么用 FlowDive？
 
-| 你想做什么 | FlowDive 怎样处理 | 你能核对什么 |
-| --- | --- | --- |
-| 跨应用操作 | 根据最新截图决定一个动作，执行后再观察 | 点击或输入后，屏幕上实际发生的变化 |
-| 中途改主意 | 检测到说话时先暂停前台，听完再处理新要求 | 更正后的指令和当前画面 |
-| 同时处理多件事 | 给每个 Codex 任务分配独立编号和文件目录 | 任务卡、简报和长文交付物 |
-| 长时间连续工作 | 后台把较早的对话和截图整理成摘要 | 原始记录、摘要和后续对话 |
-| 明天接着做 | 从菜单栏重新打开历史会话 | 先看上次进度，再选屏并继续 |
-
-**共享范围由你决定。** 后台访问、麦克风、语音播报可以单独开启。按 **Esc** 停止前台操作，后台任务可在任务卡中单独取消。[了解哪些数据会发到云端](docs/guide/zh/privacy.md)。
-
-## 📰 最新动态
-
-- **2026 年 12 月** · 查看 [ReMe 并行任务实录](docs/demo/reme-flowdive.mp4)和[动作时间表](docs/demo/recording.md)，或试试[用语音操作 QQ 音乐和 Word](docs/guide/zh/examples.md#语音指令)。
-- **2026 年 12 月** · [长会话压缩](docs/guide/zh/context.md)根据前台模型返回的 token 用量触发。[查看更新记录](CHANGELOG.md)。
+| 你遇到的情况 | FlowDive 怎样配合 |
+| --- | --- |
+| 刚要填金额，想先核对运费 | 借助[人机双控](docs/guide/zh/workflow.md)，开口补一句“金额先别填”，前台会暂停待发的操作。也可以直接接手键鼠。 |
+| 比价还要一会儿，数量已经确定 | 把比价[委派给后台](docs/guide/zh/tasks.md)，前台先填数量。只有需要金额时，前台才等结果。 |
+| 聊了很久，最早的要求还得算数 | [上下文压缩](docs/guide/zh/context.md)把早期要求和进度整理成摘要，期间新增的更正和结果完整保留。原始记录仍在 Mac 上。 |
+| 团队已有自己的后台框架 | 开发者可以通过适配器[接入其他 Background Harness](docs/guide/zh/develop.md#接入其他-background-harness)，复用现有桌面操作和任务卡。 |
 
 ## 🚀 快速开始
 
-准备一台运行 macOS 14 或更高版本的 Mac，安装 Git、Python 3.12 和带 Swift 5.10 或更高版本的 Xcode 命令行工具。控制器运行在本机，推理默认直连百炼。初次体验无需 GPU、麦克风或 Codex CLI。
+**先用文字试一次，只需一把百炼 API Key。** 准备 macOS 14+、Git、Python 3.12 和带 Swift 5.10+ 的 Xcode 命令行工具。不需要 GPU，也不用打开麦克风或后台权限。
 
-### 1. 安装 FlowDive
+### 1. 安装
 
 ```bash
 git clone https://github.com/agentscope-ai/FlowDive.git
@@ -80,52 +71,80 @@ python3.12 -m venv .venv
 make setup
 ```
 
-可以先执行 `make check` 和 `make test` 验证安装。这两项检查无需调用付费模型。
-
-### 2. 启动 Mac 应用
-
-参照 [.env.example](.env.example) 在本机创建私有的 `.env`，填写 `DASHSCOPE_API_KEY`。默认使用中文，设置 `FLOWDIVE_LANGUAGE=en` 可切换到英文。真实调用可能产生费用。
+### 2. 填写 .env
 
 ```bash
-source .env
-make app
+cp -n .env.example .env
+open -e .env
 ```
 
-菜单栏出现飞鸟图标后，保持终端运行。
+在 `export FLOWDIVE_API_KEY=` 的等号后粘贴百炼密钥，保存并关闭文件。[示例](.env.example)里的 `FLOWDIVE_BASE_URL` 已指向百炼，`FLOWDIVE_MODEL` 默认为 `deepseek-v4.1-flash-1214`。已有的 `.env` 会保留。
 
-### 3. 验证第一个动作
+### 3. 启动
 
-1. 打开「文本编辑」，新建一份空白文稿，把私人窗口移出准备共享的屏幕。
-2. 点击菜单栏飞鸟，开始会话，选择要共享的屏幕，按提示授予 [Mac 权限](docs/guide/zh/privacy.md)。**共享后，FlowDive 可以自动点击和输入，截图与相关历史会发送给百炼。**
-3. 点击浮条中间，输入 **“指出文件菜单的位置”**。观察菜单附近是否短暂出现圆圈。完成后关闭共享。
+```bash
+source .env && make app
+```
 
-[安装与排错](docs/guide/zh/start.md) · [试用语音](docs/guide/zh/controls.md) · [复现实测](docs/guide/zh/examples.md)
+菜单栏出现飞鸟图标后，保持终端运行。打开「文本编辑」新建空白文稿，把私人窗口移出要共享的屏幕。点击飞鸟开始会话，选择一块屏幕，按提示授予录屏和辅助功能权限。
 
-## 🔌 在 Mac 上接入 FlowDive
+**试一句“指出文件菜单的位置”。** 点击浮条中间输入这句话，看看菜单旁是否出现一个短暂的圆圈。按 **Esc** 可停止前台操作，试完在显示器菜单关闭共享。
 
-| 能力 | 开启方式 |
+共享后，FlowDive 能自动点击和输入。截图、指令和相关历史会发给所选模型服务，调用可能收费。[查看数据与权限](docs/guide/zh/privacy.md) · [安装与排错](docs/guide/zh/start.md)
+
+## 🔌 按需开启
+
+| 想用什么 | 怎么开 |
 | --- | --- |
-| 桌面操作 | 在「共享与权限」中选择一块屏幕。[查看浮条操作](docs/guide/zh/controls.md)。 |
-| 语音输入 | 运行 `make models` 安装本地 Silero VAD 和 SenseVoice，或选择百炼流式识别。 |
-| 语音播报 | 单独开启播报。百炼会收到用于合成语音的回复文字。 |
-| 后台任务与压缩 | 安装 Codex CLI，用 `codex --version` 检查安装，开启后普通委派可运行命令、联网和读写本地文件，历史压缩只读。[试一次委派](docs/guide/zh/tasks.md)。 |
-| 推理实验 | [Linux vLLM 插件](server/README.md)有独立的部署和测试流程。常规 Mac 应用直接使用百炼。 |
+| 语音输入 | 运行一次 `make models`，再[打开麦克风](docs/guide/zh/controls.md)。Silero VAD 判断何时说话，SenseVoice 在 Mac 上转写。音频留在本机。 |
+| 后台委派和历史压缩 | `make setup` 已安装默认框架的依赖。在「共享与权限」中[开启后台任务](docs/guide/zh/tasks.md)。普通委派可执行命令、联网和读写本机文件，压缩任务只读。[先了解权限](docs/guide/zh/privacy.md) |
+| 其他模型 | 修改 [Responses API 配置](docs/guide/zh/start.md#模型配置) 后重新加载 `.env` 并重启。将 `FLOWDIVE_MODEL` 留空可在 Mac 面板里选模型。 |
 
 ## 🧠 FlowDive 如何工作？
 
-在 Mac 上选择「助手模型」，桌面操作、复核、Codex 委派和历史压缩共用这个百炼模型。默认使用 DeepSeek（`deepseek-v4.1-flash-1214`）。切换后，下一条指令及其发起的任务使用新模型，进行中的任务沿用原模型。
+Mac 上的 **Swift 应用**负责浮条、麦克风、截图和键鼠。**Python 控制器**管理会话和模型调用。两者通过本机 WebSocket 全双工通信，等待模型时仍能接收打断。
 
-### 每次执行一个动作
+**Background Harness**（后台执行框架）负责独立任务和历史压缩。控制器通过 [`BaseBackground` 接口](agent/src/flowdive/components/background/base.py)发起、管理和取消任务。默认框架与前台 Fast 和可选复核 Slow 共用一套 **Responses API** 配置。
 
-Swift 截取选定屏幕，Mac 上的 Python 控制器把当前画面和上下文交给前台模型。点击或输入前，Swift 核对目标。执行后，下一张截图显示实际变化。前台默认只用 Fast。需要再次检查结果时，在「共享与权限」中开启「额外复核（Slow）」。设置从下一条指令生效，不影响后台委派。
+### 人机双控，随时可以改口
 
-[跟踪一轮操作](docs/guide/zh/workflow.md) · [查看提示词](docs/guide/zh/prompts.md)
+Fast 根据最新截图和本轮必要的参考画面，每次只选下一步。比如填完数量，Mac 会回报输入是否发出，下一张截图才能看出表里是不是真的写了 12。默认关闭 Slow，无需先等一轮规划。
 
-### 后台任务和会话记忆
+<img src="docs/figure/desktop.svg" width="100%" alt="Fast 根据截图选动作，Mac 核对并发出输入，再取新画面。用户开口时暂停，确认改口后换用新指令，误触发则重新看屏。">
 
-每次委派都生成一份文件快照。`history.md` 记录对话与操作，`materials/` 保存相关截图。最多可同时运行 10 个普通任务。前台需要某个结果时按编号等待，桌面输入始终由 Mac 执行。
+等待模型时，Mac 仍能接收语音和键鼠事件。开始说话就暂停待发动作，临时字幕只供预览。确认改口后按新要求重新看屏。若只是噪声，核对画面后可继续原任务。已经发出的输入无法靠打断撤销。
 
-默认上下文窗口为 100 万 token。用量达到 **40%** 时，后台可以开始整理早期记录。前台在动作之间核对原记录是否仍然匹配，再决定是否采用摘要。用量达到 **90%** 时，前台可以暂停等待。[了解计算方式和失败处理](docs/guide/zh/context.md)。
+[查看打断时序和动作回执](docs/guide/zh/workflow.md) · [查看提示词与短指令](docs/guide/zh/prompts.md)
+
+### 长会话怎样换成摘要
+
+假设采购持续了很多轮。开启后台权限后，最近一次 Fast 请求的用量达到默认 100 万 token 窗口的 **40%** 时，后台会启动一个只读任务，整理当时可见的历史。前台仍可继续填表。
+
+<img src="docs/figure/compaction.svg" width="100%" alt="达到 40% 时固定旧历史，后台生成摘要。切换后，新增的更正和比价结果原样接在摘要后。达到 90% 时若仍未完成则等待。">
+
+如果这时补了一句“金额先别填”，这句话会原样接在摘要后。控制器只在步骤之间或空闲时切换，并复查授权和原记录。用量达到 **90%** 时会等待进行中的压缩，仍无法切换就暂停。短任务通常走不到这一步。
+
+[查看用量计算、快照和失败处理](docs/guide/zh/context.md)
+
+### 委派结果怎样回到桌面
+
+你只管说“后台帮我比价”。下面是 FlowDive 内部的指令，用户无需记编号。
+
+1. **前台发出委派指令** `delegate:比较含运费总价`。控制器分配编号，例如 `D1`，把简短要求和带截图的会话快照交给 Background Harness。
+2. **比价和填表并行进行。** 前台先填数量。只有用到金额且结果还没回来时，才发出 `wait:D1`。最多可并行运行 10 个普通委派，历史压缩另有一个独立名额。
+3. **交付时，简报写回会话。** 前台结合新截图和简报决定下一步。若前台已完成，只有仍在共享、授权有效且空闲无人接管时，才可能按原要求自动接续。
+
+<img src="docs/figure/delegate.svg" width="100%" alt="D1 收到快照后提交简报。前台忙时下一步读取，等待 D1 时收到后继续，已完成时检查能否自动接续。">
+
+按 **Esc** 停止前台后，迟到的结果不会自动恢复桌面操作。取消后台任务请用对应任务卡。
+
+[查看委派文件、接续条件和取消方式](docs/guide/zh/tasks.md) · [复现实测](docs/guide/zh/examples.md)
+
+## 📰 最新动态
+
+- **2026 年 12 月** · 前后台统一使用 [Responses API](docs/guide/zh/start.md#模型配置)。[语音输入](docs/guide/zh/controls.md#说话或打字)只在本机识别，无需语音服务密钥。
+- **2026 年 12 月** · 查看 [ReMe 并行任务实录](docs/demo/reme-flowdive.mp4)和[动作时间表](docs/demo/recording.md)，或试试[用语音操作 QQ 音乐和 Word](docs/guide/zh/examples.md#语音指令)。
+- **2026 年 12 月** · [长会话压缩](docs/guide/zh/context.md)根据前台模型返回的 token 用量触发。[查看更新记录](CHANGELOG.md)。
 
 ## 🤝 社区与贡献
 
@@ -142,7 +161,7 @@ Swift 截取选定屏幕，Mac 上的 Python 控制器把当前画面和上下�
 | [Microsoft Word](docs/guide/zh/examples.md#在-word-中比较报价) | 写入 Birch，总价 540 美元，比第二名节省 276 美元。原表未变。 | 25.56 秒 |
 | [本地采购表](docs/guide/zh/examples.md#在本地采购表里保存草稿) | 数量 12，供应商青竹，总价 540 美元。保存 1 次，提交 0 次。 | 28.47 秒 |
 
-两行分别来自一次成功运行，使用虚构报价。录制时前台使用 DeepSeek V4.1 Flash，后台由 Codex 调用 Qwen3.8 Max。早期尝试也出现过指令格式错误和服务额度不足。[查看条件与局限](docs/guide/zh/results.md)。
+两行分别来自一次成功运行，使用虚构报价。录制时前台使用 DeepSeek V4.1 Flash，后台使用 Qwen3.8 Max。早期尝试也出现过指令格式错误和服务额度不足。[查看条件与局限](docs/guide/zh/results.md)。
 
 ## 📚 文档
 

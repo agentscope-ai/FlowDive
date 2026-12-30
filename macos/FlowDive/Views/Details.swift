@@ -50,7 +50,7 @@ struct Details: View {
             case .answer: Text(model.status).lineSpacing(4).textSelection(.enabled)
             case .resume:
                 Text(model.status)
-                Text(localized("继续操作时，本会话保留的相关文字和截图将发送给百炼。请核对共享屏幕。", "Continuing sends relevant saved text and screenshots to DashScope. Check the shared display."))
+                Text(localized("继续操作时，本会话保留的相关文字和截图将发送给 \(model.modelHost)。请核对共享屏幕。", "Continuing sends relevant saved text and screenshots to \(model.modelHost). Check the shared display."))
                     .foregroundStyle(.secondary)
                 Button(localized("同意并继续", "Allow and continue"), action: model.resumeHistory)
                     .buttonStyle(.borderedProminent)
@@ -72,7 +72,7 @@ struct Details: View {
     }
 
     @ViewBuilder private var controls: some View {
-        Text(localized("任务指令、相关历史和共享屏幕截图会发送给百炼。开启语音播报后，回复文字也会发送给百炼。", "DashScope receives instructions, relevant history and shared screenshots. Reading replies aloud also sends the reply text."))
+        Text(localized("任务指令、相关历史和共享屏幕截图会发送给 \(model.modelHost)。麦克风音频只在这台 Mac 上识别。", "\(model.modelHost) receives instructions, relevant history and shared screenshots. Microphone audio stays on this Mac."))
             .font(.system(size: 13)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         ForEach(NSScreen.screens, id: \.displayID) { screen in
             let shared = model.display == screen.displayID
@@ -92,21 +92,29 @@ struct Details: View {
             .disabled(!model.ready)
         }
         Divider()
-        recognitionPicker
-        speechToggle
+        if let error = model.recognitionError {
+            Text(error).font(.caption).textSelection(.enabled)
+                .foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+        }
         VStack(alignment: .leading, spacing: 5) {
             HStack {
                 let label = localized("助手模型", "Assistant model")
                 Text(label)
                 Spacer()
-                Picker(label, selection: Binding(get: { model.agentModel }, set: model.selectModel)) {
-                    ForEach(AgentModel.allCases, id: \.self) { choice in
-                        Text(choice.title).tag(choice)
+                if let name = model.configuredModel {
+                    Text(name).lineLimit(1).truncationMode(.middle).help(name)
+                } else {
+                    Picker(label, selection: Binding(get: { model.agentModel }, set: model.selectModel)) {
+                        ForEach(AgentModel.allCases, id: \.self) { choice in
+                            Text(choice.title).tag(choice)
+                        }
                     }
+                    .labelsHidden().pickerStyle(.menu).frame(width: 218)
                 }
-                .labelsHidden().pickerStyle(.menu).frame(width: 218)
             }
-            Text(localized("从下一条指令起，前台操作和后台任务共用此模型。", "Applies to foreground and background tasks from your next instruction."))
+            Text(model.configuredModel == nil
+                 ? localized("从下一条指令起，前台操作和后台任务共用此模型。", "Applies to foreground and background tasks from your next instruction.")
+                 : localized("前后台共用 FLOWDIVE_MODEL 指定的模型。", "FLOWDIVE_MODEL sets the model for both foreground and background tasks."))
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -132,53 +140,6 @@ struct Details: View {
         }
         Divider()
         InputAccessRow()
-    }
-
-    private var speechToggle: some View {
-        let warning = localized("外放可能产生回声，建议戴耳机。", "Speakers can cause echo. Headphones are recommended.")
-        return VStack(alignment: .leading, spacing: 5) {
-            Toggle(isOn: Binding(get: { model.speechEnabled }, set: model.setSpeechEnabled)) {
-                Text(localized("语音播报", "Read replies aloud"))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .toggleStyle(.switch).controlSize(.small)
-            .accessibilityHint(warning)
-            Label(warning, systemImage: "headphones")
-                .font(.system(size: 12))
-                .foregroundStyle(Color.panelBlue)
-                .fixedSize(horizontal: false, vertical: true)
-            if let error = model.playbackError {
-                Text(error).font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
-            }
-        }
-    }
-
-    private var recognitionPicker: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Text(localized("语音识别", "Speech recognition"))
-                Spacer()
-                Picker(localized("语音识别", "Speech recognition"),
-                       selection: Binding(get: { model.recognition }, set: model.selectRecognition)) {
-                    Text(localized("本地", "Local")).tag(Recognition.local)
-                    Text(localized("百炼", "DashScope")).tag(Recognition.bailian)
-                }
-                .labelsHidden().pickerStyle(.segmented).frame(width: 218)
-                .disabled(model.recognizing)
-            }
-            Text(model.recognition == .local
-                 ? localized("麦克风音频仅在本机处理。", "Microphone audio stays on this Mac.")
-                 : localized("开启麦克风时，音频实时发送给百炼。", "While listening, microphone audio streams to DashScope."))
-                .font(.caption).foregroundStyle(.secondary)
-            if model.recognizing {
-                Text(localized("本句结束后可切换", "Switch after this utterance."))
-                    .font(.caption).foregroundStyle(Color.panelBlue)
-            }
-            if let error = model.recognitionError {
-                Text(error).font(.caption).textSelection(.enabled)
-                    .foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
-            }
-        }
     }
 
     @ViewBuilder private var history: some View {

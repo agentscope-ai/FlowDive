@@ -1,106 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="402" viewBox="0 0 1080 402" role="img" aria-labelledby="title desc">
-  <title id="title">One request, three jobs in parallel</title>
-  <desc id="desc">The Mac opens a draft while a background task compares quotes. At the context threshold, another worker summarizes earlier history. The Mac uses the lowest quote and keeps the instruction not to submit.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="324" viewBox="0 0 960 324" role="img" aria-labelledby="title desc">
+  <title id="title">One order, two tasks</title>
+  <desc id="desc">The Mac enters a quantity of twelve while the Background Harness compares three quotes. The Mac saves the lowest delivered price, $540, as a draft.</desc>
   <style>
-    :root{color-scheme:light dark;--ink:#142f4c;--sub:#445d75;--blue:#1265ce;--jade:#007d72;--violet:#7351c2;--line:#a3b6cc;--thin:#ccd8e5}
-    @media(prefers-color-scheme:dark){:root{--ink:#edf6ff;--sub:#b1c4d8;--blue:#74bcff;--jade:#52ddc9;--violet:#c2a5ff;--line:#566c87;--thin:#3b526b}}
-    text{font:500 20px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--ink)}
-    .label{font-size:15px;font-weight:720;letter-spacing:1.5px;fill:currentColor}
-    .strong{font-size:24px;font-weight:680}
-    .note{font-size:18px;fill:var(--sub)}
-    .number{font-size:30px;font-weight:700;fill:var(--jade)}
-    .mac{color:var(--blue)}.task{color:var(--jade)}.memory{color:var(--violet)}
-    .edge,.icon,.path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-    .edge{stroke:var(--line);stroke-width:2}.icon{stroke:currentColor;stroke-width:2.6}
-    .path{stroke:currentColor;stroke-width:4;stroke-dasharray:5 95;stroke-dashoffset:0}
-    .pane{fill:currentColor;fill-opacity:.055;stroke:currentColor;stroke-opacity:.52;stroke-width:1.5}
-    .wave{transform-box:fill-box;transform-origin:center}
-    @media(prefers-reduced-motion:no-preference){
-      .path{animation:feed 7.5s ease-in-out infinite}
-      .return{animation-name:join}
-      .wave{animation:talk 7.5s ease-in-out infinite}
-      .wave:nth-child(even){animation-delay:.14s}
-      .value{animation:stamp 7.5s ease-in-out infinite}
-      .paper{animation:fold 7.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    :root{color-scheme:light dark;--base:#f6f8fc;--panel:#fff;--ink:#152741;--muted:#51647c;--line:#c7d3e3;--mac:#006c91;--job:#6742b8;--ok:#04745b;--pause:#a84b09}
+    @media(prefers-color-scheme:dark){
+      :root{--base:#171e2b;--panel:#212c3f;--ink:#f1f6ff;--muted:#b5c5dc;--line:#40516a;--mac:#63d6f8;--job:#c6adff;--ok:#5ee2bc;--pause:#ffb964}
     }
-    @keyframes feed{0%,9%{stroke-dashoffset:5;opacity:0}13%,37%{opacity:1}43%,100%{stroke-dashoffset:-100;opacity:0}}
-    @keyframes join{0%,42%{stroke-dashoffset:5;opacity:0}44%,68%{opacity:1}74%,100%{stroke-dashoffset:-100;opacity:0}}
-    @keyframes talk{0%,12%,26%,100%{transform:scaleY(.6)}6%,19%{transform:scaleY(1.18)}}
-    @keyframes stamp{0%,65%{opacity:.15}74%,96%{opacity:1}100%{opacity:.15}}
-    @keyframes fold{0%,25%,93%,100%{transform:scaleX(1)}45%,85%{transform:scaleX(.61)}}
+    text{font:500 22px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--ink)}
+    .title{font-size:26px;font-weight:670;letter-spacing:-.5px}
+    .label{fill:currentColor;font-size:16px;letter-spacing:1.8px;font-weight:720}
+    .note{fill:var(--muted);font-size:19px}
+    .mac{color:var(--mac)}.job{color:var(--job)}.ok{color:var(--ok)}.pause{color:var(--pause)}
+    .card{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+    .tint{fill:currentColor;fill-opacity:.09}
+    .line,.track,.pulse{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .track{stroke-opacity:.46}
+    .pulse{stroke-width:4;stroke-dasharray:9 91;opacity:0}
+    @media(prefers-reduced-motion:no-preference){.pulse{animation:travel 5s ease-in-out infinite}}
+    @keyframes travel{0%{stroke-dashoffset:9;opacity:0}12%,80%{opacity:1}96%,100%{stroke-dashoffset:-100;opacity:0}}
+
   </style>
-  <defs>
-    <path id="top" d="M246 201H258Q282 201 282 177V96Q282 70 308 70H330" pathLength="100"/>
-    <path id="middle" d="M246 201H330" pathLength="100"/>
-    <path id="bottom" d="M246 201H258Q282 201 282 225V306Q282 332 308 332H330" pathLength="100"/>
-    <path id="a" d="M709 70H731Q758 70 758 98V174Q758 201 784 201H809" pathLength="100"/>
-    <path id="b" d="M709 201H809" pathLength="100"/>
-    <path id="c" d="M709 332H731Q758 332 758 304V228Q758 201 784 201H809" pathLength="100"/>
-  </defs>
-  <g class="edge">
-    <use href="#top"/><use href="#middle"/><use href="#bottom"/>
-    <use href="#a"/><use href="#b"/><use href="#c"/>
+  <rect width="960" height="324" rx="24" fill="var(--base)"/>
+  <g class="mac">
+    <path id="top" class="track" d="M195 162H216C254 162 220 84 262 84H641C694 84 656 162 710 162H748" pathLength="100"/>
+    <use href="#top" class="pulse"/>
   </g>
-  <g class="mac"><use class="path" href="#top"/><use class="path return" href="#a"/></g>
-  <g class="task"><use class="path" href="#middle"/><use class="path return" href="#b"/></g>
-  <g class="memory"><use class="path" href="#bottom"/><use class="path return" href="#c"/></g>
-  <circle cx="282" cy="201" r="5" fill="var(--blue)"/><circle cx="758" cy="201" r="5" fill="var(--jade)"/>
-  <g class="mac" transform="translate(10 94)">
-    <rect x="0" width="236" height="214" rx="24" class="pane"/>
-    <g class="icon" style="stroke-width:5">
-      <path class="wave" d="M25 36v10"/><path class="wave" d="M35 27v28"/><path class="wave" d="M45 20v42"/>
-      <path class="wave" d="M55 31v20"/><path class="wave" d="M65 25v32"/><path class="wave" d="M75 36v10"/>
-    </g>
-    <text x="94" y="46" class="label">REQUEST</text>
-    <text x="22" y="97" class="strong">“Fill in the</text>
-    <text x="22" y="127" class="strong">lowest quote.”</text>
-    <path d="M22 149H213" class="edge" style="stroke:var(--thin)"/>
-    <text x="22" y="183" class="note">Keep it as a draft.</text>
+  <g class="job">
+    <path id="bottom" class="track" d="M195 162H216C254 162 220 240 262 240H641C694 240 656 162 710 162H748" pathLength="100"/>
+    <use href="#bottom" class="pulse"/>
   </g>
-  <g class="mac" transform="translate(330 14)">
-    <rect width="379" height="112" rx="20" class="pane"/>
-    <g class="icon" transform="translate(25 32)">
-      <rect width="61" height="42" rx="6"/><path d="M0 12H61M10 6h1m6 0h1M22 49h18m-9-7v7"/>
-      <path fill="var(--blue)" stroke="none" d="M30 18l19 12-9 2-5 8z"/>
+  <circle cx="216" cy="162" r="6" fill="var(--mac)"/>
+  <circle cx="710" cy="162" r="6" fill="var(--ok)"/>
+  <path class="line ok" d="M728 162h15m-7-7 7 7-7 7"/>
+  <g text-anchor="middle">
+    <rect class="card" x="18" y="83" width="177" height="158" rx="20"/>
+    <g class="line mac" transform="translate(106 123)">
+      <path d="M-24 -4v8m8-15v22m8-16v10M0-18v36M8-9V9m8-14V5m8-7v4"/>
     </g>
-    <text x="110" y="34" class="label">MAC DESKTOP</text>
-    <text x="110" y="67" class="strong">Open the sheet</text>
-    <text x="110" y="92" class="note">Enter a quantity of 12</text>
+    <text x="106" y="177" class="title">12 chairs</text>
+    <text x="106" y="208" class="note">Draft only</text>
   </g>
-  <g class="task" transform="translate(330 145)">
-    <rect width="379" height="112" rx="20" class="pane"/>
-    <g class="icon" transform="translate(25 32)">
-      <path d="M0 49H62M8 39V13h10v26m9 0V24h10v15m9 0V4h10v35"/>
-      <path d="M25 10l6 6L42 3" stroke-width="3.5"/>
-    </g>
-    <text x="110" y="34" class="label">DELEGATED TASK</text>
-    <text x="110" y="67" class="strong">Compare quotes</text>
-    <text x="110" y="92" class="note">$816</text>
-    <text x="173" y="92" style="fill:var(--jade);font-weight:720">$540</text>
-    <text x="236" y="92" class="note">$948</text>
+  <g class="mac">
+    <rect class="card" x="262" y="18" width="390" height="132" rx="18"/>
+    <path class="line" d="M285 43h23v15h-23zM292 63h9m-4-5v5"/>
+    <text class="label" x="320" y="59">MAC · FOREGROUND</text>
+    <text class="title" x="285" y="108">Enter quantity</text>
+    <rect class="tint" x="508" y="74" width="120" height="50" rx="10"/>
+    <text x="568" y="108" text-anchor="middle" class="title" style="fill:currentColor">12</text>
   </g>
-  <g class="memory" transform="translate(330 276)">
-    <rect width="379" height="112" rx="20" class="pane"/>
-    <g class="icon" transform="translate(31 28)">
-      <path class="paper" d="M0 14v38q0 4 4 4h31M8 7v37q0 4 4 4h31"/>
-      <rect x="16" width="35" height="40" rx="4"/><path d="M24 11h19M24 20h19M24 29h11"/>
+  <g class="job">
+    <rect class="card" x="262" y="174" width="390" height="132" rx="18"/>
+    <path class="line" d="M286 198l8 8-8 8m13 0h10"/>
+    <text class="label" x="320" y="212">BACKGROUND HARNESS</text>
+    <rect class="tint" x="405" y="233" width="104" height="50" rx="10"/>
+    <g text-anchor="middle">
+      <text x="337" y="267">$816</text>
+      <text x="457" y="267" class="title" style="fill:currentColor">$540</text>
+      <text x="577" y="267">$948</text>
     </g>
-    <text x="110" y="34" class="label">CONTEXT COMPACTION</text>
-    <text x="110" y="67" class="strong">Summarize history</text>
-    <text x="110" y="92" class="note">Keep new turns intact</text>
   </g>
-  <g class="task" transform="translate(809 85)">
-    <rect width="261" height="232" rx="24" class="pane"/>
-    <text x="24" y="39" class="label">DRAFT SHEET</text>
-    <g transform="translate(23 62)">
-      <rect width="215" height="86" rx="7" class="edge"/>
-      <path d="M0 32H215M102 0V86" class="edge"/>
-      <text x="13" y="22" class="note">Item</text><text x="117" y="22" class="note">Total</text>
-      <text x="13" y="66">Chairs</text>
-      <rect x="102" y="32" width="113" height="54" rx="3" class="icon value"/>
-      <text x="120" y="69" class="number">$540</text>
-    </g>
-    <path d="M25 189l7 7 13-15" class="icon"/>
-    <text x="58" y="195">Not submitted</text>
+  <g class="ok" text-anchor="middle">
+    <rect class="card" x="748" y="64" width="194" height="196" rx="20"/>
+    <circle class="tint" cx="845" cy="106" r="22"/>
+    <path class="line" d="M835 106l7 7 13-15"/>
+    <text x="845" y="176" style="fill:currentColor;font-size:44px;font-weight:700">$540</text>
+    <text x="845" y="212">Draft saved</text>
+    <text x="845" y="239" class="note">0 submissions</text>
   </g>
 </svg>

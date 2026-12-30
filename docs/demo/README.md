@@ -1,10 +1,10 @@
 # FlowDive demo · One slide and a website
 
-[![FlowDive edits a slide while Codex builds the ReMe guide](./reme-flowdive.jpg)](./reme-flowdive.mp4)
+[![FlowDive edits a slide while a background task builds the ReMe guide](./reme-flowdive.jpg)](./reme-flowdive.mp4)
 
 **[Watch the 95-second recording](./reme-flowdive.mp4)** · [15 prompts, source times and all 81 commands](./recording.md)
 
-FlowDive edits a slide on the Mac while Codex CLI builds a three-tab website. The bottom timeline splits when FlowDive registers the task. Cyan follows Fast in PowerPoint. Purple follows Codex until it delivers the HTML. The two lines meet when the result reaches the foreground.
+FlowDive edits a slide on the Mac while a background task builds a three-tab website. The bottom timeline splits when FlowDive registers the task. Cyan follows Fast in PowerPoint. Purple tracks the background task until it delivers the HTML. The two lines meet when the result reaches the foreground.
 
 The apps on the left are a real screen recording. A test driver submitted English text through FlowDive’s input panel. The right side pairs each prompt with the latest commands from the session trace. Click rings show the target of each dispatched click. A check means the Mac sent the input. A cross means FlowDive skipped it because the target changed. The Mac sent 53 of 56 requested actions.
 
@@ -12,7 +12,7 @@ The apps on the left are a real screen recording. A test driver submitted Englis
 | --- | --- |
 | 00:00 | Explore ReMe on GitHub and retry the website with its URL |
 | 00:15 | Delegate the guide and ask FlowDive to open it after saving |
-| 00:20 | Make a two-column slide while Codex works |
+| 00:20 | Make a two-column slide while the website is being built |
 | 01:04 | Save the slide and leave Fast idle |
 | 01:16 | Resume automatically, then request How It Works and Quick Start |
 
@@ -26,10 +26,10 @@ The shorter script below is a rehearsal variant. For the exact wording and timin
 
 ## Setup
 
-- Use one shared display. Start FlowDive with `FLOWDIVE_LANGUAGE=en` for English controls, prompts and replies. Keep the Mac's own language settings unchanged.
-- Use Fast with Slow review off. Both Fast and the background Codex CLI use DeepSeek V4.1 Flash (`deepseek-v4.1-flash-1214`) through Bailian. Codex uses `xhigh` reasoning.
+- Enable [background tasks](../guide/en/tasks.md) in FlowDive. The recording used DeepSeek V4.1 Flash (`deepseek-v4.1-flash-1214`) through DashScope for both Fast and the background task, with Slow review off and background reasoning set to `xhigh`.
+- Use one shared display. Load [the model settings](../guide/en/start.md#model-settings) with `source .env`, then run `FLOWDIVE_LANGUAGE=en make app` for English controls, prompts and replies. Keep the Mac's own language settings unchanged.
 - Enable background tasks and history compaction. Delegated tasks have native tools and full access (`native_tools: true`, `sandbox: full-access`). They can run commands, access the network and read or write files with the current user's permissions. Compaction remains read-only.
-- Select local SenseVoice INT8 and Silero VAD with a 300 ms silence threshold. Leave the microphone and speech playback off. Text input bypasses both speech models. Screenshots and instructions go to Bailian. See [Data and permissions](../guide/en/privacy.md).
+- Keep the microphone off and type each prompt. The demo needs no speech models. The floating bar shows the replies. This setup sends screenshots and instructions to DashScope. See [Data and permissions](../guide/en/privacy.md).
 - Run the full sequence once before recording a silent take. Use a fresh session and a blank Chrome window for each run.
 
 ## Find out what ReMe does

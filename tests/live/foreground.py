@@ -1,4 +1,4 @@
-"""Opt-in DashScope evaluation. Only an isolated synthetic player can receive clicks."""
+"""Opt-in Responses API evaluation. Only an isolated synthetic player can receive clicks."""
 
 import argparse
 import base64
@@ -13,12 +13,11 @@ from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter, sleep, time
-from typing import get_args
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
 from flowdive import FlowDive
-from flowdive.schema import Model
+from flowdive.schema import configured_model
 from PIL import Image, ImageDraw, ImageFont
 from reme_app.services.http import HttpService
 
@@ -137,6 +136,7 @@ def run(client, model: str, playing: bool, pcm: bytes | None, slow: bool = False
     turn = str(uuid4())
     expected = int(playing)
     clicks = reviews = frames = 0
+    checking_reply = False
     first = None
     trace = []
     active = None
@@ -155,6 +155,10 @@ def run(client, model: str, playing: bool, pcm: bytes | None, slow: bool = False
             event = ws.receive_json()
             assert event["turn"] == turn
             if event["type"] == "capture":
+                # Reply review keeps the answer on screen until the confirmation frame.
+                if checking_reply:
+                    reviews += 1
+                    checking_reply = False
                 frames += 1
                 active = send_frame(
                     ws, event, playing, **({"after_ms": 1200} if clicks else {})
@@ -194,6 +198,7 @@ def run(client, model: str, playing: bool, pcm: bytes | None, slow: bool = False
                     reviews += int(event["text"] == "正在核对")
                     continue
                 if event["state"] == "say":
+                    checking_reply = slow
                     trace.append(event["text"])
                     continue
                 state = event["state"]
@@ -226,7 +231,7 @@ def run(client, model: str, playing: bool, pcm: bytes | None, slow: bool = False
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=get_args(Model))
+    parser.add_argument("--model", default=configured_model())
     parser.add_argument("--slow", action="store_true", help="Enable extra foreground review")
     parser.add_argument(
         "--speech",
@@ -234,11 +239,10 @@ def main():
         help="Use synthesized speech and real local ASR",
     )
     args = parser.parse_args()
-    if not os.getenv("DASHSCOPE_API_KEY"):
-        parser.error("Set DASHSCOPE_API_KEY")
+    if not os.getenv("FLOWDIVE_API_KEY"):
+        parser.error("Set FLOWDIVE_API_KEY")
     os.environ["FLOWDIVE_LANGUAGE"] = "zh"
     os.environ["FLOWDIVE_TOKEN"] = secrets.token_hex()
-    models = [args.model] if args.model else get_args(Model)
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         pcm = None
@@ -252,8 +256,7 @@ def main():
         app = FlowDive(workspace={"root": str(root)})
         with TestClient(HttpService(app).api) as client:
             outcomes = [
-                run(client, model, initial, pcm, args.slow)
-                for model in models
+                run(client, args.model, initial, pcm, args.slow)
                 for initial in (True, False)
             ]
     if not all(outcomes):

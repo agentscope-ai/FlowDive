@@ -180,18 +180,3 @@ final class DesktopTests: XCTestCase {
         XCTAssertTrue(ScreenFrame.matches(original, changed, 0, 0))
     }
 }
-
-extension DesktopTests {
-    func testSpeechOnlyAppendsNewSentences() {
-        var progress = SpeechProgress()
-        XCTAssertNil(progress.append(state: "type", text: "Do not speak this."))
-        XCTAssertEqual(progress.append(state: "say", text: "首句。"), "首句。")
-        XCTAssertEqual(progress.append(state: "say", text: "首句。"), "")
-        XCTAssertNil(progress.append(state: "ask", text: "首句。问题？"))
-        XCTAssertNil(progress.append(state: "say", text: "错误的前缀"))
-        XCTAssertEqual(progress.append(state: "say", text: "首句。还有一句"), "还有一句")
-        XCTAssertEqual(progress.append(state: "say", text: "首句。还有一句"), "")
-        progress = SpeechProgress()
-        XCTAssertEqual(progress.append(state: "ask", text: "重新开始？"), "重新开始？")
-    }
-}

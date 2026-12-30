@@ -16,7 +16,7 @@ description: {{headline}}
   <h1>{{slogan}}</h1>
   <p>{{headline}}</p>
   <div class="actions">
-    <a href="./start.html">{{quick}}</a>
+    <a href="#install">{{quick}}</a>
     <a href="#demo">{{watch}}</a>
     <a href="./overview.html">{{overview}}</a>
   </div>
@@ -26,21 +26,19 @@ description: {{headline}}
 
 {{demo}}
 
-{{scenario}}
-
-<a class="zoom" href="{{diagramURL}}" target="_blank" rel="noopener">{{diagram}}<span>{{enlarge}}</span></a>
-
-{{features}}
+{{intro}}
 
 {{why}}
 
-{{news}}
-
 ## {{quick}} {#install}
 
-{{install}}
+{{setup}}
 
-{{nextStep}}
+{{optional}}
+
+{{design}}
+
+{{news}}
 
 ## {{docs}} {#docs}
 

@@ -31,47 +31,38 @@ https://github.com/user-attachments/assets/b40ec872-a4c3-4c5b-a518-fa48d7606def
 
 ## 💡 What is FlowDive?
 
-**FlowDive is an open-source computer use agent for macOS.** Tell it what you want by voice or text, and it acts on the display you choose.
+**FlowDive is an open-source computer use agent for macOS.** Tell it what you need by voice or text. It works on the display you choose, delegates time-consuming tasks and pauses when you speak up. Speech recognition runs on your Mac. Replies appear in the floating bar.
 
 ### One slide and a website, in parallel
 
-FlowDive made a PowerPoint slide about ReMe while Codex CLI built an interactive guide. After saving the slide, FlowDive waited 8 minutes 30 seconds. When the guide arrived, it sent Chrome the open command 1.43 seconds later, without another prompt.
+In the recording, FlowDive makes a PowerPoint slide about ReMe while a background task builds an interactive guide. After saving the slide, FlowDive waits 8 minutes 30 seconds. Just 1.43 seconds after the guide arrives, it sends Chrome the command to open it, without another prompt.
 
 <!-- demo:player -->
 
-The left side shows the Mac. The right side pairs each English prompt with the recorded commands. Follow the cyan line for desktop actions and the purple line for background work.
+The Mac is on the left. English prompts and recorded actions are on the right. Follow the cyan line for desktop actions and the purple line for background work.
 
-### Compare quotes in the background
+### Try a purchase order
 
-> “Compare the delivered cost of 12 chairs. Fill in the winning quote and save a draft. Don’t submit it.”
+> “We need 12 chairs. Compare these three quotes in the background, including shipping. Fill in the quantity now, pick the cheapest one and just save a draft.”
 
-- **[Delegate work in parallel](docs/guide/en/tasks.md).** Codex reads the quotes while the Mac opens the form and enters the quantity. The foreground waits for the price only when it needs it.
-- **[Keep long conversations usable](docs/guide/en/context.md).** FlowDive gives a separate worker a snapshot of earlier turns and images. The foreground can keep working while the worker prepares a summary. Newer turns stay in order when the summary takes effect.
+<img src="docs/figure/parallel.svg" width="100%" alt="The Mac enters 12 chairs while a background task compares totals of $816, $540 and $948. FlowDive enters the lowest total of $540 and saves a draft.">
 
-<img src="docs/figure/parallel.svg" width="100%" alt="The Mac enters a quantity of 12 while Codex compares totals of $816, $540 and $948. A separate worker can summarize older turns in long sessions. The draft stays unsubmitted.">
+In the [purchase form test](docs/guide/en/examples.md#save-a-draft-in-the-local-form), the second supplier charged $42 per chair plus $36 for shipping. The saved form showed **12 chairs, 青竹 and $540**. The test recorded one save and zero submissions.
 
 ## ✨ Why FlowDive?
 
-| When you need to… | What FlowDive does | What you can check |
-| --- | --- | --- |
-| Work across Mac apps | Chooses one action from the latest screenshot, then looks again | The visible change after each action |
-| Change your mind | Pauses foreground work when speech begins and accepts a correction | The new instruction and the current screen |
-| Run independent tasks | Gives each Codex job a task ID and its own files | A task card, a short result and any longer deliverable |
-| Work through a long session | Summarizes an earlier snapshot in the background | The original journal, the summary and the newer turns |
-| Return tomorrow | Reopens a saved session from the menu bar | Previous work before you choose a display and continue |
-
-**You control sharing.** Background access, the microphone and spoken replies are separate choices. Press **Esc** to stop foreground input. Cancel a background task from its card. [See what leaves your Mac](docs/guide/en/privacy.md).
-
-## 📰 Latest updates
-
-- **December 2026** · Watch the [parallel ReMe session](docs/demo/reme-flowdive.mp4), inspect the [command timeline](docs/demo/recording.md), or try [voice control in QQ Music and Word](docs/guide/en/examples.md#voice-commands).
-- **December 2026** · [Long sessions](docs/guide/en/context.md) now use the token count reported by the foreground model to schedule compaction. [View the changelog](CHANGELOG.md).
+| What happens | How FlowDive responds |
+| --- | --- |
+| You want to check shipping before it enters the total. | **[Shared control](docs/guide/en/workflow.md)** lets you say “Leave the amount blank for now.” FlowDive pauses pending actions. You can also take over with the keyboard or mouse. |
+| The quantity is clear, but comparing quotes takes time. | **[Delegation](docs/guide/en/tasks.md)** lets FlowDive check the quotes in the background while it fills in the quantity. The desktop only waits when it needs the total. |
+| An early instruction still matters after a long session. | **[Context compaction](docs/guide/en/context.md)** summarizes earlier constraints and progress in the background. New corrections and results stay intact. The original log stays on your Mac. |
+| Your team already uses a background execution framework. | Developers can [integrate another Background Harness](docs/guide/en/develop.md#integrate-another-background-harness) through an adapter and keep the same desktop actions and task cards. |
 
 ## 🚀 Quick start
 
-Use macOS 14 or later, Git, Python 3.12 and the Xcode command line tools with Swift 5.10 or newer. The Mac runs the controller locally and calls DashScope for inference. You can start without a GPU, microphone or Codex CLI.
+**Start with text and one DashScope API key.** You'll need macOS 14+, Git, Python 3.12 and Xcode command line tools with Swift 5.10+. Try the first action without a GPU, microphone or background access.
 
-### 1. Install FlowDive
+### 1. Install
 
 ```bash
 git clone https://github.com/agentscope-ai/FlowDive.git
@@ -80,52 +71,80 @@ python3.12 -m venv .venv
 make setup
 ```
 
-Run `make check` and `make test` to verify the installation without paid model calls.
-
-### 2. Start the Mac app
-
-Create a private `.env` from [.env.example](.env.example). Set `DASHSCOPE_API_KEY` and choose `FLOWDIVE_LANGUAGE=en` for English. Chinese is the default. Live model calls may incur charges.
+### 2. Set up .env
 
 ```bash
-source .env
-make app
+cp -n .env.example .env
+open -e .env
 ```
 
-Look for the bird in the menu bar. Leave the terminal running.
+Paste your DashScope key after `export FLOWDIVE_API_KEY=`, then save and close the file. The [template](.env.example) sets `FLOWDIVE_BASE_URL` to DashScope and `FLOWDIVE_MODEL` to `deepseek-v4.1-flash-1214`. The copy command preserves any existing `.env`.
 
-### 3. Verify one action
+### 3. Launch
 
-1. Open a blank TextEdit document. Move private windows off the display you plan to share.
-2. Start a session from the bird menu and select the display. Grant the required [Mac permissions](docs/guide/en/privacy.md). **Sharing allows automatic input and sends screenshots and relevant history to DashScope.**
-3. Click the center of the floating bar and type **“Point to the File menu.”** Look for a ring around the menu. End sharing when you finish.
+```bash
+source .env && make app
+```
 
-[Installation and troubleshooting](docs/guide/en/start.md) · [Try voice input](docs/guide/en/controls.md) · [Run the demos](docs/guide/en/examples.md)
+Keep the terminal open. The interface defaults to Chinese. For English, use `source .env && FLOWDIVE_LANGUAGE=en make app` instead. Open a blank TextEdit document and move private windows off the display. Click the bird in the menu bar, start a session, select one display and grant Screen Recording and Accessibility when prompted.
 
-## 🔌 Connect FlowDive to your Mac
+**Try “Point to the File menu.”** Click the middle of the floating bar and type the request. Look for a brief ring around the menu. **Esc** stops foreground actions. Turn off sharing from the display menu when finished.
 
-| Capability | How to enable it |
+During sharing, FlowDive can click and type automatically. Screenshots, instructions and relevant history go to your model provider. Requests may incur charges. [Data and permissions](docs/guide/en/privacy.md) · [Installation and troubleshooting](docs/guide/en/start.md)
+
+## 🔌 Optional features
+
+| Feature | How to enable it |
 | --- | --- |
-| Desktop actions | Choose one display in **Sharing & permissions**. [Learn the controls](docs/guide/en/controls.md). |
-| Voice input | Run `make models` for local recognition with Silero VAD and SenseVoice, or choose streaming recognition on DashScope. |
-| Spoken replies | Enable read-aloud separately. DashScope receives the reply text for speech synthesis. |
-| Background jobs and compaction | Install Codex CLI, check `codex --version` and review [permissions](docs/guide/en/privacy.md). Delegates can run commands, use the network and read or write local files. Compaction stays read-only. [Run a delegated task](docs/guide/en/tasks.md). |
-| Inference experiments | The [Linux vLLM plugin](server/README.md) has its own setup and measurements. The standard Mac app uses DashScope. |
+| Voice input | Run `make models` once, then [turn on the microphone](docs/guide/en/controls.md). Silero VAD detects speech and SenseVoice transcribes it. Audio stays on your Mac. |
+| Delegation and compaction | `make setup` installs the default runtime. [Enable background work](docs/guide/en/tasks.md) in **Sharing & permissions**. Ordinary tasks can run commands, access the network and read or write local files. Compaction is read-only. [Review permissions](docs/guide/en/privacy.md) |
+| Other models | Edit the [Responses API settings](docs/guide/en/start.md#model-settings), reload `.env` and restart. Leave `FLOWDIVE_MODEL` empty to select a model in the Mac app. |
 
 ## 🧠 How FlowDive works
 
-Choose one **Assistant model** on the Mac for desktop actions, review, Codex delegation and history compaction. The default is DeepSeek (`deepseek-v4.1-flash-1214`) on DashScope. A change applies to your next instruction and the jobs it starts. Running tasks keep their original model.
+The **Swift app** handles the floating bar, microphone, screenshots and desktop input. The **Python controller** on the same Mac manages sessions and model calls. A local full-duplex WebSocket lets the app interrupt an action while the controller waits for a model response.
 
-### One action at a time
+The **Background Harness** runs delegated tasks and compacts history. The controller uses [`BaseBackground`](agent/src/flowdive/components/background/base.py) to start, manage and cancel tasks. The default implementation shares one **Responses API** configuration with Fast and optional Slow review.
 
-Swift captures the chosen display. A Python controller on the Mac sends the current view and context to the selected model. Before a click or keystroke, Swift checks the target. The next screenshot shows what changed. The foreground uses Fast alone by default. Turn on **Extra review (Slow)** in Sharing & Permissions for an additional check starting with the next instruction. Background jobs run independently.
+### Shared control and interruptions
 
-[Follow a turn](docs/guide/en/workflow.md) · [Inspect the prompts](docs/guide/en/prompts.md)
+Fast looks at the current screen and picks one action. If it types the quantity, the Mac reports whether it sent the input. The next screenshot shows whether the field actually says 12. Slow review is off by default, so you can start without waiting for a planning pass.
 
-### Background tasks and memory
+<img src="docs/figure/desktop.svg" width="100%" alt="Fast picks an action from a screenshot. The Mac checks and sends it, then captures the new screen. Speech pauses dispatch until a correction or a fresh observation.">
 
-A delegated task gets a snapshot with `history.md` and image files under `materials/`. Up to ten ordinary tasks can run concurrently. If the foreground needs one result, it waits for that task ID. The Mac remains responsible for desktop input.
+The Mac keeps listening for speech and physical input while the model is working. Speech pauses pending actions. Live captions are provisional. A confirmed correction starts a new decision from the current screen. A false alarm allows the original task to resume after a fresh check. Interrupting cannot undo input already sent.
 
-A separate worker can start at **40%** of the configured one-million-token window. At a step boundary, the controller checks that the earlier history still matches before adopting the summary. At **90%** it can pause to avoid overrunning the window. [See the calculation and failure cases](docs/guide/en/context.md).
+[Follow the control loop and receipts](docs/guide/en/workflow.md) · [Read the prompts and commands](docs/guide/en/prompts.md)
+
+### How a long session gets shorter
+
+Imagine the order took many rounds of discussion. Once the latest Fast request reaches **40%** of the default one-million-token window, an authorized, read-only background task can summarize the visible history. The desktop can keep working.
+
+<img src="docs/figure/compaction.svg" width="100%" alt="At 40%, a worker summarizes a snapshot while new corrections and quote results accumulate. The next request keeps those events intact. At 90% the foreground waits for any pending summary.">
+
+If you say “Leave the amount blank” during that work, your exact words follow the summary. Between steps or while idle, the controller checks permission and matches the original history before switching. At **90%** it waits for an active summary and pauses if it still cannot switch. Short tasks rarely reach these thresholds.
+
+[See token accounting, snapshots and failure handling](docs/guide/en/context.md)
+
+### How a delegated result reaches the desktop
+
+Just say “Compare the quotes in the background.” FlowDive handles the commands and task IDs internally.
+
+1. **Fast delegates** with `delegate:compare delivered totals`. The controller assigns an ID such as `D1` and sends the brief, conversation and relevant screenshots to the Background Harness.
+2. **Work proceeds in parallel.** FlowDive enters the quantity first. It uses `wait:D1` only if it needs the price before the comparison finishes. Up to 10 ordinary tasks can run alongside one dedicated compaction task.
+3. **The brief joins the session.** At the next step, Fast reads it with a fresh screenshot. If foreground work already finished, automatic follow-up requires an idle, authorized session with sharing still on and no user takeover.
+
+<img src="docs/figure/delegate.svg" width="100%" alt="The Background Harness returns a brief for D1. A busy foreground reads it on the next step, a waiting foreground continues, and an idle foreground checks whether it can resume.">
+
+After **Esc** stops the foreground, a late result cannot restart desktop actions. Cancel a background task separately from its task card.
+
+[Inspect task files, resume rules and cancellation](docs/guide/en/tasks.md) · [Run the examples](docs/guide/en/examples.md)
+
+## 📰 Latest updates
+
+- **December 2026** · The Mac app now uses the [Responses API](docs/guide/en/start.md#model-settings) throughout. [Voice input](docs/guide/en/controls.md#talk-or-type) runs on your Mac and needs no speech service key.
+- **December 2026** · Watch the [parallel ReMe session](docs/demo/reme-flowdive.mp4), inspect the [command timeline](docs/demo/recording.md), or try [voice control in QQ Music and Word](docs/guide/en/examples.md#voice-commands).
+- **December 2026** · [Long sessions](docs/guide/en/context.md) now use the token count reported by the foreground model to schedule compaction. [View the changelog](CHANGELOG.md).
 
 ## 🤝 Community and contributing
 
@@ -142,7 +161,7 @@ How much work can move off the path to the next action? Explore the [H20 prefix 
 | [Microsoft Word](docs/guide/en/examples.md#compare-bids-in-word) | Saved Birch at $540, $276 below the next bid. The original table stayed intact. | 25.56 s |
 | [Local purchase form](docs/guide/en/examples.md#save-a-draft-in-the-local-form) | Saved 12 chairs from 青竹 at $540. One save and zero submissions. | 28.47 s |
 
-These are individual successful runs on synthetic data, measured from the instruction to completion. They used DeepSeek V4.1 Flash and Codex with Qwen3.8 Max. Earlier attempts also encountered invalid instructions and provider errors. [Read the conditions and limitations](docs/guide/en/results.md).
+These are individual successful runs on synthetic data, measured from the instruction to completion. These runs used DeepSeek V4.1 Flash in the foreground and Qwen3.8 Max in the background. Earlier attempts also encountered invalid instructions and provider errors. [Read the conditions and limitations](docs/guide/en/results.md).
 
 ## 📚 Documentation
 

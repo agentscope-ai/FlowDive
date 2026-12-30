@@ -1,92 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="580" viewBox="0 0 940 580"
-     role="img" aria-labelledby="title desc">
-  <title id="title">One desktop action</title>
-  <desc id="desc">Swift sends a fresh frame to the local Python controller. The selected model on DashScope proposes one action. Swift rechecks the target before sending input. A receipt precedes a fresh capture.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="370" viewBox="0 0 960 370" role="img" aria-labelledby="title desc">
+  <title id="title">One action at a time, with room to interrupt</title>
+  <desc id="desc">Fast proposes a single action. The Mac checks its target and reports dispatch. A new screenshot shows the effect. Speech holds pending input. A correction replaces the plan. A false alarm prompts a fresh check.</desc>
   <style>
-    :root {
-      color-scheme: light dark;
-      --ink: #192e49; --dim: #455f7b; --line: #bfcede; --wire: #6b8099;
-      --blue: #225abc; --green: #067366; --orange: #a04b0e; --purple: #7052b6;
+    :root{color-scheme:light dark;--base:#f6f8fc;--panel:#fff;--ink:#152741;--muted:#51647c;--line:#c7d3e3;--mac:#006c91;--job:#6742b8;--ok:#04745b;--pause:#a84b09}
+    @media(prefers-color-scheme:dark){
+      :root{--base:#171e2b;--panel:#212c3f;--ink:#f1f6ff;--muted:#b5c5dc;--line:#40516a;--mac:#63d6f8;--job:#c6adff;--ok:#5ee2bc;--pause:#ffb964}
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --ink: #eef4ff; --dim: #b2c7de; --line: #425970; --wire: #8ca5c1;
-        --blue: #8abaff; --green: #61dfc5; --orange: #ffbc80; --purple: #c1acff;
-      }
-    }
-    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
-    .code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace }
-    path, line { stroke-linecap: round; stroke-linejoin: round }
-    @media (prefers-reduced-motion: no-preference) {
-      [id^="message-"] > path:first-of-type { animation: step 8s ease-in-out infinite }
-      #message-2 > path:first-of-type { animation-delay: 1s }
-      #message-3 > path:first-of-type { animation-delay: 2s }
-      #message-4 > path:first-of-type { animation-delay: 3s }
-      #message-5 > path:first-of-type { animation-delay: 4s }
-      #message-6 > path:first-of-type { animation-delay: 5s }
-      #message-7 > path:first-of-type { animation-delay: 6s }
-      #message-8 > path:first-of-type { animation-delay: 7s }
-    }
-    @keyframes step { 0%, 14%, 100% { stroke-width: 2 } 6% { stroke-width: 5 } }
+    text{font:500 22px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--ink)}
+    .title{font-size:26px;font-weight:670;letter-spacing:-.5px}
+    .label{fill:currentColor;font-size:16px;letter-spacing:1.8px;font-weight:720}
+    .note{fill:var(--muted);font-size:19px}
+    .mac{color:var(--mac)}.job{color:var(--job)}.ok{color:var(--ok)}.pause{color:var(--pause)}
+    .card{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+    .tint{fill:currentColor;fill-opacity:.09}
+    .line,.track,.pulse{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .track{stroke-opacity:.46}
+    .pulse{stroke-width:4;stroke-dasharray:9 91;opacity:0}
+    @media(prefers-reduced-motion:no-preference){.pulse{animation:travel 5s ease-in-out infinite}}
+    @keyframes travel{0%{stroke-dashoffset:9;opacity:0}12%,80%{opacity:1}96%,100%{stroke-dashoffset:-100;opacity:0}}
+
   </style>
-    <text x="23" y="35" font-size="26" font-weight="700" fill="var(--ink)">One desktop action</text>
-    <text x="918" y="33" class="code" letter-spacing="1" text-anchor="end" font-size="15" font-weight="620" fill="var(--dim)">FLOWDIVE   /   FOREGROUND</text>
-    <rect x="24" y="57" width="268" height="60" rx="15" fill="var(--blue)" fill-opacity=".06" stroke="var(--blue)" stroke-width="1.4"/>
-    <path d="M-16 -12H16V8H-16Z M0 8V14 M-9 14H9" fill="none" stroke="var(--blue)" stroke-width="2.35" transform="translate(67 87)"/>
-    <text x="177" y="94" text-anchor="middle" font-size="22" font-weight="660" fill="var(--blue)">Mac · Swift</text>
-    <path d="M158 118V514" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 6"/>
-    <rect x="336" y="57" width="268" height="60" rx="15" fill="var(--green)" fill-opacity=".06" stroke="var(--green)" stroke-width="1.4"/>
-    <path d="M-13 -12H13Q16 -12 16 -9V9Q16 12 13 12H-13Q-16 12 -16 9V-9Q-16 -12 -13 -12Z M-10 -5 -5 0 -10 5 M0 5H8" fill="none" stroke="var(--green)" stroke-width="2.35" transform="translate(379 87)"/>
-    <text x="489" y="94" text-anchor="middle" font-size="22" font-weight="660" fill="var(--green)">Mac · Python</text>
-    <path d="M470 118V514" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 6"/>
-    <rect x="648" y="57" width="268" height="60" rx="15" fill="var(--purple)" fill-opacity=".06" stroke="var(--purple)" stroke-width="1.4"/>
-    <path d="M0 -14 16 -6 0 2 -16 -6Z M-16 1 0 9 16 1 M-16 8 0 16 16 8" fill="none" stroke="var(--purple)" stroke-width="2.35" transform="translate(691 87)"/>
-    <text x="801" y="94" text-anchor="middle" font-size="22" font-weight="660" fill="var(--purple)">DashScope</text>
-    <path d="M782 118V356" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 6"/>
-  <g id="message-1">
-    <circle cx="158" cy="160" r="4.5" fill="var(--blue)" fill-opacity="1"/>
-    <path d="M158 160 L468 160 m-7 -7 l7 7 l-7 7" fill="none" stroke="var(--blue)" stroke-width="2.1"/>
-    <text x="314" y="150" text-anchor="middle" font-size="18" font-weight="605" fill="var(--blue)">start · text + model</text>
+  <rect width="960" height="370" rx="24" fill="var(--base)"/>
+  <g class="mac">
+    <path class="track" d="M826 62V49Q826 29 806 29H641M321 29H154Q134 29 134 49V60"/>
+    <path class="line" d="M128 51l6 8 6-8"/>
+    <text class="label" x="480" y="35" text-anchor="middle">CHECK THE NEXT FRAME</text>
+    <path class="track" d="M205 120H770"/>
+    <path class="pulse" d="M205 120H770" pathLength="100"/>
+    <path class="line" d="M246 113l7 7-7 7m223-14 7 7-7 7m244-14 7 7-7 7"/>
   </g>
-  <g id="message-2">
-    <circle cx="470" cy="209" r="4.5" fill="var(--green)" fill-opacity="1"/>
-    <path d="M470 209 L160 209 m7 -7 l-7 7 l7 7" fill="none" stroke="var(--green)" stroke-width="2.1"/>
-    <text x="314" y="199" text-anchor="middle" font-size="18" font-weight="605" fill="var(--green)">capture · request</text>
+  <g text-anchor="middle" class="mac">
+    <rect class="card" x="20" y="62" width="214" height="116" rx="17"/>
+    <text class="label" x="127" y="93">SWIFT</text>
+    <text class="title" x="127" y="129">Capture</text>
+    <text class="note" x="127" y="157">Shared display</text>
+    <rect class="card" x="265" y="62" width="192" height="116" rx="17"/>
+    <text class="label" x="361" y="93">FAST</text>
+    <text class="title" x="361" y="129">Decide</text>
+    <text class="note" x="361" y="157">One action</text>
+    <rect class="card" x="490" y="62" width="212" height="116" rx="17"/>
+    <text class="label" x="596" y="93">SWIFT</text>
+    <text class="title" x="596" y="129">Check target</text>
+    <text class="note" x="596" y="157">Send if valid</text>
+    <rect class="card" x="735" y="62" width="205" height="116" rx="17"/>
+    <text class="label" x="837" y="93">RECEIPT</text>
+    <text class="title" x="837" y="129">Report</text>
+    <text class="note" x="837" y="157">Input sent?</text>
   </g>
-  <g id="message-3">
-    <circle cx="158" cy="258" r="4.5" fill="var(--blue)" fill-opacity="1"/>
-    <path d="M158 258 L468 258 m-7 -7 l7 7 l-7 7" fill="none" stroke="var(--blue)" stroke-width="2.1"/>
-    <text x="314" y="248" text-anchor="middle" font-size="18" font-weight="605" fill="var(--blue)">frame · JPEG</text>
+  <g class="pause">
+    <path class="line" d="M596 210v-24m-6 6 6-7 6 7"/>
+    <rect class="tint" x="20" y="210" width="920" height="56" rx="14"/>
+    <path class="line" d="M47 230v16m8-16v16"/>
+    <text x="76" y="246" style="fill:currentColor;font-weight:640">Speech detected</text>
+    <text x="288" y="246">Pause pending input while you finish speaking</text>
   </g>
-  <g id="message-4">
-    <circle cx="470" cy="307" r="4.5" fill="var(--green)" fill-opacity="1"/>
-    <path d="M470 307 L780 307 m-7 -7 l7 7 l-7 7" fill="none" stroke="var(--green)" stroke-width="2.1"/>
-    <text x="626" y="297" text-anchor="middle" font-size="18" font-weight="605" fill="var(--green)">history + frame</text>
+  <g text-anchor="middle">
+    <path d="M328 288v56m304-56v56" stroke="var(--line)" stroke-width="1.5"/>
+    <text class="label mac" x="175" y="307">CORRECTION</text>
+    <text x="175" y="339">Use the new request</text>
+    <text class="label ok" x="480" y="307">FALSE ALARM</text>
+    <text x="480" y="339">Recheck and resume</text>
+    <text class="label pause" x="785" y="307">UNCONFIRMED</text>
+    <text x="785" y="339">Stop and keep draft</text>
   </g>
-  <g id="message-5">
-    <circle cx="782" cy="356" r="4.5" fill="var(--purple)" fill-opacity="1"/>
-    <path d="M782 356 L472 356 m7 -7 l-7 7 l7 7" fill="none" stroke="var(--purple)" stroke-width="2.1"/>
-    <text x="626" y="346" text-anchor="middle" font-size="18" font-weight="605" fill="var(--purple)">Fast · streamed command</text>
-  </g>
-  <g id="message-6">
-    <circle cx="470" cy="405" r="4.5" fill="var(--green)" fill-opacity="1"/>
-    <path d="M470 405 L160 405 m7 -7 l-7 7 l7 7" fill="none" stroke="var(--green)" stroke-width="2.1"/>
-    <text x="314" y="395" text-anchor="middle" font-size="18" font-weight="605" fill="var(--green)">action · id + frame</text>
-  </g>
-  <g id="message-7">
-    <circle cx="158" cy="454" r="4.5" fill="var(--blue)" fill-opacity="1"/>
-    <path d="M158 454 L468 454 m-7 -7 l7 7 l-7 7" fill="none" stroke="var(--blue)" stroke-width="2.1"/>
-    <text x="314" y="444" text-anchor="middle" font-size="18" font-weight="605" fill="var(--blue)">receipt · id + outcome</text>
-  </g>
-  <g id="message-8">
-    <circle cx="470" cy="503" r="4.5" fill="var(--green)" fill-opacity="1"/>
-    <path d="M470 503 L160 503 m7 -7 l-7 7 l7 7" fill="none" stroke="var(--green)" stroke-width="2.1"/>
-    <text x="314" y="493" text-anchor="middle" font-size="18" font-weight="605" fill="var(--green)">capture · verify</text>
-  </g>
-    <rect x="505" y="383" width="414" height="100" rx="16" fill="var(--orange)" fill-opacity=".055" stroke="var(--orange)" stroke-width="1.4"/>
-    <path d="M-10 0H10V14H-10Z M-7 0V-6A7 7 0 0 1 7 -6V0 M0 6V9" fill="none" stroke="var(--orange)" stroke-width="2.35" transform="translate(541 431)"/>
-    <text x="578" y="421" font-size="20" font-weight="690" fill="var(--orange)">Check before input</text>
-    <text x="578" y="451" font-size="18" font-weight="495" fill="var(--ink)">Display, focus and target must match.</text>
-    <path d="M24 526H916" fill="none" stroke="var(--line)" stroke-width="1.3"/>
-    <text x="25" y="560" font-size="20" font-weight="540" fill="var(--dim)">The receipt reports the outcome. The next frame shows the effect.</text>
 </svg>

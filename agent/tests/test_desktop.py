@@ -41,7 +41,8 @@ def frame(capture, color="blue"):
 def service(monkeypatch, tmp_path):
     monkeypatch.setenv("FLOWDIVE_TOKEN", "local-test")
     monkeypatch.setenv("FLOWDIVE_LANGUAGE", "zh")
-    monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
+    monkeypatch.delenv("FLOWDIVE_API_KEY", raising=False)
+    monkeypatch.delenv("FLOWDIVE_MODEL", raising=False)
     app = FlowDive(workspace={"root": str(tmp_path)})
     with TestClient(HttpService(app).api) as client:
         yield app, client
@@ -264,7 +265,8 @@ def test_idle_delivery_needs_a_fresh_mac_turn_and_never_replays(service, stop):
     assert len(history) == (3 if stop else 4)
 
 
-def test_delivery_during_final_inference_is_offered_with_done(service):
+@pytest.mark.parametrize("last_action", ["done", "show:42,23"])
+def test_delivery_during_final_inference_is_offered_with_done(service, last_action):
     release, deciding, finish_turn = Event(), Event(), Event()
     calls = []
 
@@ -279,6 +281,7 @@ def test_delivery_during_final_inference_is_offered_with_done(service):
         if len(calls) == 2:
             deciding.set()
             assert await asyncio.to_thread(finish_turn.wait, 5)
+            return last_action, 20
         return "done", 20
 
     service[0].loaded_component("background").run = run
@@ -292,7 +295,10 @@ def test_delivery_during_final_inference_is_offered_with_done(service):
         release.set()
         assert next_event(ws, "task")["state"] == "completed"
         finish_turn.set()
+        if last_action.startswith("show:"):
+            ws.send_json(receipt(next_event(ws, "action")))
         status = terminal(ws)
+        assert status["text"] == ("已完成" if last_action == "done" else "已标注")
         assert status["state"] == "done" and status["task"] == "D1"
         ws.send_json({"type": "resume", "task": "D1", "turn": "wake"})
         capture = next_event(ws, "capture")
@@ -308,7 +314,7 @@ def test_fast_answer_ends_turn_without_review_or_extra_capture(service):
     with connect(service) as ws:
         ws.receive_json()
         start(ws, slow=False)
-        assert ws.receive_json()["type"] == "speech"
+        assert ws.receive_json()["type"] == "reply"
         assert ws.receive_json()["state"] == "say"
         assert ws.receive_json()["state"] == "done"
     assert [slow for slow, _ in calls] == [False]
@@ -400,7 +406,7 @@ def test_preview_reuses_bytes_but_action_names_fresh_native_frame(service, prepa
         fresh = frame(next_event(ws, "capture"))
         ws.send_json({**fresh, "cursor": {"x": 6, "y": 7}})
         assert next_event(ws, "action")["frame"] == fresh["frame"]
-        assert history[0][1]["content"][0]["image_url"]["url"].endswith(preview["jpeg"])
+        assert history[0][1]["content"][0]["image_url"].endswith(preview["jpeg"])
         assert history[0][-1]["content"].splitlines()[0].endswith(" · cursor 6,7")
         assert "open:目标应用名" in history[0][-1]["content"]
 
@@ -531,7 +537,7 @@ def test_app_lookup_returns_receipt_and_fresh_screen_to_model(service, tmp_path,
 
     assert len(history) == 2
     assert history[1][-3]["content"] == f"[receipt] not_run: {reason}: {detail} · #{action['id'][:8]}"
-    assert history[1][-2]["content"][0]["image_url"]["url"].endswith(fresh["jpeg"])
+    assert history[1][-2]["content"][0]["image_url"].endswith(fresh["jpeg"])
     assert history[1][-1]["content"].startswith("[observation]")
     restored = Journal(tmp_path / "sessions" / sid)
     assert next(e for e in restored.events if e.kind == "receipt").reason == reason
@@ -628,7 +634,7 @@ def test_model_drives_spotlight_one_fresh_frame_at_a_time(service):
         ws.send_json(frame(next_event(ws, "capture"), "white"))
         finish(ws, "white")
     assert len(history) == len(commands)
-    assert len({step[-2]["content"][0]["image_url"]["url"] for step in history[1:]}) == len(commands) - 1
+    assert len({step[-2]["content"][0]["image_url"] for step in history[1:]}) == len(commands) - 1
 
 
 @pytest.mark.parametrize(
@@ -723,7 +729,7 @@ def test_pause_music_wait_observes_two_fresh_frames_after_a_single_click(service
     assert sum(str(m["content"]).startswith("[dispatched]") for m in after_wait) == 1
     assert {"role": "assistant", "content": "wait"} in after_wait
     for step, (jpeg, ms) in zip((after_click, after_wait), frames, strict=True):
-        assert step[-2]["content"][0]["image_url"]["url"].endswith(jpeg)
+        assert step[-2]["content"][0]["image_url"].endswith(jpeg)
         assert step[-1]["content"].startswith("[observation]") and f"{ms} ms" in step[-1]["content"]
 
 
@@ -870,7 +876,7 @@ def test_late_manage_after_turn_end_cannot_cancel_original_work(service, interru
         assert next_event(ws, "task")["text"] == "客户讲稿已交付"
 
 
-def test_partial_speech_can_be_interrupted_without_replaying_the_old_turn(service, tmp_path):
+def test_partial_reply_can_be_interrupted_without_replaying_the_old_turn(service, tmp_path):
     model = service[0].loaded_component("inference")
     started = Event()
 
@@ -892,7 +898,7 @@ def test_partial_speech_can_be_interrupted_without_replaying_the_old_turn(servic
     with connect(service) as ws:
         sid = ws.receive_json()["session"]
         start(ws)
-        assert ws.receive_json() == {"type": "speech", "turn": "t1", "state": "say", "text": "第一句。"}
+        assert ws.receive_json() == {"type": "reply", "turn": "t1", "state": "say", "text": "第一句。"}
         start(ws, "t2", "先停一下")
         assert ws.receive_json() == {"type": "status", "turn": "t2", "state": "say", "text": "新回答"}
         finish(ws)
@@ -901,7 +907,7 @@ def test_partial_speech_can_be_interrupted_without_replaying_the_old_turn(servic
 
 
 @pytest.mark.parametrize("tail", ["\nclick:1,2", " "])
-def test_malformed_speech_tail_never_runs_an_action(service, tail):
+def test_malformed_reply_tail_never_runs_an_action(service, tail):
     requests = []
 
     async def generate(model, messages, *, review=False, on_delta=None):
@@ -916,7 +922,7 @@ def test_malformed_speech_tail_never_runs_an_action(service, tail):
     with connect(service) as ws:
         ws.receive_json()
         start(ws)
-        assert ws.receive_json() == {"type": "speech", "turn": "t1", "state": "ask", "text": "现在继续吗？"}
+        assert ws.receive_json() == {"type": "reply", "turn": "t1", "state": "ask", "text": "现在继续吗？"}
         assert ws.receive_json()["state"] == "error"
         assert len(requests) == 1
 
@@ -1272,7 +1278,7 @@ def test_first_reply_can_continue_on_a_fresh_frame(service, tmp_path):
     with connect(service) as ws:
         sid = ws.receive_json()["session"]
         start(ws, text="计算通过率并更新 PPT")
-        for kind in ("speech", "status"):
+        for kind in ("reply", "status"):
             assert ws.receive_json() == {"type": kind, "turn": "t1", "state": "say", "text": reply}
         fresh = frame(next_event(ws, "capture"), "green")
         ws.send_json(fresh)
@@ -1341,7 +1347,7 @@ def test_slow_guides_fast_and_reviews_the_delivered_answer(service, tmp_path):
         assert action["action"]["x"] == 9
         ws.send_json(receipt(action))
         ws.send_json(frame(next_event(ws, "capture"), "red"))
-        for kind in ("speech", "status"):
+        for kind in ("reply", "status"):
             assert ws.receive_json() == {"type": kind, "turn": "t1", "state": "say", "text": "已完成。"}
         journal = Journal(tmp_path / "sessions" / sid)
         assert [e.text for e in journal.events if e.kind == "assistant"] == ["click:9,10", "say:已完成。"]

@@ -8,10 +8,10 @@ service:
 components:
   inference:
     default:
-      backend: bailian
-      settings: &bailian
-        base_url: ${FLOWDIVE_INFERENCE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
-        api_key: ${DASHSCOPE_API_KEY:-}
+      backend: responses
+      settings: &responses
+        base_url: ${FLOWDIVE_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+        api_key: ${FLOWDIVE_API_KEY:-}
   speech:
     default:
       backend: local_speech
@@ -41,7 +41,7 @@ components:
     default:
       backend: sdk
       settings:
-        <<: *bailian
+        <<: *responses
         auth_mode: api_key
         config_overrides:
           - model_context_window=1000000

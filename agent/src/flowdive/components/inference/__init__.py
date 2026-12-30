@@ -1,4 +1,4 @@
-from .bailian import Bailian
 from .base import BaseInference, InferenceError
+from .responses import Responses
 
-__all__ = ["Bailian", "BaseInference", "InferenceError"]
+__all__ = ["BaseInference", "InferenceError", "Responses"]

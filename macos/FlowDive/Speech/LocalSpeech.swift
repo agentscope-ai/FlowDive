@@ -1,7 +1,13 @@
 import Foundation
 
-enum Recognition: String, CaseIterable {
-    case local, bailian
+/// Three seconds of zeroed PCM usually means a muted input device.
+struct InputMeter {
+    private var silentBytes = 0
+    var silent: Bool { silentBytes >= 3 * 32_000 }
+
+    mutating func append(_ data: Data) {
+        silentBytes = data.allSatisfy { $0 == 0 } ? silentBytes + data.count : 0
+    }
 }
 
 struct MicrophoneBlock: Sendable {

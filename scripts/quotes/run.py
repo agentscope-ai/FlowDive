@@ -9,14 +9,13 @@ import secrets
 import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import get_args
 from unittest.mock import patch
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
 from flowdive import FlowDive
 from flowdive.components.foreground import turn as foreground
-from flowdive.schema import DEFAULT_MODEL, Model
+from flowdive.schema import configured_model
 from playwright.sync_api import sync_playwright
 from reme_app.services.http import HttpService
 
@@ -202,7 +201,7 @@ def trial(ws, page, output, model, goal):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=get_args(Model), default=DEFAULT_MODEL)
+    parser.add_argument("--model", default=configured_model())
     parser.add_argument(
         "--output", type=Path, required=True, help="A new, private run directory"
     )
@@ -213,8 +212,8 @@ def main():
     )
     args = parser.parse_args()
     goal = (HERE / args.goal).read_text().strip()
-    if not os.getenv("DASHSCOPE_API_KEY"):
-        parser.error("Set DASHSCOPE_API_KEY for this opt-in paid test")
+    if not os.getenv("FLOWDIVE_API_KEY"):
+        parser.error("Set FLOWDIVE_API_KEY for this opt-in paid test")
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False, mode=0o700)
     os.environ.update(FLOWDIVE_LANGUAGE="zh", FLOWDIVE_TOKEN=secrets.token_hex())

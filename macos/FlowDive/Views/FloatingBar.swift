@@ -180,8 +180,8 @@ struct FloatingBar: View {
         }
         .buttonStyle(RoundControl(prominent: true))
         .disabled(!model.ready)
-        .accessibilityLabel(localized("停止操作和播报", "Stop actions and speech"))
-        .help(localized("停止操作和播报 (Esc)", "Stop actions and speech (Esc)"))
+        .accessibilityLabel(localized("停止操作", "Stop actions"))
+        .help(localized("停止操作 (Esc)", "Stop actions (Esc)"))
     }
 
     @ViewBuilder private var editor: some View {
@@ -242,7 +242,7 @@ struct FloatingBar: View {
         case "thinking", "connecting": return "sparkles"
         case "waiting": return "clock"
         case "ask": return "questionmark.bubble"
-        case "say": return model.speechEnabled ? "waveform" : "text.bubble"
+        case "say": return "text.bubble"
         case "listening": return "waveform"
         default: return "keyboard"
         }

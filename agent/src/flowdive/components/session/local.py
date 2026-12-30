@@ -124,7 +124,7 @@ class Journal:
                         else base64.b64encode(path.read_bytes()).decode()
                     )
                     url = "data:image/jpeg;base64," + encoded
-                    image = {"type": "image_url", "image_url": {"url": url}}
+                    image = {"type": "input_image", "image_url": url}
                     messages.append({"role": "user", "content": [image]})
                 else:
                     messages.append({"role": "user", "content": "[Screenshot unavailable]"})

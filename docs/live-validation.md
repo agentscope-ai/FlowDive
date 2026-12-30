@@ -1,6 +1,20 @@
 # FlowDive 实机联调记录
 
-**当前 Mac 版请看[百炼前台与本地语音](#百炼前台与本地语音)。** 以前的 H20 记录保留作研究对照，当前应用启动无需 Linux。语音播报默认关闭，见[回声与播报开关复测](#回声与播报开关复测)。
+**当前 Mac 版**使用本地 Silero VAD 和 SenseVoice，回复以文字显示。[语音自测](diagnostics.md#自测)和[模型配置](guide/zh/start.md#模型配置)适用于当前版本。下文保留旧版云端识别、语音合成和 H20 测试的历史记录。
+
+## 本地语音与 Responses API
+
+2026-12-31，Mac，Conda `reme`。只设置 `FLOWDIVE_API_KEY`，使用百炼的 `deepseek-v4.1-flash-1214`。语音由本机合成，识别使用本机 Silero VAD 和 SenseVoice。前台使用模拟播放器画面，未采集真实桌面或麦克风。
+
+| 验证 | 结果 |
+| --- | --- |
+| 构建与回归 | `make check build test` 通过。控制器 298 项，独立服务 485 项，插件联调 1 项，Swift 56 项，共 840 项。Swift 测试启用了 `FLOWDIVE_TEST_LOCAL_ASR=1` 和 `FLOWDIVE_LOG_LEVEL=off` |
+| [中断后重开麦克风](../macos/FlowDiveTests/LocalSpeechTests.swift) | 第一条音频在起声时中断。重开后只收到一次「打开计算器」定稿 |
+| [默认 Fast](../tests/live/foreground.py) | `python tests/live/foreground.py --speech` 调用真实模型。播放中点击一次，已暂停时零点击 |
+| 启用 Slow | 加上 `--slow` 后两种初始状态各复核一次，点击次数仍为 1 和 0 |
+| [Background Harness](../tests/live/background.py) | `make test-live` 的后台委派和只读压缩均通过，分别用时 8.50 秒和 9.56 秒 |
+
+## 历史版本测试
 
 Word、PowerPoint、QQ 音乐以及三者之间的操作见[复杂桌面任务实测](#复杂桌面任务实测)。
 
@@ -12,7 +26,7 @@ Word、PowerPoint、QQ 音乐以及三者之间的操作见[复杂桌面任务�
 
 ## 复测方法
 
-以下是 12 月 29 日的历史命令。当时准备了 Conda 环境、百炼和 vLLM 密钥、本机 18843 端口的 SSH 隧道。今天的语音和播放器脚本已经改用百炼，无法按原样复现旧链路。最后两条命令仍是独立 GPU 实验。
+以下是 12 月 29 日的历史命令。当时准备了 Conda 环境、百炼和 vLLM 密钥、本机 18843 端口的 SSH 隧道。下列命令仅适用于当时版本。最后两条命令仍是独立 GPU 实验。
 
 ```bash
 conda activate reme
@@ -44,7 +58,7 @@ python server/smoke.py window
 
 ## 百炼断句对照
 
-**默认使用 400 ms。** 两批合成音频中，短指令的定稿中位耗时缩短了 297 ms。句中停顿也更容易触发断句。每次正式定稿直接提交，用户补充时沿用同一会话，下一次开口触发软暂停。以下对照只统计语音识别，[连续语音联调](#连续语音联调)另测模型实际发出的动作。
+**旧版云端识别采用 400 ms。** 两批合成音频中，短指令的定稿中位耗时缩短了 297 ms。句中停顿也更容易触发断句。每次正式定稿直接提交，用户补充时沿用同一会话，下一次开口触发软暂停。以下对照只统计语音识别，[连续语音联调](#连续语音联调)另测模型实际发出的动作。
 
 ### 结果
 
@@ -67,17 +81,17 @@ python server/smoke.py window
 
 首批测试关闭连接时有 39 条尾部静音发送取消记录（`asr.send_failed`，代码 `-999`），全部在最后定稿至少 2 秒后。复测脚本在发完静音后先等 150 ms 再关闭。两批的分句结果一致，均无定稿缺失。
 
-### 复测
+### 旧版复测
 
-在 `reme` 环境准备 `DASHSCOPE_API_KEY`，运行 `tests/live/voice.sh vad`。脚本只调用百炼，打印合成指令的逐次结果、服务端配置校验与分组统计。[测试代码](../tests/live/VoiceVAD.swift)不打开物理麦克风、扬声器或桌面执行器。
+当时用 `tests/live/voice.sh vad` 测试。脚本只调用百炼，打印合成指令的逐次结果、服务端配置校验与分组统计。[测试代码](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/tests/live/VoiceVAD.swift)不打开物理麦克风、扬声器或桌面执行器。
 
-另用[重连测试](../tests/live/VoiceRecovery.swift)验证异常路径。只设置 5000 ms 时，云端有时仍先完成正常定稿。为稳定触发本机兜底，测试将每 100 ms 尾部静音的发送间隔放慢到 200 ms。两句均得到正式定稿，第二句使用新连接，采集流只打开一次。这个故障注入不计入对照统计。
+另用[重连测试](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/tests/live/VoiceRecovery.swift)验证异常路径。只设置 5000 ms 时，云端有时仍先完成正常定稿。为稳定触发本机兜底，测试将每 100 ms 尾部静音的发送间隔放慢到 200 ms。两句均得到正式定稿，第二句使用新连接，采集流只打开一次。这个故障注入不计入对照统计。
 
 ## 连续语音联调
 
 `tests/live/voice.sh continuation` 在同一条百炼 ASR 流内播放两段合成语音。每个场景单独启动临时 Python Agent。Swift 使用真正的 `SpeechController`、本地 WebSocket 和 `DispatchGate`，按开口发 `prefill`，按定稿发 `start`。H20 的 Qwen4-35B 接收合成的 960 × 600 灰色 Finder 画面。脚本核对会话中的用户原文、派发编号和目标，所有桌面指令均返回 `not_run`。没有实际打开应用，没有录音或播放声音。
 
-[测试程序](../tests/live/VoiceContinuation.swift)分别用「请帮我打开」接「备忘录」和「打开计算器」接「不对，改成备忘录」。服务端有时把「不对」单独断成一句。两段原文按顺序进入会话，最后一轮只允许打开备忘录。第一段只有动词时不允许派发任何动作。改口前已收到计算器指令的次数单列。检测到新开口后出现旧动作直接判失败。
+[测试程序](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/tests/live/VoiceContinuation.swift)分别用「请帮我打开」接「备忘录」和「打开计算器」接「不对，改成备忘录」。服务端有时把「不对」单独断成一句。两段原文按顺序进入会话，最后一轮只允许打开备忘录。第一段只有动词时不允许派发任何动作。改口前已收到计算器指令的次数单列。检测到新开口后出现旧动作直接判失败。
 
 ### 400 ms 的执行结果
 
@@ -101,7 +115,7 @@ python server/smoke.py window
 
 ## 耳机播报与打断
 
-2026-12-29 14:46–14:55，方案 A。复用原签名的 FlowDive.app，使用外置耳机（系统音量显示 6%）和 MacBook Pro 内置麦克风。11 次自测日志都记录了 `voice_processing=true`、麦克风未静音、音频采集关闭。百炼使用 400 ms 和 0.2。测试独立于 Agent，不会派发桌面动作。按用户选择，本次只用耳机。[复测方法](diagnostics.md#在已授权的-mac-上复测)和[自测入口](../macos/FlowDive/Speech/EchoTest.swift)。
+2026-12-29 14:46–14:55，方案 A。复用原签名的 FlowDive.app，使用外置耳机（系统音量显示 6%）和 MacBook Pro 内置麦克风。11 次自测日志都记录了 `voice_processing=true`、麦克风未静音、音频采集关闭。百炼使用 400 ms 和 0.2。测试独立于 Agent，不会派发桌面动作。按用户选择，本次只用耳机。[复测方法](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/docs/diagnostics.md#在已授权的-mac-上复测)和[自测入口](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/macos/FlowDive/Speech/EchoTest.swift)。
 
 **结论** 播报可以正常完成，开口通知也能立即停止播放器。安静时仍有误打断，真人插话尚未验收。当前证据不足以将误打断归因于扬声器回声。
 
@@ -120,7 +134,7 @@ python server/smoke.py window
 
 ## 开口阈值与本地音量过滤
 
-2026-12-29 15:05 起，北京时间。使用[签名应用的独立测试](../macos/FlowDive/Speech/VADProbe.swift)和百炼实时 ASR，先完成 A，再执行 B。两阶段使用同一批 PCM，静音断句固定为 400 ms。耳机音量保持 6%，未播放声音，没有启动桌面任务。复测见[操作说明](diagnostics.md#对比云端灵敏度和本地音量过滤)。
+2026-12-29 15:05 起，北京时间。使用[签名应用的独立测试](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/macos/FlowDive/Speech/VADProbe.swift)和百炼实时 ASR，先完成 A，再执行 B。两阶段使用同一批 PCM，静音断句固定为 400 ms。耳机音量保持 6%，未播放声音，没有启动桌面任务。复测见[操作说明](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/docs/diagnostics.md#对比云端灵敏度和本地音量过滤)。
 
 - 成功运行中麦克风只启动一次。将连续 10 秒环境声分成两段，每段分别正常发送、积压 400 ms 后补发。共四次回放，只有两个独立样本。积压测试在新连接上模拟发包节奏，未制造网络故障。
 - 百炼合成「蓝色天空」「打开 QQ 音乐」「暂停音乐」「停」，裁掉首尾低电平后分别调到 −25、−42、−51 dBFS，每个音量各四条。另用正常音量「蓝色天空」测积压补发。降低合成音量只能模拟信号变弱，不能代替真人轻声插话。
@@ -158,7 +172,7 @@ python server/smoke.py window
 
 ## 0.4 耳机复测
 
-2026-12-29 15:10–15:11，北京时间。已将正式开口阈值改到 [0.4](../macos/FlowDive/Speech/ASR.swift)，静音 400 ms。保留系统回声消除，未启用本地音量过滤。原签名校验、麦克风授权检查和 21 项相关 Swift 测试通过。使用外置耳机（音量 6%）和 MacBook Pro 麦克风。7 次隔离测试均启动和关闭采集各一次，含一次 ASR 续连在内，8 次百炼配置回执均为 0.4 和 400 ms。
+2026-12-29 15:10–15:11，北京时间。已将正式开口阈值改到 [0.4](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/macos/FlowDive/Speech/ASR.swift)，静音 400 ms。保留系统回声消除，未启用本地音量过滤。原签名校验、麦克风授权检查和 21 项相关 Swift 测试通过。使用外置耳机（音量 6%）和 MacBook Pro 麦克风。7 次隔离测试均启动和关闭采集各一次，含一次 ASR 续连在内，8 次百炼配置回执均为 0.4 和 400 ms。
 
 | 场景 | 结果 |
 | --- | --- |
@@ -174,7 +188,7 @@ python server/smoke.py window
 
 ## 可恢复的播报暂停
 
-2026-12-29 15:17，北京时间。签名应用使用外置耳机，系统音量 6%。沿用百炼开口阈值 0.4 和静音 400 ms。通过[隔离自测](diagnostics.md#在已授权的-mac-上复测)将合成音频和静音送入百炼 ASR，实际播报走 Mac 播放器。两轮均只有一次开口和一次定稿。
+2026-12-29 15:17，北京时间。签名应用使用外置耳机，系统音量 6%。沿用百炼开口阈值 0.4 和静音 400 ms。通过[隔离自测](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/docs/diagnostics.md#在已授权的-mac-上复测)将合成音频和静音送入百炼 ASR，实际播报走 Mac 播放器。两轮均只有一次开口和一次定稿。
 
 | 插话 | 暂停与处理 | 播报结果 |
 | --- | --- | --- |
@@ -231,7 +245,7 @@ python server/smoke.py window
 
 ### 合成语音与真实激活
 
-通过[语音指令测试](../tests/live/VoiceCommand.swift)和同一程序的 Word 临时用例，使用百炼流式 TTS 合成口令，通过流式 ASR 和服务端 VAD 定稿。两次服务端参数均为阈值 0.4、静音 400 ms，均未强制定稿。测试先核对模型指令、安装路径和应用标识，再执行原生打开并核对前台进程。
+通过[语音指令测试](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/tests/live/VoiceCommand.swift)和同一程序的 Word 临时用例，使用百炼流式 TTS 合成口令，通过流式 ASR 和服务端 VAD 定稿。两次服务端参数均为阈值 0.4、静音 400 ms，均未强制定稿。测试先核对模型指令、安装路径和应用标识，再执行原生打开并核对前台进程。
 
 | 定稿 | 停讲事件到定稿 | 定稿到模型给出动作 | 模型指令 | 实际前台标识 |
 | --- | ---: | ---: | --- | --- |
@@ -420,7 +434,7 @@ python server/smoke.py window
 
 ### 重现
 
-在仓库根目录准备私有的 `DASHSCOPE_API_KEY` 与 Codex CLI，执行以下命令。最后三条会调用真实服务。
+在仓库根目录准备私有的 `FLOWDIVE_API_KEY` 与 Codex CLI，执行以下命令。最后三条会调用真实服务。
 
 ```bash
 conda activate reme
@@ -460,7 +474,7 @@ FLOWDIVE_LANGUAGE=en python -m pytest -c agent/pyproject.toml -qs tests/live/pla
 
 ### 云端语音与 Codex
 
-- [语音回读](../tests/live/voice.sh)通过百炼 TTS 合成问题，用百炼流式 ASR 和 400 ms 服务端 VAD 断句，DeepSeek 识别蓝色方块并做两句回答，合成答复后再次识别得到「图中的方块是蓝色，测试结束」。本轮正式请求到首包播报 PCM 为 1811 ms，未通过扬声器播放。
+- [语音回读](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/tests/live/voice.sh)通过百炼 TTS 合成问题，用百炼流式 ASR 和 400 ms 服务端 VAD 断句，DeepSeek 识别蓝色方块并做两句回答，合成答复后再次识别得到「图中的方块是蓝色，测试结束」。本轮正式请求到首包播报 PCM 为 1811 ms，未通过扬声器播放。
 - 另跑 `bash tests/live/voice.sh all`。正常和延迟起声通知两组均得到 `open:QQ音乐`，测试在实际执行前停止。两轮在定稿前均没有上传前台截图。一次连续输入跨两次云端识别连接交付两句定稿。
 - [真实后台](../tests/live/background.py)使用本机 Codex CLI、`qwen3.8-max`、`xhigh`。D1 用时 25.73 秒，正确选出乙公司 1254 元并生成结果文件。单独的压缩任务用时 32.38 秒。随后加强验收，重新调用真实服务，D1 和压缩分别用时 26.84 秒和 43.51 秒。直接读取落盘的 `summary.md`，验证 D1、公司、金额与禁止提交的约束均保留。并发等待、任务管理和迟到结果由本地模拟测试覆盖。
 
@@ -475,11 +489,11 @@ FLOWDIVE_LANGUAGE=en python -m pytest -c agent/pyproject.toml -qs tests/live/pla
 
 | 验证 | 结果 |
 | --- | --- |
-| 原会话文本与播放进度回放 | 用 [Swift 过滤逻辑](../macos/FlowDive/Speech/TTS.swift) 检查当时的 8 对播报和转写。匹配「你是」「我没听」及 4 次「现在」。另外两句「玫瑰」「你说」与当时播报不符，保留为输入。6/8 是这组文字的匹配数，无法据此计算真实回声消除率 |
+| 原会话文本与播放进度回放 | 用 [Swift 过滤逻辑](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/macos/FlowDive/Speech/TTS.swift) 检查当时的 8 对播报和转写。匹配「你是」「我没听」及 4 次「现在」。另外两句「玫瑰」「你说」与当时播报不符，保留为输入。6/8 是这组文字的匹配数，无法据此计算真实回声消除率 |
 | 同一组百炼合成音频 | 本地 Silero + SenseVoice 和百炼流式 ASR 均识别出「现在」「你是」「我没听」「停一下」「蓝色天空」。模拟开口时刻在对应播报开始后 305 ms，前 3 句命中，明确停止和不同内容保留。追问中的选项「暂停音乐」另有文本回归测试 |
 | 关麦播报和软暂停 | 用百炼合成两句，在临时测试程序给播放器提交等长静音，保留真实队列、播放回调和暂停逻辑。305 ms 处暂停，期间第二句入队，同一条流恢复并完成 3463 ms。未打开麦克风 |
-| [真实 API 联调](../tests/live/voice.sh) | 合成问题、百炼识别、DeepSeek 回答、合成并回读两句均成功。正式请求至首段回答音频 1214 ms。正常和延迟开口两组都得到打开 QQ 音乐的指令，未执行桌面操作 |
-| [回归测试](../macos/FlowDiveTests/PlaybackTests.swift) | 验证默认关闭、记住选择、关闭即停、重新开启不读半句、疑似回声和停止指令。全量通过 Agent 248 项、推理服务 485 项、端到端 1 项、Swift 63 项，含单独关闭日志后执行的 1 项 |
+| [真实 API 联调](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/tests/live/voice.sh) | 合成问题、百炼识别、DeepSeek 回答、合成并回读两句均成功。正式请求至首段回答音频 1214 ms。正常和延迟开口两组都得到打开 QQ 音乐的指令，未执行桌面操作 |
+| [回归测试](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/macos/FlowDiveTests/PlaybackTests.swift) | 验证默认关闭、记住选择、关闭即停、重新开启不读半句、疑似回声和停止指令。全量通过 Agent 248 项、推理服务 485 项、端到端 1 项、Swift 63 项，含单独关闭日志后执行的 1 项 |
 
 在装有本地模型的 Mac 上用 `FLOWDIVE_TEST_LOCAL_ASR=1 FLOWDIVE_TEST_OUTPUT=1 make test` 运行回归。输出设备用例只播放静音。新版仍需在耳机和内置扬声器上分别验证安静播报与真人插话。
 
@@ -517,13 +531,13 @@ FLOWDIVE_LANGUAGE=en python -m pytest -c agent/pyproject.toml -qs tests/live/pla
 **后续排查。** 优先处理任务外点击和只读要求，再检查以下两处结束判断。
 
 - 音乐播放和暂停点击同一位置，中间等待三次。[重复动作判断](../agent/src/flowdive/components/foreground/review.py) 触发了两轮 `cycle` 复核。两次都认为已完成，[结束逻辑](../agent/src/flowdive/components/foreground/turn.py) 在没有候选回复时直接写入 `done`，遗漏用户要求的文字答复。
-- 三应用任务第 7.92 秒开始复核，约 28.21 秒后 [百炼流式响应处理](../agent/src/flowdive/components/inference/bailian.py) 抛出 `incomplete_generation`。日志定位到结束原因不是 `stop` 的分支，未记录具体值。需要分别呈现已执行的操作和未完成的复核，避免用户重试时重复写入。
+- 三应用任务第 7.92 秒开始复核，约 28.21 秒后 [百炼流式响应处理](../agent/src/flowdive/components/inference/responses.py) 抛出 `incomplete_generation`。日志定位到结束原因不是 `stop` 的分支，未记录具体值。需要分别呈现已执行的操作和未完成的复核，避免用户重试时重复写入。
 
 ## 操作范围提示词对照
 
 2026-12-30 北京时间 12:46–12:52。仅调整 Fast 的[中文](../agent/src/flowdive/builtin/prompts/zh/foreground.md)和[英文](../agent/src/flowdive/builtin/prompts/en/foreground.md)提示词。模型应保留无关通知和浮层，区分只读来源与操作目标，读到信息后直接切换到目标应用。执行器和 Slow 未改动。
 
-**方法。** 用上轮独立会话保存的 JPEG 和原话，通过 [Journal.messages](../agent/src/flowdive/components/session/local.py) 重建输入，保留光标、画面尺寸、历史动作和回执。调用[百炼 Fast](../agent/src/flowdive/components/inference/bailian.py) 的 `deepseek-v4.1-flash-1214`，温度 0.1，关闭思考。每对请求只换系统提示词，交替先后顺序。解析返回指令后即停止，没有派发到桌面。实测语言为中文。
+**方法。** 用上轮独立会话保存的 JPEG 和原话，通过 [Journal.messages](../agent/src/flowdive/components/session/local.py) 重建输入，保留光标、画面尺寸、历史动作和回执。调用[百炼 Fast](../agent/src/flowdive/components/inference/responses.py) 的 `deepseek-v4.1-flash-1214`，温度 0.1，关闭思考。每对请求只换系统提示词，交替先后顺序。解析返回指令后即停止，没有派发到桌面。实测语言为中文。
 
 探索阶段共 420 次调用。仅增加只读提醒时，模型仍会先画圈、先回答，或把文档名当成应用名。最终版加入了从网页读取价格并填写 Excel 的例子。锁定版本后另外发出 132 次请求，以下只统计这 132 次。新旧中文提示词的 SHA-256 前 12 位分别为 `fba9523918e0` 和 `e1961a38ceb8`。
 
@@ -584,7 +598,7 @@ FLOWDIVE_LANGUAGE=en python -m pytest -c agent/pyproject.toml -qs tests/live/pla
 
 第二轮第 20 个事件是切换前的补拍画面。单独复核 3 次，2 次 `complete`，1 次 `uncertain`。两轮都验证了回答后能续做，均未验证无人干预下正常结束。后续问题见 [Topic 1.1](../ROADMAP.md#topic-11--算出了结果却没继续操作)。
 
-[Python 桌面协议测试](../agent/tests/test_desktop.py) 71 项通过。Swift 的播放、软暂停、桌面和语音边界测试 37 项通过。另用[合成语音回环](../tests/live/VoiceLoop.swift)测试百炼 ASR、VAD、真实模型和 TTS，回复只合成一遍，首包音频 987 毫秒，转写包含「蓝色」和「测试结束」。没有启用真人麦克风。
+[Python 桌面协议测试](../agent/tests/test_desktop.py) 71 项通过。Swift 的播放、软暂停、桌面和语音边界测试 37 项通过。另用[合成语音回环](https://github.com/agentscope-ai/FlowDive/blob/05596776bae59e3eb2a71a5107c083511aea83c2/tests/live/VoiceLoop.swift)测试百炼 ASR、VAD、真实模型和 TTS，回复只合成一遍，首包音频 987 毫秒，转写包含「蓝色」和「测试结束」。没有启用真人麦克风。
 
 ## 跨应用首帧提示对照
 

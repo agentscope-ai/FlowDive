@@ -1,6 +1,7 @@
 """Only these messages may cross the authenticated loopback connection."""
 
 import base64
+import os
 from io import BytesIO
 from typing import Annotated, Literal, Self
 from uuid import UUID
@@ -10,10 +11,13 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapte
 
 from .action import ActionOutcome, ActionReason
 
-Model = Literal["deepseek-v4.1-flash-1214", "qwen4-max", "qwen3.8-max"]
-DEFAULT_MODEL: Model = "deepseek-v4.1-flash-1214"
+Model = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=256)]
 Identifier = Annotated[str, StringConstraints(min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9-]+$")]
 TaskID = Annotated[str, StringConstraints(pattern=r"^D[1-9][0-9]{0,9}$")]
+
+
+def configured_model() -> str:
+    return os.getenv("FLOWDIVE_MODEL", "").strip() or "deepseek-v4.1-flash-1214"
 
 
 class Message(BaseModel):
@@ -47,7 +51,7 @@ class Start(Turn):
     type: Literal["start"]
     text: str = Field(min_length=1, max_length=32000)
     background: bool = False
-    model: Model = DEFAULT_MODEL
+    model: Model = Field(default_factory=configured_model, validate_default=True)
     slow: bool = False
 
 

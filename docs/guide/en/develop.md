@@ -1,14 +1,27 @@
 # Develop FlowDive
 
-A Swift app and a Python controller run on the Mac. The controller calls DashScope over HTTPS. The [Linux vLLM plugin](../../../server/README.md) is a separate experiment. No Linux service is required to develop the app.
+A Swift app and a Python controller run on the Mac. The controller calls the configured Responses API endpoint. The [Linux server plugin](../../../server/README.md) is a separate experiment. No Linux service is required to develop the app.
 
 | Change | Start here |
 | --- | --- |
 | Capture and input | [Swift executor](../../../macos/FlowDive/Desktop/ActionExecutor.swift) |
 | Voice interruption and task cards | [App session](../../../macos/FlowDive/Agent/SessionModel.swift) |
 | One foreground turn | [Decision loop](../../../agent/src/flowdive/components/foreground/turn.py) |
-| Background work and cancellation | [Codex scheduler](../../../agent/src/flowdive/components/background/codex.py) |
+| Background work and cancellation | [BaseBackground interface](../../../agent/src/flowdive/components/background/base.py) |
 | History, snapshots and recovery | [Session journal](../../../agent/src/flowdive/components/session/local.py) |
+
+## Integrate another Background Harness
+
+The Background Harness runs delegated tasks and history compaction. See the [setup instructions](../../../docs/delegate.md#运行方式) for the current implementation. To integrate another framework, implement `BaseBackground`, register the adapter and adjust initialization in the [application](../../../agent/src/flowdive/application.py), then update the [component configuration](../../../agent/src/flowdive/builtin/config/default.yaml) and tool bindings. Editing `.env` alone cannot switch frameworks.
+
+| Method | Adapter responsibilities |
+| --- | --- |
+| `run` | Run asynchronously with the session, task ID, hint, snapshot directory and selected model. Return a brief for a delegate or a candidate summary for `compact=True`. |
+| `cancel` | Request cancellation by session and task ID. Return whether the request was accepted. Release the worker slot after cleanup. |
+| `manage` | List only other active delegates in the same session. Before updating or cancelling, check the user's words, a unique target, the task revision and whether the instruction is still valid. |
+| `materials` | Validate the execution grant supplied by the controller and return the task's snapshot directory to `read_material`. Reject expired grants. |
+
+Background access is off by default. The foreground checks user consent, registers tasks, records results and decides whether to continue on the desktop. Delegates currently have native tools, `read_material` and `manage`. Compaction has only `read_material`. Both internal tools require a valid execution grant. Review [permissions](privacy.md) and use the [background tests](../../../agent/tests/test_background.py) to check session isolation, cancellation and delivery.
 
 ## Test a change
 

@@ -203,8 +203,7 @@ private final class Trial {
             model.allowBackground(true)
             let goal = try String(contentsOf: folder.appendingPathComponent(word.enabled ? "../word/goal.txt" : "goal.txt"), encoding: .utf8)
                 .trimmingCharacters(in: .whitespacesAndNewlines)
-            var request = model.startEvent(goal, existing: gate.start())
-            request.model = AgentModel.deepSeek.rawValue
+            let request = model.startEvent(goal, existing: gate.start())
             model.page = .tasks
             socket?.send(request)
         case "task":

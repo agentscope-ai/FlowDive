@@ -170,8 +170,8 @@ def test_invalid_action_rejected_as_a_whole(line):
         (["ask:无标点"], []),
     ],
 )
-def test_speech_never_turns_partial_actions_into_commands(deltas, expected):
-    from flowdive.components.foreground.commands import SpeechPreview
+def test_reply_never_turns_partial_actions_into_commands(deltas, expected):
+    from flowdive.components.foreground.commands import ReplyPreview
 
-    preview = SpeechPreview()
+    preview = ReplyPreview()
     assert [part for delta in deltas if (part := preview.feed(delta))] == expected

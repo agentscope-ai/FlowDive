@@ -49,7 +49,7 @@ async def run(workspace):
 
 
 if __name__ == "__main__":
-    if not os.getenv("DASHSCOPE_API_KEY"):
-        raise SystemExit("Set DASHSCOPE_API_KEY")
+    if not os.getenv("FLOWDIVE_API_KEY"):
+        raise SystemExit("Set FLOWDIVE_API_KEY")
     with TemporaryDirectory() as tmp:
         asyncio.run(run(Path(tmp)))

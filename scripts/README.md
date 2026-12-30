@@ -6,11 +6,11 @@ Both recordings use the Mac client's Swift views, session model, process launche
 
 ### Setup
 
-Use a Mac with macOS 15 or newer for recording, Xcode command line tools with the macOS 15 SDK or newer, Python 3.12, Codex CLI and uv. Microsoft Word is needed for the Word case. FFmpeg is used for export only. Start in the repository root after [setting up the app](../docs/guide/en/start.md). The commands below use `.venv/bin/python` by default. Set `PYTHON` to your interpreter's absolute path to override it.
+Use a Mac with macOS 15 or newer for recording, Xcode command line tools with the macOS 15 SDK or newer, Python 3.12 and uv. Microsoft Word is needed for the Word case. FFmpeg is used for export only. Start in the repository root after [setting up the app](../docs/guide/en/start.md). The commands below use `.venv/bin/python` by default. Set `PYTHON` to your interpreter's absolute path to override it.
 
 - `scripts/quotes/launch.sh` builds and opens the normal menu bar app. The recording commands build a separate test entry point. They can run independently of the menu bar app.
 - `scripts/quotes/native.sh --smoke` checks input in the disposable form without model requests.
-- For live runs, load a private `.env` with `source .env` first. Set `DASHSCOPE_API_KEY` for the real foreground and background requests. Calls can incur charges. Use the standard DashScope endpoints to reproduce the recordings. Only use synthetic data. Window contents and conversation history go to the configured models.
+- For live runs, load a private `.env` with `source .env` first. Set `FLOWDIVE_API_KEY` for the real foreground and background requests. Calls can incur charges. Use the standard DashScope endpoints to reproduce the recordings. Only use synthetic data. Window contents and conversation history go to the configured models.
 
 ### Record a real Word task
 
@@ -18,7 +18,7 @@ Use a Mac with macOS 15 or newer for recording, Xcode command line tools with th
 scripts/word/record.sh
 ```
 
-This creates a fresh `.docx`, opens it in Word and sends [the request](word/goal.txt) to DeepSeek V4.1 Flash. The instruction explicitly asks for separate steps, delegation, navigation to the end of the document and a save. Codex uses Qwen3.8 Max for the comparison. [Word.swift](word/Word.swift) checks the process and the focused document URL before sending input to Word. It permits one recommendation in the agreed format and one save. It stops on an unexpected action. Keep the test document selected in Word and leave the keyboard alone. The runner needs Screen Recording and Accessibility permissions for Word. It leaves the test file open for inspection.
+This creates a fresh `.docx`, opens it in Word and sends [the request](word/goal.txt) to DeepSeek V4.1 Flash. The instruction explicitly asks for separate steps, delegation, navigation to the end of the document and a save. The recorded comparison used Qwen3.8 Max in the background. [Word.swift](word/Word.swift) checks the process and the focused document URL before sending input to Word. It permits one recommendation in the agreed format and one save. It stops on an unexpected action. Keep the test document selected in Word and leave the keyboard alone. The runner needs Screen Recording and Accessibility permissions for Word. It leaves the test file open for inspection.
 
 [document.py](word/document.py) independently reopens the saved file, checks every original paragraph and table value, and recalculates the expected line from the three bids. The winning price is 12 × $42 + $36 = $540. The next bid is 12 × $68 = $816. The difference is $276. In the recorded run the controller reached completion in 25.56 seconds. The full clip includes startup and the final view.
 
@@ -62,7 +62,7 @@ export PLAYWRIGHT_BROWSERS_PATH="$root/pw"
 
 ### 中文快速复跑
 
-从仓库根目录运行。先按[安装指南](../docs/guide/zh/start.md)准备 Python 环境，安装 Codex CLI、uv 和 Word。录屏要求 macOS 15 及以上。执行 `source .env` 后会使用真实模型并产生费用。
+从仓库根目录运行。先按[安装指南](../docs/guide/zh/start.md)准备 Python 环境，安装 uv 和 Word。录屏要求 macOS 15 及以上。执行 `source .env` 后会使用真实模型并产生费用。
 
 | 目标 | 命令 |
 | --- | --- |

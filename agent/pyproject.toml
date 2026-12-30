@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "flowdive"
 version = "0.1.0"
 description = "Local orchestration for the FlowDive macOS desktop agent"
-readme = {text = "FlowDive provides the local Python application for the macOS desktop agent. It uses reme-app to run foreground actions and background Codex tasks.", content-type = "text/plain"}
+readme = {text = "FlowDive provides the local Python application for the macOS desktop agent. It uses reme-app to coordinate desktop actions and delegate work through a Background Harness.", content-type = "text/plain"}
 requires-python = ">=3.12"
 dependencies = ["reme-app[agents]==0.1.1", "httpx", "pydantic>=2", "uvicorn", "starlette", "pillow", "numpy", "sherpa-onnx==2.0.4"]
 

@@ -18,7 +18,7 @@
 
 ## Device and performance checks
 
-- [ ] **Voice.** Test [playback and interruption](docs/live-validation.md#回声与播报开关复测) with headphones and speakers. Check for false interruptions, echo, and accidental turns that add screenshots to history.
+- [ ] **Voice.** Verify [local speech input](docs/macos.md#语音插话) with a real microphone. Check interruptions, background music, and accidental turns that add screenshots to history.
 - [ ] **Multiple displays.** Share only the built-in display and [open Spotlight](docs/live-validation.md#聚焦未出现在共享屏时) on the other display. Verify that FlowDive stops before typing and keeps the sharing scope unchanged.
 - [ ] **Preview and caching.** Compare static screens, animations, and app switches. Measure [local preview and image reuse](docs/session.md#预读) separately from [provider cache hits](docs/live-validation.md#连续请求与缓存). Report time to the first correct action.
 
@@ -41,7 +41,7 @@ See [foreground decisions and review](agent/src/flowdive/components/foreground/t
 
 ### 2. P0 · Preserve user instructions when replacing history
 
-A completed Codex response can contain a failure message. In a simulation, “I could not read history.md” became the active summary. The next foreground request lost “Only fill in the draft. Do not submit.” The original words remained in the local journal.
+A completed background response can contain a failure message. In a simulation, “I could not read history.md” became the active summary. The next foreground request lost “Only fill in the draft. Do not submit.” The original words remained in the local journal.
 
 **Proposed change.** Require a structured summary that identifies the history it covers and reports missing material. Preserve the active request and binding restrictions verbatim outside the summary. Keep the old context active if validation fails.
 
@@ -59,7 +59,7 @@ The controller starts a reopened session with no token measurement. If the provi
 - [ ] A reopened session can recover from a first-request overflow without losing the user's new instruction.
 - [ ] If access is missing or compaction fails, pause with a clear recovery option. Never loop on the same oversized request.
 
-See [context thresholds](agent/src/flowdive/builtin/config/default.yaml), [provider errors and usage](agent/src/flowdive/components/inference/bailian.py), and [session recovery](agent/src/flowdive/components/foreground/desktop.py).
+See [context thresholds](agent/src/flowdive/builtin/config/default.yaml), [provider errors and usage](agent/src/flowdive/components/inference/responses.py), and [session recovery](agent/src/flowdive/components/foreground/desktop.py).
 
 ### 4. P1 · Let follow-up tasks read the exact document they need
 
@@ -89,7 +89,7 @@ See [snapshot export](agent/src/flowdive/components/session/snapshot.py), [task 
 
 [复杂桌面任务](#topic-1--复杂桌面任务) · [跨应用操作](#topic-2--跨应用任务怎样更快开始操作) · [实机验收清单](#实机验收清单) · [参考实现](#参考实现与取舍) · [复盘依据](#复盘依据)
 
-**2026-12-30 更新**。当前 Mac 版本直连百炼。新版[离屏复测](docs/live-validation.md#百炼前台与本地语音)中，默认模型在小图标用例中文通过 10/10，英文通过 9/10。英文“Pause the music”曾选中 (640, 715)，目标中心为 (640, 754)，偏差 39 像素。语音播报现默认关闭。[回声与播报开关复测](docs/live-validation.md#回声与播报开关复测)已完成日志回放和合成语音联调，真实设备上的回声仍待验收。
+**2026-12-30 更新**。当时 Mac 版本直连百炼。新版[离屏复测](docs/live-validation.md#百炼前台与本地语音)中，默认模型在小图标用例中文通过 10/10，英文通过 9/10。英文“Pause the music”曾选中 (640, 715)，目标中心为 (640, 754)，偏差 39 像素。旧版[回声与播报开关复测](docs/live-validation.md#回声与播报开关复测)保留作历史记录。
 
 2026-12-29 11:35:11–11:38:42，北京时间。范围为本次启动、辅助功能授权、QQ 音乐和 Word 语音操作，直到应用退出。会话前缀 `3d8988fe`，Mac 进程 `32023`，本机 Python 进程 `32040`。下文用轮次编号前六位定位日志，时间均为本地时间。
 
@@ -161,7 +161,7 @@ See [snapshot export](agent/src/flowdive/components/session/snapshot.py), [task 
 
 ### 实机验收清单
 
-第 1–5 项及 6.1、6.3、6.4、7 已完成针对性验证。7.1 和 7.2 记录此前版本的聚焦测试，7.3 记录当前版本的内屏实测和回放。6.2 耳机真人插话已跑通，安静播报仍有意外中断。每项单独复测，默认用模拟桌面，真实点击和启动应用单独验收。
+第 1–5 项及 6.1、7 已完成针对性验证。7.1 和 7.2 记录此前版本的聚焦测试，7.3 记录当前版本的内屏实测和回放。6.2 保留真实环境下的语音验收。每项单独复测，默认用模拟桌面，真实点击和启动应用单独验收。
 
 #### P0 · 操作意图与执行回执
 
@@ -171,11 +171,11 @@ See [snapshot export](agent/src/flowdive/components/session/snapshot.py), [task 
 
   **方案 B** [Mac 语音判断](macos/FlowDive/Agent/Message.swift#L132)采用整句匹配。只对语音定稿过滤独立语气词，完整 `ask` 后保留一次简短回答。
 
-  **离线验收** [语音测试](macos/FlowDiveTests/SpeechBoundaryTests.swift)及接管测试共 8 项通过。按原顺序回放 17 条定稿，7 条「嗯」都没有提交，另外 10 条保持原文。另测连续 7 次「嗯」、「嗯，打开 Word」、「停」、提问中途、完整提问、接管后的迟到定稿。未发送真实桌面动作。
+  **离线验收** [语音测试](macos/FlowDiveTests/VoiceInputTests.swift)及接管测试共 8 项通过。按原顺序回放 17 条定稿，7 条「嗯」都没有提交，另外 10 条保持原文。另测连续 7 次「嗯」、「嗯，打开 Word」、「停」、提问中途、完整提问、接管后的迟到定稿。未发送真实桌面动作。
 
 - [x] **2. 新一段声音不能直接丢掉上一条任务。**
 
-  原先「打开 Word」后 158 毫秒再次开口，旧推理被取消，之后的确认卡也被下一段声音清掉。现已分开处理暂停和取消。[Mac](macos/FlowDive/Agent/SessionModel.swift#L78) 先暂停播报和操作并独立预读，[Python](agent/src/flowdive/components/foreground/desktop.py#L159) 保留原推理。语气词只撤销预读，恢复前核对画面。有效补充沿用会话，替换尚未执行的旧决策。未定稿、明确停止和用户接管都会停止前台任务。详见[插话协议](docs/protocol.md#语音插话)。
+  原先「打开 Word」后 158 毫秒再次开口，旧推理被取消，之后的确认卡也被下一段声音清掉。现已分开处理暂停和取消。[Mac](macos/FlowDive/Agent/SessionModel.swift#L78) 先暂停操作并独立预读，[Python](agent/src/flowdive/components/foreground/desktop.py#L159) 保留原推理。语气词只撤销预读，恢复前核对画面。有效补充沿用会话，替换尚未执行的旧决策。未定稿、明确停止和用户接管都会停止前台任务。详见[插话协议](docs/protocol.md#语音插话)。
 
   **离线验收** 通过 27 项 Python 测试和 24 项 Swift 测试，覆盖 [Word 时序](agent/tests/test_desktop.py#L791)、[本机暂停](macos/FlowDiveTests/SoftPauseTests.swift)和[本机 WebSocket 联调](macos/FlowDiveTests/ContractTests.swift)。回放 17 条定稿，7 条独立语气词未提交。模拟 Word 场景覆盖画面变化、首图未回时补充、迟到的预读错误、未确认点击后再说「是」、动作过期。未使用物理麦克风或真实启动 Word。
 
@@ -225,35 +225,13 @@ See [snapshot export](agent/src/flowdive/components/session/snapshot.py), [task 
 
   [网易云音乐冷启动](docs/live-validation.md#网易云音乐)时，首图仍是旧窗口，模型输出 `wait:D7`，实际会话没有 D7。验证无后台任务时使用 `wait` 重新观察，已有委派时只等待实际登记的任务。
 
-- [x] **6.1 百炼按 400 ms 快速断句，Mac 只在异常时收尾。**
+- [x] **6.1 麦克风只在本机识别，回复只显示文字。**
 
-  旧日志中 19 次开口均有定稿，4 次本机收尾，3 次的低音量统计包含开口前的时间。11:38:05 本段约 2 秒，日志却显示 `quiet_ms=37601`。[分句逻辑](macos/FlowDive/Speech/ASR.swift#L41)现按本句计时。收到本句的云端结束事件后停止本机收尾判断，最多等定稿 2500 ms。超时只保留草稿，迟到定稿不执行。
+  [Mac](macos/FlowDive/Speech/SpeechController.swift) 负责采音和打断，[本机 Python](agent/src/flowdive/components/speech/local.py) 用 Silero VAD 和 SenseVoice 识别。已验证中断后旧流失效，新流只有一次定稿。[旧版断句对照](docs/live-validation.md#百炼断句对照)和[播放实验](docs/live-validation.md#可恢复的播报暂停)保留作历史资料。
 
-  **验收** 17 项 Swift 测试通过。两批百炼合成音频共 96 次识别，[700 ms 和 400 ms 对照](docs/live-validation.md#百炼断句对照)的短指令中位耗时为 593 和 296 ms。句中停顿 250 ms 时，后者 6 次均误拆，前者均保留原句。两组都误拆了 500 和 600 ms 停顿的样本。采用 400 ms，补充通过同一会话和实时打断处理，不额外等待。另测模拟上传变慢后的重连，以及合成语音到 H20 返回 `open:QQ音乐`，未执行桌面动作。
+- [ ] **6.2 真实环境下的语音打断。**
 
-  **连续语音** [两批联调](docs/live-validation.md#连续语音联调)共 12 个场景，6 次补全和 6 次改口都得到最终目标。27 段定稿顺序一致，27 次图片预读完成。38 项前台 Python 测试通过。提前派发仍有风险，用户改口前有 4 次已收到旧目标动作，其中 1 次在第二段首包与开口通知之间。
-
-- [ ] **6.2 校准播报打断和回声。**
-
-  首次播报收到首包后 476 ms 又出现开口事件。现有记录无法判定来自人声、环境音还是播报回声。
-
-  **方案 A** 保留 macOS 原生回声消除和百炼 VAD。已增加[播放与中断日志](docs/diagnostics.md#播报与插话)和签名应用内的隔离自测。19 项 Swift 测试通过。
-
-  **[0.2 耳机首测](docs/live-validation.md#耳机播报与打断)** 合成插话 2/2，收到开口通知后 1–2 ms 调用停止并返回。安静播报 3 次中 2 次提前停止。真人试验中用户两次确认还没说话就停了，未验收到完整口令。有开口早于播放，也有开口出现在 ASR 重连后，无法认定都是回声。
-
-  **[0.4 耳机复测](docs/live-validation.md#04-耳机复测)** 真人首次未验收。重试时只收到一次开口通知，同一毫秒停止播报，定稿匹配「蓝色天空」。合成插话成功。安静播报 3 轮完整播完 2 轮，另 1 轮在 ASR 续连前已被打断。8 次配置回执均匹配，相关 Swift 测试通过 21 项。
-
-  **12 月 30 日** 已拆分开麦和播报，提示外放回声风险。两路识别共用过滤逻辑，匹配旧会话 8 条短转写中的 6 条。明确停止和不同内容继续生效。
-
-  **待测** 继续排查安静播报中的意外开口。内置扬声器另测。实际桌面另对照再次开口、云端通知和 Mac 的 `action.start`。另有两次快速重启麦克风后收不齐音频，需独立排查。
-
-- [x] **6.3 先测百炼开口阈值，再测本地音量过滤。**
-
-  [实测记录](docs/live-validation.md#开口阈值与本地音量过滤)共 102 次，固定静音 400 ms。A 在 0.2、0.4、0.6 下各识别对 13/13 条合成口令。两段环境声各回放两次，0.2 触发 2/4，另两档均为 0/4。B 固定 0.4，关闭、较低、较高三档本地过滤分别识别对 13、7、3 条。已采用 0.4，不增加本地过滤。
-
-- [x] **6.4 开口先暂停播报，过滤语气词后从原位置继续。**
-
-  [Mac 播报控制](macos/FlowDive/Speech/SpeechController.swift)保留播放队列。新指令、停止、接管或识别未定稿时清空旧队列。追问后的有效回答仍按新输入处理。24 项针对性测试通过。[耳机合成插话实测](docs/live-validation.md#可恢复的播报暂停)验证「嗯」后同一条流播完，「蓝色天空」后原流取消。6.2 继续排查误开口的来源。
+  验证快速开关麦克风、环境噪声、音乐播放、停顿后补充指令和真人改口。核对开口与 Mac 的 `action.start`，确认暂停后没有新动作发出，语气词不会触发新任务。
 
 - [x] **7. 让模型解释应用简称，Mac 只打开唯一匹配的应用。**
 

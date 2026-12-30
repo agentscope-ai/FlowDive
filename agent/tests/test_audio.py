@@ -20,7 +20,7 @@ SILENCE = bytes(960)
 def microphone(monkeypatch, tmp_path):
     monkeypatch.setenv("FLOWDIVE_TOKEN", "local-test")
     monkeypatch.setenv("FLOWDIVE_LANGUAGE", "zh")
-    monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
+    monkeypatch.delenv("FLOWDIVE_API_KEY", raising=False)
     app = FlowDive(workspace={"root": str(tmp_path)})
     with (
         TestClient(HttpService(app).api) as client,
@@ -170,7 +170,7 @@ def test_missing_model_and_recognition_failure_keep_connection_usable(microphone
     stream = uuid4()
     ws.send_json({"type": "listen", "stream": str(stream)})
     error = asr(ws, stream, "error")
-    assert "flowdive.components.speech.download" in error and "private" not in error
+    assert "make models" in error and "private" not in error
     speech.prepare.side_effect = None
     speech.recognize.side_effect = RuntimeError("private details")
     stream = listen(ws)

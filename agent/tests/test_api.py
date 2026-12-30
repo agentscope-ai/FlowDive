@@ -8,7 +8,7 @@ from flowdive import FlowDive
 from flowdive.components import BaseBackground, BaseForeground, BaseInference, BaseSession
 from flowdive.components.background import CodexBackground
 from flowdive.components.foreground import Desktop
-from flowdive.components.inference import Bailian
+from flowdive.components.inference import Responses
 from flowdive.components.session import LocalSession
 from flowdive.components.speech import BaseSpeech, LocalSpeech
 from flowdive.schema import Manage, ReadMaterial
@@ -22,7 +22,7 @@ def test_public_contracts_match_registered_backends(tmp_path):
     for base, implementation in (
         (BaseBackground, CodexBackground),
         (BaseForeground, Desktop),
-        (BaseInference, Bailian),
+        (BaseInference, Responses),
         (BaseSession, LocalSession),
         (BaseSpeech, LocalSpeech),
     ):

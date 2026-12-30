@@ -74,6 +74,7 @@
   .flow-home .masthead p { font-size: 16px }
 }
 @media (max-width: 600px) {
+  .vp-doc .language-bash pre code { width: 100%; white-space: pre-wrap; overflow-wrap: anywhere }
   .flow-home .masthead h1 span { display: block }
   .flow-home .actions { gap: 6px }
   .flow-home .actions a { padding: 8px 11px; font-size: 13px }

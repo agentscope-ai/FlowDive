@@ -23,14 +23,14 @@ final class NativeLoopTests: XCTestCase {
             try? FileManager.default.removeItem(at: home)
         }
         env["FLOWDIVE_HOME"] = home.path
-        env["FLOWDIVE_INFERENCE_URL"] = url
-        env["DASHSCOPE_API_KEY"] = "fake"
+        env["FLOWDIVE_BASE_URL"] = url
+        env["FLOWDIVE_API_KEY"] = "fake"
+        env["FLOWDIVE_MODEL"] = "test/vision"
         try agent.start(environment: env) { port, token in
             socket = SessionSocket(port: port, token: token) { event in
                 switch event.type {
                 case "ready":
-                    socket?.send(ClientEvent(type: "start", turn: gate.start(), text: "输入 FlowDive",
-                                             model: AgentModel.deepSeek.rawValue))
+                    socket?.send(ClientEvent(type: "start", turn: gate.start(), text: "输入 FlowDive"))
                 case "capture":
                     guard gate.accepts(event.turn), let request = event.request else { return }
                     captures += 1

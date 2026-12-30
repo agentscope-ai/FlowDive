@@ -6,7 +6,7 @@ from pathlib import Path
 
 from reme_app import BaseComponent
 
-from ...schema import DEFAULT_MODEL, Manage, Model
+from ...schema import Manage, Model
 
 
 class BaseBackground(BaseComponent, ABC):
@@ -20,7 +20,7 @@ class BaseBackground(BaseComponent, ABC):
         hint: str,
         directory: Path,
         *,
-        model: Model = DEFAULT_MODEL,
+        model: Model | None = None,
         compact: bool = False,
         user_text: str = "",
         edits_closed: asyncio.Event | None = None,

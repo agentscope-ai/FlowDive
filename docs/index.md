@@ -4,13 +4,15 @@
 
 [观看 ReMe 并行任务实录](demo/reme-flowdive.mp4) · [演示脚本](demo/README.md) · [逐条查看提示词、动作与回执](demo/recording.md)
 
+默认使用百炼 DeepSeek，只填 [`FLOWDIVE_API_KEY`](guide/zh/start.md#模型配置) 即可。前后台共用 Responses API。需要[语音输入](guide/zh/controls.md#说话或打字)时执行 `make models`。麦克风音频仅在 Mac 上识别，回复以文字显示。
+
 ## 用户指南 / Guides
 
 | 主题 | 简体中文 | English |
 | --- | --- | --- |
 | 快速上手 | [项目概览](../README_ZH.md) · [安装与排错](guide/zh/start.md) · [复现实测](guide/zh/examples.md) | [Overview](../README.md) · [Installation](guide/en/start.md) · [Recorded examples](guide/en/examples.md) |
 | 使用指南 | [语音与浮条](guide/zh/controls.md) · [数据与权限](guide/zh/privacy.md) | [Voice and controls](guide/en/controls.md) · [Data and permissions](guide/en/privacy.md) |
-| 工作原理 | [桌面操作](guide/zh/workflow.md) · [任务委派](guide/zh/tasks.md) · [上下文压缩](guide/zh/context.md) | [Desktop actions](guide/en/workflow.md) · [Background tasks](guide/en/tasks.md) · [Context compaction](guide/en/context.md) |
+| 工作原理 | [双控与打断](guide/zh/workflow.md) · [任务委派](guide/zh/tasks.md) · [上下文压缩](guide/zh/context.md) | [Shared control](guide/en/workflow.md) · [Background tasks](guide/en/tasks.md) · [Context compaction](guide/en/context.md) |
 | 开发与评测 | [开发指南](guide/zh/develop.md) · [提示词与动作](guide/zh/prompts.md) · [评测与研究](guide/zh/results.md) | [Development](guide/en/develop.md) · [Prompts and actions](guide/en/prompts.md) · [Evaluation and research](guide/en/results.md) |
 
 ## 工程文档
@@ -41,7 +43,7 @@
 
 | 工作 | 入口 |
 | --- | --- |
-| Mac 前台直连百炼 | [推理客户端](../agent/src/flowdive/components/inference/bailian.py) · [真实服务测试](live-validation.md#百炼前台与本地语音) |
+| Mac 使用 Responses API | [推理客户端](../agent/src/flowdive/components/inference/responses.py) · [真实服务测试](live-validation.md#百炼前台与本地语音) |
 | 可选实验，在 Mac 验证插件或在 Linux 配一张卡 | [构建、安装与启动](../server/README.md) |
 | H20 实验的图片、流式回复和取消 | [HTTP 与 SSE 协议](../server/docs/api.md) |
 | 更换 vLLM 或恢复上一个版本 | [更新与回退](../server/docs/upgrade.md) |
@@ -52,8 +54,8 @@
 从这里开始是实验和设计材料。判断当前行为时，以前面三栏的接口、配置和测试为准。离屏按钮、合成任务和真实桌面有不同的验证范围。
 
 - [首版开发计划](development-plan.md)按六个阶段列出交付内容、测试条件和待实测的默认值。
-- [前台 Agent 设计](foreground-design.md)从 QQ 音乐重复点击出发，说明 Fast 何时执行、Slow 如何复核，以及 Codex 后台委派如何接回同一轮任务。
-- [交互与推理设计](interaction-design.md)梳理语音、Mac 本地备图、百炼调用和实施顺序。[关键设计与验收](interaction-design.md#关键设计与验收)列出每项取舍和实测进度。
+- [前台 Agent 设计](foreground-design.md)从 QQ 音乐重复点击出发，说明 Fast 何时执行、Slow 如何复核，以及 Background Harness 如何交付结果并接回同一轮任务。
+- [交互与推理设计](interaction-design.md)梳理语音、Mac 本地备图、Responses API 调用和实施顺序。[关键设计与验收](interaction-design.md#关键设计与验收)列出每项取舍和实测进度。
 - [研究路线图](../server/docs/research.md)按问题组织 14 个课题。[评测设计](../server/docs/evaluation.md)按场景说明如何测、还缺什么证据。
 - [H20 基线](../server/docs/h20.md)记录测试环境和默认配置。[FlashCUA 对照](../server/docs/flashcua.md)列出待验证的技术假设。
 - [技术博客提纲](../server/docs/blog-plan.md)整理可引用的结果和限制。

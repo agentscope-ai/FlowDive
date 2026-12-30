@@ -10,8 +10,7 @@ from tempfile import TemporaryDirectory
 
 from flowdive import FlowDive
 from flowdive.components.foreground.commands import CommandError, parse_output
-
-MODEL = "deepseek-v4.1-flash-1214"
+from flowdive.schema import configured_model
 
 
 async def probe(folder, count):
@@ -25,7 +24,7 @@ async def probe(folder, count):
             session = desktop.session.open(source.parent.name)
             messages = session.messages(desktop.prompt, session.events[:1])
             for _ in range(count):
-                raw, tokens = await desktop.inference.generate(MODEL, messages)
+                raw, tokens = await desktop.inference.generate(configured_model(), messages)
                 try:
                     outcome = parse_output(raw, 1000, 660)[1].verb
                 except CommandError as exc:

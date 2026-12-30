@@ -28,7 +28,6 @@ test:
 test-live:
 	$(PYTHON) tests/live/foreground.py --speech
 	$(PYTHON) tests/live/background.py
-	PATH="$$($(PYTHON) -c 'import os, sys; print(os.path.dirname(sys.executable))'):$$PATH" bash tests/live/voice.sh
 
 check:
 	cd agent && $(PYTHON) -m ruff check src tests

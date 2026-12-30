@@ -14,13 +14,12 @@ final class SessionModel: ObservableObject {
     @Published var editing = false
     @Published private(set) var ready = false
     @Published private(set) var microphone = false
-    @Published private(set) var speechEnabled: Bool
-    @Published private(set) var recognition: Recognition
     @Published private(set) var agentModel: AgentModel
+    let configuredModel: String?
+    let modelHost: String
+    var modelID: String { configuredModel ?? agentModel.rawValue }
     @Published private(set) var slowReview: Bool
-    @Published private(set) var recognizing = false
     @Published private(set) var recognitionError: String?
-    @Published private(set) var playbackError: String?
     @Published private(set) var taskNotice: String?
     @Published private(set) var display: CGDirectDisplayID?
     @Published private(set) var background = false
@@ -38,9 +37,8 @@ final class SessionModel: ObservableObject {
     private var canResumeDelivery = false
     private var noticeTimer: Task<Void, Never>?
     private var socket: SessionSocket?
-    private let speech: SpeechController
+    private let speech = SpeechController()
     private var gate = DispatchGate()
-    private var spoken = SpeechProgress()
     private var current: ScreenFrame?
     private var lastInput: CMTime?
     private var work: Task<Void, Never>?
@@ -58,14 +56,15 @@ final class SessionModel: ObservableObject {
         return localized("未共享屏幕", "No screen shared")
     }
 
-    init(preferences: UserDefaults = .standard, speech controller: SpeechController? = nil) {
+    init(preferences: UserDefaults = .standard,
+         environment: [String: String] = ProcessInfo.processInfo.environment) {
         self.preferences = preferences
-        speech = controller ?? SpeechController()
         slowReview = preferences.bool(forKey: "slowReview")
-        speechEnabled = preferences.bool(forKey: "speechEnabled")
-        recognition = preferences.string(forKey: "recognition").flatMap(Recognition.init(rawValue:)) ?? .local
+        let name = environment["FLOWDIVE_MODEL"]?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let endpoint = environment["FLOWDIVE_BASE_URL"] ?? ""
+        modelHost = endpoint.isEmpty ? "dashscope.aliyuncs.com" : URL(string: endpoint)?.host ?? "?"
+        configuredModel = name.isEmpty ? nil : name
         agentModel = preferences.string(forKey: Self.modelKey).flatMap(AgentModel.init(rawValue:)) ?? .deepSeek
-        speech.onBusy = { [weak self] in self?.recognizing = $0 }
         speech.onInput = { [weak self] silent in
             guard let self, microphone, !editing, !active, state == "listening" else { return }
             update("listening", silent
@@ -79,40 +78,22 @@ final class SessionModel: ObservableObject {
                                                 "shared": display != nil, "microphone": microphone])
                 return
             }
-            speech.setPlaybackPaused(true)
-            executor.setPaused(true)
-            previewWork?.cancel()
-            let preview = VoicePreview(
-                input: voiceTurn?.input ?? VoiceInput(state: state, activeTurn: gate.turn),
-                priorState: voiceTurn?.priorState ?? state, priorStatus: voiceTurn?.priorStatus ?? status,
-                restoreAnswer: voiceTurn?.restoreAnswer ?? (page == .answer), deferred: voiceTurn?.deferred,
-                echo: voiceTurn?.echo ?? speech.echoReference
-            )
-            voiceTurn = preview
-            if page == .answer { page = nil }
-            FlowLog.info("voice.begin", ["session": session, "stream": speech.streamID,
-                                         "turn": preview.id, "active": gate.turn])
-            update("listening", localized("请说…", "Listening…"))
-            socket?.send(ClientEvent(type: "prefill", turn: preview.id))
+            beginPreview()
         }
         speech.onPartial = { [weak self] text in
             guard let self, voiceTurn != nil else { return }
             status = text
         }
-        speech.onDiscard = { [weak self] in
-            guard let self, let voiceTurn else { return }
-            discard(voiceTurn)
-        }
+        speech.onDiscard = { [weak self] in self?.discardPreview() }
         speech.onFinal = { [weak self] text in
             guard let self else { return }
-            let echo = voiceTurn?.isEcho(text) == true
-            let accepted = !echo && voiceTurn?.input.accepts(text) == true
+            let accepted = voiceTurn?.input.accepts(text) == true
             FlowLog.info("voice.final", ["turn": voiceTurn?.id, "stream": speech.streamID, "chars": text.count,
-                                         "echo": echo, "accepted": accepted, "filtered": voiceTurn != nil && !accepted])
+                                         "accepted": accepted, "filtered": voiceTurn != nil && !accepted])
             guard let voiceTurn else { return }
             if !accepted {
-                discard(voiceTurn)
-            } else if (gate.turn != nil || speech.playback.paused) && VoiceInput.cancelsTask(text) {
+                discardPreview()
+            } else if gate.turn != nil && VoiceInput.cancelsTask(text) {
                 stop()
             } else {
                 submit(text, existing: voiceTurn.id)
@@ -120,9 +101,7 @@ final class SessionModel: ObservableObject {
         }
         speech.onUnconfirmed = { [weak self] text in
             guard let self, let voiceTurn else { return }
-            let echo = voiceTurn.isEcho(text)
-            FlowLog.info("voice.unconfirmed", ["turn": voiceTurn.id, "chars": text.count, "echo": echo])
-            if echo { discard(voiceTurn); return }
+            FlowLog.info("voice.unconfirmed", ["turn": voiceTurn.id, "chars": text.count])
             stop()
             if !text.isEmpty, draft.isEmpty {
                 draft = text
@@ -131,32 +110,44 @@ final class SessionModel: ObservableObject {
                 update("hold", localized("未收到定稿，请再说一次", "Please repeat that"))
             }
         }
-        speech.onPlaybackError = { [weak self] error in self?.playbackError = error }
         speech.onError = { [weak self] error in
             guard let self else { return }
             if voiceTurn != nil { stop() }
-            if speech.streamID == nil {
-                microphone = false
-                recognitionError = error
-                if active || speech.playbackID != nil { return }
-            }
+            microphone = false
+            recognitionError = error
+            guard !active else { return }
             update("error", state == "say" || state == "ask" ? "\(status) · \(error)" : error)
         }
     }
 
-    private func discard(_ preview: VoicePreview) {
+    func beginPreview() {
+        executor.setPaused(true)
+        previewWork?.cancel()
+        let preview = VoicePreview(
+            input: voiceTurn?.input ?? VoiceInput(state: state, activeTurn: gate.turn),
+            priorState: voiceTurn?.priorState ?? state, priorStatus: voiceTurn?.priorStatus ?? status,
+            restoreAnswer: voiceTurn?.restoreAnswer ?? (page == .answer), deferred: voiceTurn?.deferred ?? []
+        )
+        voiceTurn = preview
+        if page == .answer { page = nil }
+        FlowLog.info("voice.begin", ["session": session, "stream": speech.streamID,
+                                     "turn": preview.id, "active": gate.turn])
+        update("listening", localized("请说…", "Listening…"))
+        socket?.send(ClientEvent(type: "prefill", turn: preview.id))
+    }
+
+    func discardPreview() {
+        guard let preview = voiceTurn else { return }
         FlowLog.info("voice.discard", ["turn": preview.id, "active": gate.turn])
         socket?.send(ClientEvent(type: "discard", turn: preview.id))
         endPreview()
-        // A completed answer can still be playing after the foreground turn has ended.
         if gate.turn != nil || preview.priorState == "done" || preview.priorState == "ask" {
             update(preview.priorState, preview.priorStatus)
             if preview.restoreAnswer && page == nil { page = .answer }
-            if let pending = preview.deferred { receive(pending) }
+            for pending in preview.deferred { receive(pending) }
         } else {
             update("listening", localized("正在聆听…", "Listening…"))
         }
-        speech.setPlaybackPaused(false)
     }
 
     private func endPreview() {
@@ -284,14 +275,6 @@ final class SessionModel: ObservableObject {
         background = enabled
     }
 
-    func selectRecognition(_ selected: Recognition) {
-        guard !recognizing, selected != recognition else { return }
-        preferences.set(selected.rawValue, forKey: "recognition")
-        recognition = selected
-        recognitionError = nil
-        if microphone { startRecognizer() }
-    }
-
     func selectModel(_ selected: AgentModel) {
         preferences.set(selected.rawValue, forKey: Self.modelKey)
         agentModel = selected
@@ -302,46 +285,27 @@ final class SessionModel: ObservableObject {
         slowReview = enabled
     }
 
-    func setSpeechEnabled(_ enabled: Bool) {
-        guard enabled != speechEnabled else { return }
-        speechEnabled = enabled
-        playbackError = nil
-        preferences.set(enabled, forKey: "speechEnabled")
-        FlowLog.info("tts.preference", ["enabled": enabled])
-        if !enabled { speech.silence(reason: "disabled") }
-    }
-
-    private func startRecognizer() {
-        recognitionError = nil
-        if !active && state != "ask" && speech.playbackID == nil {
-            update("listening", localized("正在连接语音…", "Connecting voice…"))
-        }
-        switch recognition {
-        case .local:
-            guard let socket else {
-                microphone = false
-                update("error", localized("本机服务已断开", "Local service disconnected"))
-                return
-            }
-            speech.startLocal(socket)
-        case .bailian:
-            speech.startBailian()
-        }
-    }
-
     func listen(_ enabled: Bool) {
         if enabled {
             guard ready, display != nil else { page = .controls; return }
             guard !reviewing else { page = .resume; return }
             if editing { edit(false) }
+            guard let socket else {
+                update("error", localized("本机服务已断开", "Local service disconnected"))
+                return
+            }
             microphone = true
-            startRecognizer()
+            recognitionError = nil
+            if !active && state != "ask" {
+                update("listening", localized("正在连接语音…", "Starting microphone…"))
+            }
+            speech.start(socket)
         } else {
             microphone = false
-            speech.stopListening()
-            if let voiceTurn {
+            speech.stop()
+            if voiceTurn != nil {
                 if gate.turn != nil { stop() }
-                else { discard(voiceTurn) }
+                else { discardPreview() }
             }
             if state == "listening" { update("idle", localized("点击输入指令", "Click to type")) }
         }
@@ -352,7 +316,6 @@ final class SessionModel: ObservableObject {
             guard ready else { return }
             guard !reviewing else { page = .resume; return }
             if active { stop(takeover: true) }
-            speech.silence()
             page = nil
         }
         editing = enabled
@@ -395,15 +358,15 @@ final class SessionModel: ObservableObject {
         invalidate()
         let turn = gate.start(existing)
         FlowLog.info("turn.submit", ["session": session, "turn": turn, "voice": existing != nil,
-                                     "model": agentModel.rawValue, "background": background,
+                                     "model": modelID, "background": background,
                                      "slow": slowReview, "chars": text.count])
         page = nil
         update("thinking", text)
         return ClientEvent(type: "start", turn: turn, text: text, background: background,
-                           slow: slowReview, model: agentModel.rawValue)
+                           slow: slowReview, model: modelID)
     }
 
-    private func invalidate(keepSpeech: Bool = false) {
+    private func invalidate(keepAnswer: Bool = false) {
         gate.stop()
         canResumeDelivery = false
         waitingFor = nil
@@ -412,11 +375,7 @@ final class SessionModel: ObservableObject {
         current = nil
         lastInput = nil
         endPreview()
-        spoken = SpeechProgress()
-        if !keepSpeech {
-            speech.silence()
-            if page == .answer { page = nil }
-        }
+        if !keepAnswer && page == .answer { page = nil }
     }
 
     private func revoke() {
@@ -451,7 +410,7 @@ final class SessionModel: ObservableObject {
 
     private func resumeDelivery(_ task: String) {
         guard canResumeDelivery, ready, background, display != nil, !reviewing, !active,
-              !editing, draft.isEmpty, page == nil, speech.playbackID == nil else { return }
+              !editing, draft.isEmpty, page == nil else { return }
         canResumeDelivery = false
         let turn = gate.start()
         update("thinking", localized("查看后台结果", "Checking the result"))
@@ -501,30 +460,24 @@ final class SessionModel: ObservableObject {
             guard session != nil, event.session == nil || session == event.session,
                   let id = event.task, let state = event.state else { return }
             updateTask(TaskCard(id: id, state: state, text: event.text ?? ""))
-        case "speech", "status":
+        case "reply", "status":
             guard let state = event.state, gate.accepts(event.turn) else {
                 FlowLog.debug("turn.stale", ["turn": event.turn, "active": gate.turn])
                 return
             }
             let final = event.type == "status"
             if state == "say" || state == "ask" {
-                guard let text = event.text, let suffix = spoken.append(state: state, text: text) else {
+                guard let text = event.text, !text.isEmpty else {
                     if final { stop() }
                     return
                 }
-                // Enabling playback mid-reply must not read a detached suffix.
-                if speechEnabled, suffix == text || speech.playbackID != nil {
-                    playbackError = nil
-                    speech.speak(suffix, final: final, turn: event.turn)
-                }
-                if event.endsTurn { invalidate(keepSpeech: true) }
-                else if final { spoken = SpeechProgress() }
+                if event.endsTurn { invalidate(keepAnswer: true) }
                 update(state, text)
                 if final, text.count > 16, page == nil { page = .answer }
             } else if final {
-                // A successful review closes the turn without replacing or replaying its answer.
+                // A successful review closes the turn without replacing its answer.
                 let keepAnswer = state == "done" && self.state == "say"
-                if event.endsTurn { invalidate(keepSpeech: state == "done") }
+                if event.endsTurn { invalidate(keepAnswer: keepAnswer) }
                 if !keepAnswer, page == .answer { page = nil }
                 update(state, keepAnswer ? status : event.text ?? state)
                 if state == "done" {

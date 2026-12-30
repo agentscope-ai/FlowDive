@@ -8,7 +8,7 @@ from uuid import uuid4
 from ...diagnostics import log
 from ...schema import Start
 from ..inference import InferenceError
-from .commands import CommandError, SpeechPreview, parse_output
+from .commands import CommandError, ReplyPreview, parse_output
 from .prefill import Preview, fast_context
 from .review import evaluate, evidence, repeated
 
@@ -110,7 +110,7 @@ class Turn:
                     ):
                         return await c.status("hold", receipt.text)
                 elif verb == "show" and receipt.outcome == "sent":
-                    return await c.status("done", self.tr("已标注", "Highlighted"))
+                    return await self.finish(self.tr("已标注", "Highlighted"))
                 else:
                     stale = False
                     self.actions.append(command)
@@ -132,12 +132,14 @@ class Turn:
             elif self.at_limit:
                 return await self.pause_at_limit()
 
-    async def finish(self):
+    async def finish(self, text: str | None = None):
         self.journal.append("assistant", "done")
         # A result can arrive while the final model request is in flight.
         self.session.finished = True
         pending = next(iter(self.session.unseen), None)
-        await self.session.status("done", self.tr("已完成", "Done"), **({"task": pending} if pending else {}))
+        await self.session.status(
+            "done", text or self.tr("已完成", "Done"), **({"task": pending} if pending else {})
+        )
 
     async def pause_at_limit(self):
         await self.session.status("hold", self.tr("已达到本轮操作上限", "Step limit reached"))
@@ -259,20 +261,20 @@ class Turn:
     async def decide(self):
         c = self.session
         history = await self.messages()
-        preview = SpeechPreview()
+        preview = ReplyPreview()
 
-        async def speak(delta):
+        async def show_reply(delta):
             if c.runner is not asyncio.current_task() or asyncio.current_task().cancelling():
                 return
             phrase = preview.feed(delta)
             if phrase and not c.preview_turn:
-                log("speech.sentence", state=phrase[0], chars=len(phrase[1]))
-                await c.socket.send("speech", turn=self.request.turn, state=phrase[0], text=phrase[1])
+                log("reply.preview", state=phrase[0], chars=len(phrase[1]))
+                await c.socket.send("reply", turn=self.request.turn, state=phrase[0], text=phrase[1])
 
         for attempt in (1, 2):
             await c.wait_until_resumed()
             raw, tokens = await self.controller.inference.generate(
-                self.request.model, history, on_delta=speak if attempt == 1 else None
+                self.request.model, history, on_delta=show_reply if attempt == 1 else None
             )
             await c.wait_until_resumed()
             # A missing usage chunk must not erase the last measured context size.

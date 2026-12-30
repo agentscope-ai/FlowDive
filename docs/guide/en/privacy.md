@@ -4,9 +4,8 @@ Sharing a display lets FlowDive send screenshots to the selected model and execu
 
 | Feature | Data path |
 | --- | --- |
-| Desktop | Swift sends the current frame to local Python. The selected DashScope model receives screenshots, conversation history, pointer information when available, and action receipts. Focus checks stay on the Mac. |
-| Microphone | Local recognition processes audio on the Mac by default. Submitted transcripts go to the foreground model. Selecting cloud recognition streams microphone audio to DashScope. |
-| Spoken replies | Off by default. When enabled, reply text goes to DashScope for speech synthesis, including replies to typed requests. |
+| Desktop | Swift sends the current frame to local Python. The configured model service receives screenshots, conversation history, pointer information when available, and action receipts. Focus checks stay on the Mac. |
+| Microphone | Audio stays on your Mac. The selected model receives the submitted transcript. |
 | Background work | Off by default. Delegates can run commands, make network requests and read or write files with the Mac process’s permissions, without further approval. Access extends beyond the shared display and session directory. Session text, screenshots, file contents and tool output may reach the selected model. Compaction only reads snapshots. |
 
 ## Take control

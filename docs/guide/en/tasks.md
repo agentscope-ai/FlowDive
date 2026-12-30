@@ -1,22 +1,39 @@
 # Delegate a task
 
-A good background task has a result you can describe and enough evidence to produce it. For example, “Compare the three quotes including shipping” can run while the foreground opens a form. Editing the form stays on the Mac.
+Let the background agent compare prices while the foreground fills in the quantity. With the purchase form and quotes open, try this request.
+
+> We need 12 chairs. Compare the three quotes in the background, including shipping. Enter the quantity now, pick the cheapest supplier and save a draft. Do not submit it.
+
+The [installation step](start.md) `make setup` includes the dependencies for the default Background Harness. Under **Sharing & permissions**, turn on **Allow background tasks and compaction**.
+
+**Background access is off by default.** Once enabled, delegates have [full access](privacy.md) within the Mac process’s permissions. They can run commands, use the network and read or write files beyond the shared display without further approval. Compaction can only read the snapshot.
 
 ## Follow one handoff
 
-1. Install Codex CLI and run `codex --version` in the terminal used to launch FlowDive. Turn on **Allow background tasks and compaction** in Sharing & permissions. Delegates have [full access](privacy.md) to run commands, use the network and read or write local files.
-2. Open the test quotes and ask for a comparison. The foreground can issue `delegate:compare delivered prices`. The controller assigns an ID such as `D7` and displays a task card.
-3. The foreground can enter the quantity immediately. If the quote is still missing, `wait:D7` waits for that one task. The ID comes from registration.
-4. The result returns as a brief. The foreground checks the current window before using it. Open the completed task to inspect its result.
+1. The foreground issues `delegate:compare delivered prices`. The Mac registers the task, returns an ID such as `D1` and shows a task card. You never need to type these internal commands.
+2. The controller takes a snapshot of the conversation, any earlier summary, action receipts and relevant screenshots. The background agent uses the short instruction and snapshot to compare prices while the foreground enters `12`.
+3. If the total is still missing when needed, the foreground issues `wait:D1` using the registered ID. A plain `wait` just gives the screen half a second to update.
 
-You can ask for a follow-up in advance. For example, “Build a page in the background and open it after we save the slide.” If the foreground finishes first, FlowDive checks a fresh screenshot when the page arrives and follows the original request. Leave out “open it” if you only want the file. Stopping, taking over the keyboard or mouse, or ending screen sharing disables automatic continuation.
+![D1 receives a snapshot and returns a brief. The foreground may still be working, waiting for D1 or already done.](../../figure/delegate.svg)
+
+## When the result arrives
+
+FlowDive adds the brief to the conversation and updates the task card. The next step depends on what the foreground is doing.
+
+| Foreground state | What happens next |
+| --- | --- |
+| Still working | The current action continues. At the next step, the foreground checks the brief and a fresh screenshot before filling the form. |
+| Waiting for `D1` | Only a successful D1 can resume this step. If D1 fails or is cancelled, the foreground pauses. |
+| Finished with `done` | An unread result can trigger a fresh screen check for follow-up work you explicitly requested. Sharing and background access must still be active. The foreground must be idle, with no takeover, input in progress, draft or open panel. |
+
+For example, “Build a page in the background and open it after we save the slide.” See the third case at [01:16 in the demo](examples.md#make-a-slide-and-a-website-together). If you only want the file, say “Save the file without opening it.” Stopping, taking over, ending screen sharing or reopening a past session prevents automatic continuation.
 
 ## Inspect the files
 
-For a first attempt, a task directory under `~/.flowdive/sessions/<session>/` can look like this.
+Open a completed task card to read the brief. **Show task files in Finder** interrupts any active foreground work, so wait until it finishes. By default, files are under `~/.flowdive/sessions/<session>/`.
 
 ```text
-tasks/D7/v1/
+tasks/D1/v1/
 ├── history.md
 ├── materials/
 └── attempt-1/out/
@@ -24,10 +41,13 @@ tasks/D7/v1/
     └── artifact.md
 ```
 
-The optional `artifact.md` holds a longer deliverable. A snapshot captures evidence at handoff. Later corrections do not silently rewrite the files. Treat these files as private. See [how memory uses snapshots](context.md).
+`history.md` links to screenshots in `materials/`. The brief goes in `result.md`, with longer text in an optional `artifact.md`. Keep [snapshots and session files](context.md) private.
 
 ## Change or cancel work
 
-Name the task in a correction, such as “Cancel the chair comparison.” For a direct cancellation, click Cancel on the matching task card and verify its state. A request to cancel is not confirmation that work stopped. Up to ten ordinary jobs can run alongside one compaction worker. The compaction worker cannot manage ordinary jobs.
+- **Change a task** by naming it. Try “Update D1 to compare pre-tax totals.” The task keeps its ID. The original snapshot stays in `v1/` and the correction goes into `v2/`.
+- **Cancel a task** by saying “Cancel D1” or clicking **Cancel** on its card. Wait for **Cancelling** to change to **Cancelled**. Esc stops only the foreground. Cancellation cannot undo earlier file writes or network requests.
 
-[Try the recorded example](examples.md) · [Read the delegation prompt](prompts.md)
+Up to ten delegates can run at once. When you ask to change or cancel a task, the `manage` tool lists only other active delegates in the same session. The Mac checks your wording, the target and its version before acting. A separate read-only worker handles history compaction and cannot manage delegates.
+
+[Try the purchase form](examples.md#save-a-draft-in-the-local-form) · [Check the website handoff timeline](../../../docs/demo/recording.md#handoff) · [Read the delegation prompt](prompts.md)

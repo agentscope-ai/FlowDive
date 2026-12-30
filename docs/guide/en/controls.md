@@ -8,11 +8,7 @@ Click the middle of the bar to type. Try “Point to the File menu” with a bla
 
 ## Talk or type
 
-| Setting | What changes |
-| --- | --- |
-| Local recognition | Run `make models` once. Silero detects speech and SenseVoice recognizes the audio on your Mac. Submitted text goes to the model. |
-| Cloud recognition | DashScope receives streaming microphone audio. |
-| Read replies aloud | When enabled, DashScope synthesizes the answer, even for a typed request. |
+Run `make models` once, then click the microphone on the bar. Silero detects speech and SenseVoice transcribes it on your Mac. The model receives the submitted transcript. Replies appear as text on the bar.
 
 When a new utterance begins, FlowDive pauses pending foreground work. Wait for the final instruction to appear and check the current screen. If you need an immediate stop, press **Esc**.
 

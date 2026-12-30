@@ -121,7 +121,7 @@ enum VoiceInput {
     case command, reply
 
     init(state: String, activeTurn: String?) {
-        // Streaming speech can already display "ask" while the turn is still live.
+        // A reply preview can already display "ask" while the turn is still live.
         self = state == "ask" && activeTurn == nil ? .reply : .command
     }
 
@@ -155,36 +155,17 @@ struct VoicePreview {
     let priorState: String
     let priorStatus: String
     var restoreAnswer = false
-    var deferred: ServerEvent?
-    var echo: PlaybackEcho?
-
-    func isEcho(_ text: String) -> Bool {
-        echo?.matches(text, answering: priorState == "ask") == true
-    }
+    // A final answer and its completion can both arrive before the pause reaches Python.
+    var deferred: [ServerEvent] = []
 
     // Actions use the paused executor so they still receive a receipt.
     mutating func hold(_ event: ServerEvent) -> Bool {
         switch event.type {
-        case "speech": return true
+        case "reply": return true
         case "status":
-            deferred = event
+            deferred.append(event)
             return true
         default: return false
         }
-    }
-}
-
-/// Previews and the final status carry cumulative text. Only speak the unseen suffix.
-struct SpeechProgress {
-    private var kind: String?
-    private var prefix = ""
-
-    mutating func append(state: String, text: String) -> String? {
-        guard state == "say" || state == "ask", kind == nil || kind == state,
-              !text.isEmpty, text.hasPrefix(prefix) else { return nil }
-        let suffix = String(text.dropFirst(prefix.count))
-        kind = state
-        prefix = text
-        return suffix
     }
 }

@@ -35,8 +35,8 @@ final class LocalSpeechTests: XCTestCase {
         let pcm = try fixture(in: home)
         env["FLOWDIVE_HOME"] = home.path
         env["FLOWDIVE_LOG_DIR"] = home.appendingPathComponent("logs").path
-        env["FLOWDIVE_INFERENCE_URL"] = "http://127.0.0.1:1/v1"
-        env["DASHSCOPE_API_KEY"] = ""
+        env["FLOWDIVE_BASE_URL"] = "http://127.0.0.1:1/v1"
+        env["FLOWDIVE_API_KEY"] = ""
         let agent = AgentProcess()
         var socket: SessionSocket?
         var feed: Task<Void, Never>?
@@ -69,7 +69,7 @@ final class LocalSpeechTests: XCTestCase {
             print("Local speech began after", FlowLog.elapsed(started), "ms")
             if starts.count == 1 {
                 speech.stop()
-                speech.startLocal(socket)
+                speech.start(socket)
                 XCTAssertNotEqual(speech.streamID, stream)
             }
         }
@@ -85,7 +85,7 @@ final class LocalSpeechTests: XCTestCase {
             socket = SessionSocket(port: port, token: token) { event in
                 switch event.type {
                 case "ready":
-                    if let socket { speech.startLocal(socket) }
+                    if let socket { speech.start(socket) }
                 case "asr":
                     speech.receive(event)
                 case "history":

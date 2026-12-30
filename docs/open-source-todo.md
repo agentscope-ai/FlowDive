@@ -29,7 +29,7 @@ The comparison uses the local ReMe checkout at `d7805534` and FlowDive at `3636d
 
 ### Local verification on 2026-12-30
 
-A clean checkout with a fresh Python 3.12 environment passed 753 Python tests and the application build. Of 72 Swift tests, 69 passed and three skipped. The documentation build checked 11 HTML files including the error page. Browser checks covered English and Chinese search, widths from 320 to 1250 pixels, dark mode and reduced motion. The [Word and purchase form recordings](../scripts/README.md) used DeepSeek V4.1 Flash and Codex with Qwen3.8 Max. Verification read the saved Word file and checked the original text and table. The purchase form recorded one save and zero submissions. Public deployment and unrestricted desktop and voice checks remain pending.
+A clean checkout with a fresh Python 3.12 environment passed 753 Python tests and the application build. Of 72 Swift tests, 69 passed and three skipped. The documentation build checked 11 HTML files including the error page. Browser checks covered English and Chinese search, widths from 320 to 1250 pixels, dark mode and reduced motion. The [Word and purchase form recordings](../scripts/README.md) used DeepSeek V4.1 Flash in the foreground and Qwen3.8 Max in the background. Verification read the saved Word file and checked the original text and table. The purchase form recorded one save and zero submissions. Public deployment and unrestricted desktop and voice checks remain pending.
 
 ## At launch
 

@@ -6,11 +6,6 @@ import AVFoundation
 final class FlowDiveApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     static func main() {
         let app = NSApplication.shared
-        if CommandLine.arguments.dropFirst().first == "--test-echo" {
-            Task { await EchoTest.run(CommandLine.arguments.last ?? "") }
-            app.run()
-            return
-        }
         let host = FlowDiveApp()
         app.setActivationPolicy(.accessory)
         app.delegate = host
@@ -24,11 +19,9 @@ final class FlowDiveApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         FlowLog.info("app.launch", ["accessibility": AXIsProcessTrusted(),
                                    "screen": CGPreflightScreenCaptureAccess(),
-                                   "model": model.agentModel.rawValue,
+                                   "model": model.modelID,
                                    "microphone": model.microphone,
-                                   "mic_permission": AVCaptureDevice.authorizationStatus(for: .audio).rawValue,
-                                   "speech_enabled": model.speechEnabled,
-                                   "speech_configured": ProcessInfo.processInfo.environment["DASHSCOPE_API_KEY"]?.isEmpty == false])
+                                   "mic_permission": AVCaptureDevice.authorizationStatus(for: .audio).rawValue])
         statusItem.button?.image = NSImage(systemSymbolName: "bird.fill", accessibilityDescription: "FlowDive")
         statusItem.button?.toolTip = "FlowDive"
         let menu = NSMenu()

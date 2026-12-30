@@ -1,6 +1,6 @@
 # FlowDive 首版开发计划
 
-**首版已构建，待真实桌面和设备复测。** Mac 上运行 Swift App、Python 和 Codex CLI。前台与后台共用百炼模型，首版无须启动 Linux 或 H20 服务。
+**首版已构建，待真实桌面和设备复测。** Mac 上运行 Swift App、Python 控制器和 Background Harness。前台与后台共用 Responses API 配置，默认接入百炼，首版无须启动 Linux 或 H20 服务。
 
 [交互决策](interaction-design.md#关键设计与验收) · [前台执行循环](foreground-design.md#4-一条前台循环) · [已有实机问题](../ROADMAP.md#desktop-experiments)
 
@@ -20,27 +20,27 @@
 
 - [x] 增加 `review.py`，按[复核条件](foreground-design.md#何时交给-slow)收集证据。更新中英文前台提示词，分别增加 `review.md`。Fast 每次选一步，Slow 输出结论、证据和有序计划。
 - [x] 模拟完成、继续和证据不足。复核期间窗口移位要重新定位，目标已满足就停手。断网、输出损坏或补看仍无证据时不得报成功。旧计划不跨轮次。
-- [x] `say` 先显示并按需播报，`say` 和 `done` 都交给 Slow 核对后再提交完成记录。验证跨应用续做、中途打断、零操作误报和重复点击。
+- [x] `say` 先显示文字。启用 Slow 时，`say` 和 `done` 都交给 Slow 核对后再提交完成记录。验证跨应用续做、中途打断、零操作误报和重复点击。
 
-### 3. 接通百炼，交付文字操作版本
+### 3. 接通 Responses API，交付文字操作版本
 
-- [x] 调整[推理接口](../agent/src/flowdive/components/inference/base.py)和[默认配置](../agent/src/flowdive/builtin/config/default.yaml)。百炼路径只需正式请求、流式返回和取消，不调用 H20 的图片登记与预热。会话恢复与压缩也要覆盖。
+- [x] 调整[推理接口](../agent/src/flowdive/components/inference/base.py)和[默认配置](../agent/src/flowdive/builtin/config/default.yaml)。前台只需正式请求、流式返回和取消，不调用 H20 的图片登记与预热。会话恢复与压缩也要覆盖。
 - [x] 同步 [Python 消息](../agent/src/flowdive/schema/message.py)和 [Swift 消息](../macos/FlowDive/Agent/Message.swift)。用 `start` 固定本轮助手模型，Fast、Slow、委派和压缩按角色配置思考。开口仅在 Mac 准备最新画面，有效定稿或文字提交才发起前台请求。
 - [x] 用相同脱敏截图验证[三个候选模型](interaction-design.md#助手模型)的图片输入、短指令、结构化复核、取消与计量。
 - [ ] 逐一核对可用上下文和图片上限，不能假设每个模型都能承载现有 1M 配置。不可用时说明原因，不静默切换。
 - [ ] 固定一个可用模型，用文字测试 QQ 音乐、网易云音乐和 Word。核对真实前台窗口、点击次数和最终状态。记录误报以及停手后是否仍有旧输入。
 
-### 4. 接入默认本地语音与百炼切换
+### 4. 本地语音输入与打断
 
-- [x] 在 Mac Python 新增本地语音组件，加载 Silero VAD 和 SenseVoice-Small INT8，补齐依赖、模型获取与缺失提示。Swift 继续负责采音、字幕和分句 TTS。
-- [x] [本机路由](../agent/src/flowdive/routes.py)通过同一 WebSocket 接收音频和控制消息，识别计算不阻塞停手。百炼 ASR 沿用 [Swift 直连](../macos/FlowDive/Speech/ASR.swift)，两条路径汇入同一套开口、字幕和定稿事件。
-- [ ] 验证每句话只提交一次，切换后旧流失效，本地模式不外发原始音频。测噪声、语气词、改口、真人插话和停止。对照耳机与外放，记录识别、断句和响应各自耗时。
+- [x] 在 Mac Python 新增本地语音组件，加载 Silero VAD 和 SenseVoice-Small INT8，补齐依赖、模型获取与缺失提示。Swift 继续负责采音、字幕和文字回复。
+- [x] [本机路由](../agent/src/flowdive/routes.py)通过同一 WebSocket 接收音频和控制消息，识别计算不阻塞停手。[Swift](../macos/FlowDive/Speech/SpeechController.swift) 接收开口、字幕和定稿事件。
+- [ ] 验证每句话只提交一次，重新开麦后旧流失效，原始音频只在本机处理。测噪声、语气词、改口、真人插话和停止。对照耳机与外放，记录识别、断句和响应各自耗时。
 
 ### 5. 完成浮条、委派和历史会话联调
 
-- [x] 保留[五区浮条](interaction-design.md#浮条布局)。在[二级面板](../macos/FlowDive/Views/Details.swift)加入识别器和助手模型选择，保留历史入口。更新授权页的实际数据去向。
+- [x] 保留[五区浮条](interaction-design.md#浮条布局)。在[二级面板](../macos/FlowDive/Views/Details.swift)加入助手模型选择，保留历史入口。更新授权页的实际数据去向。
 - [ ] 检查中英文、深浅色、两种材质和降低透明度。
-- [x] 复用现有 [Codex 委派、管理和压缩](delegate.md)。普通任务最多 10 个，压缩最多 1 个。`manage` 不显示自己。验证等待 D7 时 D8 完成只提醒，D7 完成只续做，均不重复交付。
+- [x] 复用现有 [后台委派、管理和压缩](delegate.md)。普通任务最多 10 个，压缩最多 1 个。`manage` 不显示自己。验证等待 D7 时 D8 完成只提醒，D7 完成只续做，均不重复交付。
 - [ ] [重开会话](interaction-design.md#重开历史会话)仅显示原有进度和任务卡。测试冷缓存、已压缩历史、未交付的委派和缺失回执。收到新指令才按当前画面恢复，原限制仍生效。
 
 ### 6. 回归与体验交付
@@ -56,9 +56,9 @@
 | 项目 | 从哪里开始 | 如何定下来 |
 | --- | --- | --- |
 | 前台模型 | 优先试 `deepseek-v4.1-flash-1214`，对照 `qwen4-max`、`qwen3.8-max` | 先看实际可用性、操作正确率和误报，再比较延迟与费用 |
-| 断句静音 | 本地先试 300 ms，百炼沿用 400 ms | 先用相同静音时长比较识别方案，再单独比较时长对断句和改口的影响 |
+| 断句静音 | 本地默认 300 ms | 比较静音时长对断句和改口的影响 |
 | 完成提示 | 先试 2 秒 | 任务集中返回时仍能看清，不盖住字幕、不抢输入焦点 |
 
 ## 当前基线
 
-2026-12-30 的[实测记录](live-validation.md#百炼前台与本地语音)覆盖离屏桌面、真实百炼接口、合成语音和本机 Codex。三种前台模型均通过带状态文字的播放器测试。更小的图标仍有定位偏差，见[遗留问题](../ROADMAP.md#实机验收清单)。默认选用 DeepSeek，实机操作、麦克风与扬声器单独验收。
+2026-12-30 的[实测记录](live-validation.md#百炼前台与本地语音)覆盖离屏桌面、真实百炼接口、合成语音和本机后台框架。三种前台模型均通过带状态文字的播放器测试。更小的图标仍有定位偏差，见[遗留问题](../ROADMAP.md#实机验收清单)。默认选用 DeepSeek，实机操作与麦克风单独验收。
