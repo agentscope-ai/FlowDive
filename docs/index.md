@@ -59,7 +59,7 @@
 - [前台 Agent 设计](foreground-design.md)从 QQ 音乐重复点击出发，说明 Fast 何时执行、Slow 如何复核，以及 Background Harness 如何交付结果并接回同一轮任务。
 - [交互与推理设计](interaction-design.md)梳理语音、Mac 本地备图、Responses API 调用和实施顺序。[关键设计与验收](interaction-design.md#关键设计与验收)列出每项取舍和实测进度。
 - [研究路线图](../server/docs/research.md)按问题组织 14 个课题。[评测设计](../server/docs/evaluation.md)按场景说明如何测、还缺什么证据。
-- [H20 基线](../server/docs/h20.md)记录测试环境和默认配置。[FlashCUA 对照](../server/docs/flashcua.md)列出待验证的技术假设。
+- [H20 基线](../server/docs/h20.md)记录测试环境和默认配置。[调度实验](../server/docs/research.md#待验证的调度策略)列出下一步要检验的假设。
 - [技术博客提纲](../server/docs/blog-plan.md)整理可引用的结果和限制。
 
 ## 延迟与预读

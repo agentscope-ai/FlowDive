@@ -38,8 +38,8 @@ Fast、Slow 和本轮发起的后台委派与压缩共用[助手模型](interact
 | --- | --- |
 | 逐步执行 | 每次只发一条指令，回执后看新图。正常步骤只调用 Fast，停下来才复核 |
 | 复核意见 | 给出首个未完成目标和验证方法。Slow 用控件名或内容说明目标，Fast 自行定位。见[坐标对照](live-validation.md#纠错意见交给-fast) |
-| 长任务 | 借用规划能力。长任务继续走 FlowDive 的 `delegate`，不增设 `escalate`、Shell 或第二套工具入口 |
-| 语音预读 | 开口暂停旧动作，中间稿只显示字幕。借鉴 FlashCUA 的[最新帧调度](https://github.com/Pranjal2041/FlashCUA/blob/ab2b1b1c75772b096aa3be47298cc58234c6056d/live/session.py#L322-L330)，定稿前不为这句话发起前台模型请求 |
+| 长任务 | 通过 `delegate` 把独立任务交给后台，前台继续操作桌面 |
+| 语音预读 | 开口时暂停旧动作，在 Mac 上准备预览。中间稿只显示字幕，定稿后核对最新画面再请求前台模型 |
 
 FlowDive 的桌面助手通过 `delegate` 将独立工作交给后台框架。前台持有桌面控制权，后台只返回结果和交付文件。
 

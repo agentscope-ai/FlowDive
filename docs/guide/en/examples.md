@@ -22,7 +22,7 @@ Set up [voice input](controls.md), open a session and speak one command at a tim
 | 0:07 | Pause the music. | Click Pause. |
 | 0:10 | Open Word. | Switch to Microsoft Word. |
 | 0:14 | Open a blank document. | Double-click the blank template. |
-| 0:18 | Write a paragraph about skydiving. | Generate and insert the paragraph. |
+| 0:18 | Write a paragraph about parachuting. | Generate and insert the paragraph. |
 | 0:25 | Close this document. | Press ⌘W to open the save dialog. |
 | 0:28 | Save. | Click Save. |
 

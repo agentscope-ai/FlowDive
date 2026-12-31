@@ -2,17 +2,9 @@
 
 Track release work here. The [product roadmap](../ROADMAP.md) covers correctness issues. See [desktop experiments](../ROADMAP.md#desktop-experiments) for individual results.
 
-## What to adapt from ReMe
+## Release priorities
 
-The comparison uses the local ReMe checkout at `d7805534` and FlowDive at `3636d16` before release preparation.
-
-| Area | ReMe | FlowDive before preparation | Decision |
-| --- | --- | --- | --- |
-| First visit | Bilingual landing pages, animated overview, project links | Two READMEs and a screenshot | Show one concrete task across the desktop, background work and memory. Keep the first run short. |
-| Documentation | VitePress, content generation, search, link validation | Chinese engineering notes in the repository | Publish a bilingual user guide from Markdown. Keep detailed implementation and experimental evidence accessible separately. |
-| Distribution | Several independent packages and releases | A Mac development bundle and an optional Linux plugin | Verify source installation and the bundle first. Do not promise an installer or publish packages yet. |
-| Automation | Separate workflows for docs, packages, CI, deployment and updates | Local Make targets | Run offline tests and build the site on pull requests. Restrict deployment to the public default branch. |
-| Contributions | Contributor guides, issue forms, pull request template | No standard intake | Collect reproducible examples without private screens, keys or transcripts. |
+Keep the first run short and show one task that combines desktop actions and background work. Verify the Mac app and the optional Linux plugin separately. Test the source installation and the local app bundle before offering an installer or publishing packages.
 
 ## Before publishing the repository
 

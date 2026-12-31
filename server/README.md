@@ -96,8 +96,8 @@ wait "$server_pid"
 - [engine.py](flowdive_vllm/engine.py) 复用原生聊天渲染器。预读时关闭生成头，按最后一张图的占位范围和 `vision_end_token_id` 截断，内部最多生成一个 token 并丢弃。历史预读保留全部轮次。正式请求交给原生聊天处理器。
 - [worker.py](flowdive_vllm/worker.py) 经 `--worker-extension-cls flowdive_vllm.worker.VisionWorker` 加载。包根不导入 HTTP 和 GPU 模块，两个入口可独立加载。仅视觉模式把服务内部生成的多模态输入交给同一张 GPU 的视觉编码器。首次使用时在当前 Worker 实例包装 `prepare_mm_inputs`，调度器分配位置后才把匹配的特征移交原生缓存。这个钩子依赖 vLLM 内部实现，升级必须重测。
 
-与 FlashCUA Live 相同，提前编码和预读都服务于下一次正式请求。这里保留 vLLM 的 HTTP 服务和调度器，不引入额外网关、独立模型副本、定制 GPU 内核或对安装目录的源码覆盖。参考 [vLLM EndpointPlugin](https://docs.vllm.ai/en/stable/api/vllm/plugins/endpoint_plugins/interface/)。
+提前编码和预读为下一次正式请求准备视觉特征和前缀缓存。插件沿用 vLLM 的 HTTP 服务和调度器，无需额外网关、独立模型副本、定制 GPU 内核或改写安装目录中的源码。扩展接口见 [vLLM EndpointPlugin](https://docs.vllm.ai/en/stable/api/vllm/plugins/endpoint_plugins/interface/)。
 
 ## 前缀缓存实验
 
-默认使用 vLLM 自动匹配粒度。仅在单独的测试实例启动时设置 `FD_PREFIX_MATCH_UNIT=64 ./serve.sh` 可启用更细的匹配。切回 `FD_PREFIX_MATCH_UNIT=auto` 后重启即可恢复。两个设置都使用原生物理缓存块。查看 [64 token 对照结果](docs/prefix.md) 和 [相对 FlashCUA 的优化建议](docs/flashcua.md)。
+默认使用 vLLM 自动匹配粒度。仅在单独的测试实例启动时设置 `FD_PREFIX_MATCH_UNIT=64 ./serve.sh` 可启用更细的匹配。切回 `FD_PREFIX_MATCH_UNIT=auto` 后重启即可恢复。两个设置都使用原生物理缓存块。查看 [64 token 对照结果](docs/prefix.md)和[待验证的调度策略](docs/research.md#待验证的调度策略)。

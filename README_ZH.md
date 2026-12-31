@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="docs/figure/flowdive.svg" width="42%" alt="FlowDive">
+  <img src="docs/figure/flowdive.svg" width="52%" alt="FlowDive">
 </h1>
 
 <p align="center">
