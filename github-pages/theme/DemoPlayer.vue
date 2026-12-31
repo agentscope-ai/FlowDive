@@ -15,9 +15,14 @@ const chapters = [
   [76.25, 'Open the guide', '自动打开网页']
 ]
 
-function playAt(start) {
+async function playAt(start) {
   video.value.currentTime = start
-  video.value.play()
+  try {
+    await video.value.play()
+  } catch (error) {
+    // Pausing while the selected chapter buffers cancels play().
+    if (error.name !== 'AbortError') throw error
+  }
 }
 </script>
 

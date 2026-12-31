@@ -109,65 +109,7 @@
 }
 .vp-doc img { color-scheme: light }
 .dark .vp-doc img { color-scheme: dark }
-.flow-home .VPDoc:not(.has-sidebar) :is(.container,.content) { max-width: 1200px }
-.flow-home .VPDoc .content-container { max-width: 1080px; margin: auto }
-.flow-home .masthead { text-align: center; margin-bottom: 26px }
-.flow-home .wordmark { width: min(74%, 355px); margin: auto }
-.flow-home .badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 22px 0 19px }
-.flow-home .badges span {
-  font-size: 13px;
-  line-height: 23px;
-  color: var(--vp-c-text-2);
-  border: 1px solid var(--vp-c-divider);
-  padding: 0 9px;
-  border-radius: 6px;
-}
-.flow-home .masthead h1 {
-  font-size: clamp(26px, 3vw, 39px);
-  line-height: 1.2;
-  letter-spacing: -.036em;
-  font-weight: 740;
-  text-wrap: balance;
-}
-.flow-home .masthead p {
-  font-size: 18px;
-  line-height: 1.55;
-  color: var(--vp-c-text-2);
-  margin: 14px auto 22px;
-  max-width: 670px;
-  text-wrap: balance;
-}
-.flow-home .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px }
-.flow-home .actions a {
-  border-radius: 24px;
-  padding: 9px 20px;
-  font-weight: 600;
-  text-decoration: none;
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
-  font-size: 15px;
-}
-.flow-home .actions a:first-child { background: var(--vp-c-brand-3); color: white }
-.flow-home .actions a:hover { box-shadow: 0 0 0 2px var(--vp-c-brand-1) }
-.flow-home .directory { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px auto }
-.flow-home .directory h3 { margin: 0 0 6px; font-size: 17px }
-.flow-home .directory a { display: block; font-size: 15px; line-height: 1.6; padding: 4px 0; text-decoration: none }
-.flow-home .directory a:hover { text-decoration: underline }
-@media (max-width: 800px) {
-  .flow-home .directory { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .flow-home .masthead p { font-size: 16px }
-}
 @media (max-width: 600px) {
   .vp-doc .language-bash pre code { width: 100%; white-space: pre-wrap; overflow-wrap: anywhere }
-  .flow-home .masthead h1 span { display: block }
-  .flow-home .actions { gap: 6px }
-  .flow-home .actions a { padding: 8px 11px; font-size: 13px }
-  .flow-home .badges { gap: 4px; margin: 16px 0 }
-  .flow-home .badges span { font-size: 11px; line-height: 21px; padding: 0 5px }
   .vp-doc th, .vp-doc td { font-size: 13px; line-height: 1.55; padding: 6px 8px; overflow-wrap: anywhere }
-  .flow-home .directory h3 { font-size: 16px }
-}
-@media (max-width: 370px) {
-  .flow-home .actions a { padding: 7px 8px; font-size: 12px }
-  .flow-home .directory { grid-template-columns: 1fr }
 }

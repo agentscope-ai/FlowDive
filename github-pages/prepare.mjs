@@ -57,8 +57,8 @@ for (const lang of ['en', 'zh']) {
     if (!block) throw Error('Missing README section ' + icon)
     return block.trim()
   }
-  const headline = zh ? '说一句，或打几个字。前台操作 Mac，后台并行工作，你可以随时接手。' :
-    'Use voice or text to control your Mac, delegate work in parallel and take over at any time.'
+  const headline = zh ? '用语音或文字操作 Mac，把耗时的任务交给后台。你随时可以用键鼠接手。' :
+    'Control your Mac by voice or text while agents work in the background. Take over at any time.'
   const movie = '<DemoPlayer />'
   // Keep guide links on the site. Resolve other repository paths against the source tree.
   const fromReadme = text => text.replace(/\]\(([^)\s]+)\)/g, (whole, path) => {
@@ -70,8 +70,9 @@ for (const lang of ['en', 'zh']) {
     .split(/(?=^### )/m).find(block => block.includes(movie))
   if (!demo) throw Error('Missing ReMe demo on ' + lang + ' homepage')
   const [movieTitle, ...body] = demo.slice(4).trim().split('\n\n')
-  const product = fromReadme(section('💡') + '\n\n' + section('✨')).replace(/^## (?:💡|✨) /gm, '## ')
-  const overview = product.replace(/^## /, '# ') + '\n'
+  const what = fromReadme(section('💡')).replace('## 💡 ', '## ')
+  const why = fromReadme(section('✨')).replace('## ✨ ', '## ')
+  const overview = what.replace(/^## /, '# ') + '\n\n' + why + '\n'
   for (const [slug, en, cn] of pages) {
     index.push('- [' + (zh ? cn : en) + '](' + website + (zh ? 'zh/' : '') + slug + '.html)')
     const source = slug === 'overview' ? overview : read('../' + guide + slug + '.md')
@@ -99,9 +100,9 @@ for (const lang of ['en', 'zh']) {
     .map(([, name, alt]) => [name, alt]))
   const variables = {
     title: zh ? 'Mac 桌面智能体' : 'Computer use for macOS',
-    headline, links, project, product, movieTitle, demo: body.join('\n\n'),
+    headline, links, project, what, why, movieTitle, demo: body.join('\n\n'),
     setup: fromReadme(quickStart.slice(quickStart.indexOf('\n')).trim()),
-    slogan: zh ? slogan.replace(/并行.*$/, '<span>$&</span>') : slogan,
+    slogan: slogan.replace(/([,，] ?)/g, '$1<br>').replace(/[^>]+$/, '<span>$&</span>'),
     quick: zh ? '快速开始' : 'Quick start',
     watch: zh ? '看 95 秒演示' : 'Watch 95s demo',
     overview: zh ? '项目概览' : 'Overview',

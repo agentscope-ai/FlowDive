@@ -49,7 +49,10 @@ for (const prefix of ['', 'zh/']) {
     if (page.active.join() !== (group ? href(group.pages[0]) : '')) errors.push('Wrong active tab on ' + file)
     if (page.sidebar.join() !== (group ? group.pages.map(href).join() : '')) errors.push('Wrong sidebar on ' + file)
     if (name === 'index') {
-      for (const asset of ['reme-flowdive.mp4', 'reme-flowdive.jpg', 'parallel.svg', 'desktop.svg', 'delegate.svg', 'compaction.svg']) {
+      for (const id of ['demo', 'install', 'docs']) {
+        if (!page.ids.has(id)) errors.push('Missing #' + id + ' on ' + file)
+      }
+      for (const asset of ['flowdive.svg', 'reme-flowdive.mp4', 'reme-flowdive.jpg', 'parallel.svg', 'desktop.svg', 'delegate.svg', 'compaction.svg']) {
         const expected = new URL(asset, base).pathname
         if (!page.links.includes(expected)) errors.push('Missing ' + expected + ' on ' + file)
       }

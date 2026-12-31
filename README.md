@@ -3,22 +3,24 @@
 </h1>
 
 <p align="center">
-  <a href="macos/Package.swift"><img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-1f334c?logo=apple&amp;logoColor=white"></a>
-  <a href="macos/Package.swift"><img alt="Swift 5.10+" src="https://img.shields.io/badge/Swift-5.10%2B-d64b2a?logo=swift&amp;logoColor=white"></a>
-  <a href="agent/pyproject.toml"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-2675b9?logo=python&amp;logoColor=white"></a>
-  <a href="https://github.com/agentscope-ai/FlowDive/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/agentscope-ai/FlowDive/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/Apache_2.0-047f72?logo=opensourceinitiative&amp;logoColor=white"></a>
-  <a href="README.md"><img alt="English" src="https://img.shields.io/badge/English-0969da?logo=googletranslate&amp;logoColor=white"></a>
-  <a href="README_ZH.md"><img alt="简体中文" src="https://img.shields.io/badge/简体中文-475569?logo=googletranslate&amp;logoColor=white"></a>
+  <a href="macos/Package.swift"><img src="https://img.shields.io/badge/macOS-14%2B-blue?logo=apple&amp;logoColor=white" alt="macOS 14+"></a>
+  <a href="macos/Package.swift"><img src="https://img.shields.io/badge/Swift-5.10%2B-blue?logo=swift&amp;logoColor=white" alt="Swift 5.10+"></a>
+  <a href="agent/pyproject.toml"><img src="https://img.shields.io/badge/python-3.12%2B-blue?logo=python&amp;logoColor=white" alt="Python 3.12+"></a>
+  <a href="https://github.com/agentscope-ai/FlowDive/actions/workflows/ci.yml"><img src="https://github.com/agentscope-ai/FlowDive/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/agentscope-ai/FlowDive"><img src="https://img.shields.io/github/commit-activity/m/agentscope-ai/FlowDive?style=flat-square" alt="GitHub commit activity"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-black" alt="Apache 2.0 license"></a>
+  <a href="https://github.com/agentscope-ai/FlowDive"><img src="https://img.shields.io/github/stars/agentscope-ai/FlowDive?style=social" alt="GitHub Stars"></a>
 </p>
 
 <p align="center">
-  <a href="https://agentscope-ai.github.io/FlowDive/"><img alt="Homepage" height="22" src="https://img.shields.io/badge/Homepage-04796e?logo=safari&amp;logoColor=white"></a>
-  <a href="docs/guide/en/start.md"><img alt="Quick Start" height="22" src="https://img.shields.io/badge/Quick_Start-047e9b?logo=rocket&amp;logoColor=white"></a>
-  <a href="docs/guide/en/results.md"><img alt="Evaluation" height="22" src="https://img.shields.io/badge/Evaluation-0969c3?logo=speedtest&amp;logoColor=white"></a>
-  <a href="CONTRIBUTING.md"><img alt="Contribute" height="22" src="https://img.shields.io/badge/Contribute-345ac4?logo=github&amp;logoColor=white"></a>
-  <a href="https://agentscope-ai.github.io/FlowDive/#demo"><img alt="Demo Chapters" height="22" src="https://img.shields.io/badge/Chapters-5149be?logo=airplayvideo&amp;logoColor=white"></a>
-  <a href="docs/demo/recording.md"><img alt="Prompts &amp; Actions" height="22" src="https://img.shields.io/badge/Prompts_%26_Actions-713eb3?logo=gnubash&amp;logoColor=white"></a>
+  <a href="https://agentscope-ai.github.io/FlowDive/"><img src="https://img.shields.io/badge/docs-FlowDive-blue" alt="FlowDive documentation"></a>
+  <a href="docs/guide/en/start.md"><img src="https://img.shields.io/badge/Quick_Start-555" alt="Quick Start"></a>
+  <a href="docs/guide/en/results.md"><img src="https://img.shields.io/badge/Evaluation-555" alt="Evaluation"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contribute-555" alt="Contribute"></a>
+  <a href="https://agentscope-ai.github.io/FlowDive/#demo"><img src="https://img.shields.io/badge/Chapters-555" alt="Chapters"></a>
+  <a href="docs/demo/recording.md"><img src="https://img.shields.io/badge/Prompts_%26_Actions-555" alt="Prompts &amp; Actions"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/English-Click-yellow" alt="English"></a>
+  <a href="README_ZH.md"><img src="https://img.shields.io/badge/简体中文-点击查看-orange" alt="简体中文"></a>
 </p>
 
 <p align="center"><strong>One Mac, one conversation, many tasks in parallel.</strong></p>
