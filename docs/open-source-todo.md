@@ -20,7 +20,7 @@ The comparison uses the local ReMe checkout at `d7805534` and FlowDive at `3636d
 - [x] Verify installation from a clean Python environment with no sibling checkouts. Make local model imports explicit.
 - [x] Provide bilingual documentation, search, project-relative links, mobile layouts and a local preview command.
 - [x] Check the agent, optional plugin, native Mac loop and documentation on a clean candidate.
-- [x] Add issue forms, a pull request checklist, contributor guides, a private reporting process and dependency updates.
+- [x] Add issue forms, a pull request checklist, contributor guides and dependency updates.
 - [ ] Resolve the [P0 issues](../ROADMAP.md) and rerun the stale-result and failed-summary scenarios.
 - [ ] Review the entire Git history, including old revisions, examples, model replies, logs, screenshots and author metadata. Remove private material before changing visibility. Rotate any exposed credentials. A clean current checkout alone is insufficient.
 - [ ] Review third-party notices, sample data permissions, product names, icons and speech-model redistribution terms. Keep weights out of source archives.
@@ -35,8 +35,9 @@ A clean checkout with a fresh Python 3.12 environment passed 753 Python tests an
 
 - [ ] Obtain explicit approval to make the repository public. Verify the default branch and inspect the anonymous clone.
 - [ ] Follow the [Pages launch procedure](../github-pages/README.md). Check the project URL, both languages, search, images, deep links and a phone viewport.
-- [ ] Set the repository homepage to the verified site. Use “A native macOS assistant that controls the desktop one step at a time while background agents work on longer tasks” as the description.
-- [ ] Add relevant topics such as `macos`, `swift`, `python`, `computer-use`, `voice-assistant` and `context-management`. Enable private vulnerability reporting and check issue forms as a new contributor.
+- [x] Set the repository homepage to the verified site and match the About description to the English README and Python package.
+- [x] Add topics for macOS, computer use, speech recognition and background tasks.
+- [ ] Enable private vulnerability reporting and check issue forms as a new contributor.
 - [ ] Review the [release notes](../CHANGELOG.md), agree on a tag and publish only tested artifacts. Document known limitations and rollback instructions.
 
 ## After launch

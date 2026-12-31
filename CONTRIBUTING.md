@@ -2,7 +2,7 @@
 
 [简体中文](CONTRIBUTING_ZH.md) · [Quick start](docs/guide/en/start.md) · [Roadmap](ROADMAP.md)
 
-Start with a small change that can be checked on its own. For a new desktop action, a change to permissions or a new model provider, describe the intended behavior in an issue before implementing it. Use [private reporting](SECURITY.md) for sensitive findings.
+Start with a small change that can be checked on its own. For a new desktop action, a change to permissions or a new model provider, describe the intended behavior in an issue before implementing it. Contact a maintainer privately about sensitive findings.
 
 ## Set up the checkout
 

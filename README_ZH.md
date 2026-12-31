@@ -31,32 +31,15 @@ https://github.com/user-attachments/assets/b40ec872-a4c3-4c5b-a518-fa48d7606def
 
 ## 💡 FlowDive 是什么？
 
-**FlowDive 是一个开源的 macOS 桌面智能体。** 用语音或文字告诉它想做什么。它能在你选的屏幕上操作应用，把耗时的工作交给后台，并在你改口时停下来听。语音在 Mac 上识别，回复显示在浮条里。
-
-### 一边做 PPT，一边搭网页
-
-实录里，FlowDive 在 PowerPoint 做了一页 ReMe 介绍，后台同时制作交互网页。幻灯片保存后，前台等了 8 分 30 秒。网页交付 1.43 秒后，前台向 Chrome 发出了打开网页的指令。中间没有人再提醒它。
-
-<!-- demo:player -->
-
-左侧是 Mac 实录，右侧是英文指令和动作记录。底部青线代表桌面操作，紫线代表后台任务。
-
-### 比如，请它帮你填一张采购单
-
-> “买 12 把椅子，后台帮我比一下这三家的报价，运费也算上。先把数量填好，挑最便宜的，只存草稿。”
-
-<img src="docs/figure/parallel.svg" width="100%" alt="前台填入 12 把椅子，同时后台比较 816、540 和 948 美元。两边汇合后，前台填入最低总价 540 美元，只保存草稿。">
-
-在[采购表示例](docs/guide/zh/examples.md#在本地采购表里保存草稿)中，第二家每把 42 美元，整单运费 36 美元。前台填入了 **12、青竹、540 美元**，保存一次，提交零次。
+**FlowDive 是一个开源的 macOS 桌面智能体。** 你可以用语音或文字指挥它操作 Mac，在同一段对话里把耗时的工作交给后台智能体。
 
 ## ✨ 为什么用 FlowDive？
 
-| 你遇到的情况 | FlowDive 怎样配合 |
-| --- | --- |
-| 刚要填金额，想先核对运费 | 借助[人机双控](docs/guide/zh/workflow.md)，开口补一句“金额先别填”，前台会暂停待发的操作。也可以直接接手键鼠。 |
-| 比价还要一会儿，数量已经确定 | 把比价[委派给后台](docs/guide/zh/tasks.md)，前台先填数量。只有需要金额时，前台才等结果。 |
-| 聊了很久，最早的要求还得算数 | [上下文压缩](docs/guide/zh/context.md)把早期要求和进度整理成摘要，期间新增的更正和结果完整保留。原始记录仍在 Mac 上。 |
-| 团队已有自己的后台框架 | 开发者可以通过适配器[接入其他 Background Harness](docs/guide/zh/harness.md)，复用现有桌面操作和任务卡。 |
+- **[实时交互](docs/guide/zh/workflow.md)** — 随时开口补充指令、打断当前操作，或直接接手键鼠。
+- **[并行执行](docs/guide/zh/tasks.md)** — 后台处理独立任务时，前台可以继续操作应用。
+- **[长会话](docs/guide/zh/context.md)** — 自动整理早期对话，保留目标、已做的决定和待办事项。
+- **[本地语音识别](docs/guide/zh/controls.md#说话或打字)** — Mac 把语音转成文字指令，原始音频留在本机。
+- **[可扩展架构](docs/guide/zh/harness.md)** — 可以更换支持 Responses API 的模型，也可以通过适配器接入其他后台执行框架。
 
 ## 🚀 快速开始
 
@@ -140,6 +123,24 @@ Fast 根据最新截图和本轮必要的参考画面，每次只选下一步。
 
 [查看委派文件、接续条件和取消方式](docs/guide/zh/tasks.md) · [复现实测](docs/guide/zh/examples.md)
 
+## 🎬 实际案例
+
+### 一边做 PPT，一边搭网页
+
+实录里，FlowDive 在 PowerPoint 做了一页 ReMe 介绍，后台同时制作交互网页。幻灯片保存后，前台等了 8 分 30 秒。网页交付 1.43 秒后，前台向 Chrome 发出了打开网页的指令。中间没有人再提醒它。
+
+<!-- demo:player -->
+
+左侧是 Mac 实录，右侧是英文指令和动作记录。底部青线代表桌面操作，紫线代表后台任务。
+
+### 比如，请它帮你填一张采购单
+
+> “买 12 把椅子，后台帮我比一下这三家的报价，运费也算上。先把数量填好，挑最便宜的，只存草稿。”
+
+<img src="docs/figure/parallel.svg" width="100%" alt="前台填入 12 把椅子，同时后台比较 816、540 和 948 美元。两边汇合后，前台填入最低总价 540 美元，只保存草稿。">
+
+在[采购表示例](docs/guide/zh/examples.md#在本地采购表里保存草稿)中，第二家每把 42 美元，整单运费 36 美元。前台填入了 **12、青竹、540 美元**，保存一次，提交零次。
+
 ## 📰 最新动态
 
 - **2026 年 12 月** · 前后台统一使用 [Responses API](docs/guide/zh/settings.md#模型配置)。[语音输入](docs/guide/zh/controls.md#说话或打字)只在本机识别，无需语音服务密钥。
@@ -148,7 +149,7 @@ Fast 根据最新截图和本轮必要的参考画面，每次只选下一步。
 
 ## 🤝 社区与贡献
 
-欢迎用可复现的例子[报告问题](https://github.com/agentscope-ai/FlowDive/issues/new/choose)、[讨论新功能](https://github.com/agentscope-ai/FlowDive/issues)或[提交代码](CONTRIBUTING_ZH.md)。开始前可以先看[开发者指南](docs/guide/zh/develop.md)和[路线图](ROADMAP.md)。涉及安全或隐私时，请按[私密反馈说明](SECURITY.md)处理。
+欢迎用可复现的例子[报告问题](https://github.com/agentscope-ai/FlowDive/issues/new/choose)、[讨论新功能](https://github.com/agentscope-ai/FlowDive/issues)或[提交代码](CONTRIBUTING_ZH.md)。开始前可以先看[开发者指南](docs/guide/zh/develop.md)和[路线图](ROADMAP.md)。
 
 ## 📑 研究与实验
 

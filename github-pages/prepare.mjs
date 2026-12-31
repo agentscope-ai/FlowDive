@@ -66,13 +66,12 @@ for (const lang of ['en', 'zh']) {
     if (path.startsWith(guide)) return '](./' + path.slice(guide.length) + ')'
     return '](' + repo + path + ')'
   }).replaceAll('src="docs/figure/', 'src="/')
-  const intro = fromReadme(section('💡').replace('<!-- demo:player -->', movie)).split(/(?=^### )/m)
-  const demo = intro.find(block => block.includes(movie))
+  const demo = fromReadme(section('🎬').replace('<!-- demo:player -->', movie))
+    .split(/(?=^### )/m).find(block => block.includes(movie))
   if (!demo) throw Error('Missing ReMe demo on ' + lang + ' homepage')
   const [movieTitle, ...body] = demo.slice(4).trim().split('\n\n')
-  const overview = intro.filter(block => block !== demo).join('').trim()
-    .replace('## 💡 ', '# ').replace(/^### /gm, '## ') +
-    '\n\n' + fromReadme(section('✨')).replace('## ✨ ', '## ') + '\n'
+  const product = fromReadme(section('💡') + '\n\n' + section('✨')).replace(/^## (?:💡|✨) /gm, '## ')
+  const overview = product.replace(/^## /, '# ') + '\n'
   for (const [slug, en, cn] of pages) {
     index.push('- [' + (zh ? cn : en) + '](' + website + (zh ? 'zh/' : '') + slug + '.html)')
     const source = slug === 'overview' ? overview : read('../' + guide + slug + '.md')
@@ -100,7 +99,7 @@ for (const lang of ['en', 'zh']) {
     .map(([, name, alt]) => [name, alt]))
   const variables = {
     title: zh ? 'Mac 桌面智能体' : 'Computer use for macOS',
-    headline, links, project, movieTitle, demo: body.join('\n\n'),
+    headline, links, project, product, movieTitle, demo: body.join('\n\n'),
     setup: fromReadme(quickStart.slice(quickStart.indexOf('\n')).trim()),
     slogan: zh ? slogan.replace(/并行.*$/, '<span>$&</span>') : slogan,
     quick: zh ? '快速开始' : 'Quick start',

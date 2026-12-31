@@ -4,7 +4,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        For a security or privacy issue, follow SECURITY.md and keep details private.
+        Keep security and privacy issues out of public reports.
         Remove personal paths, credentials, screen content, audio, transcripts and raw logs.
   - type: input
     id: version

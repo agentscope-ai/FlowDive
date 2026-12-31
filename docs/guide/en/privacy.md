@@ -16,4 +16,4 @@ Press **Esc** or click **Stop** to interrupt the foreground. An action already s
 
 Sessions, screenshots, summaries and task files live in `~/.flowdive/` by default. They are stored in plain text and image files. Keep this directory private. Logs default to `~/Library/Logs/FlowDive/`. Do not attach raw logs, transcripts, screenshots, session folders or your `.env` to public reports.
 
-After quitting the app, review the session folders before removing any you no longer need. Back up deliverables you want to keep. See [private reporting](../../../SECURITY.md).
+After quitting the app, review the session folders before removing any you no longer need. Back up deliverables you want to keep.

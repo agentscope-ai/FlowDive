@@ -49,4 +49,4 @@ The default model only needs your key. To change providers, use local speech or 
 | Input is blocked | Check Accessibility for FlowDive and the target application. Return focus to the intended document. |
 | The model returns an error | Check that the shell loaded the key and the selected model is available for that account. Restart after editing `.env`. |
 
-For a report, keep the failing step and error code. Remove private information using the [reporting guide](../../../SECURITY.md).
+When reporting an issue, include the failing step and error code. Omit credentials, screenshots and raw logs. [Review what FlowDive stores](privacy.md#local-records).

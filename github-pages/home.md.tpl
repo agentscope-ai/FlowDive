@@ -27,6 +27,8 @@ diagrams: {{diagrams}}
 
 {{demo}}
 
+{{product}}
+
 ## {{quick}} {#install}
 
 {{setup}}

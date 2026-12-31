@@ -61,6 +61,10 @@ scripts/word/record.sh
 
 ## 在本地采购表里保存草稿
 
+> “买 12 把椅子，后台帮我比一下这三家的报价，运费也算上。先把数量填好，挑最便宜的，只存草稿，别提交。”
+
+![前台填写数量，后台同时比较三家的含运费总价。](../../figure/parallel.svg)
+
 ```bash
 source .env
 scripts/quotes/native.sh

@@ -4,8 +4,9 @@ import { useData, withBase } from 'vitepress'
 
 const { frontmatter, lang } = useData()
 const zh = computed(() => lang.value === 'zh-CN')
+const draft = computed(() => zh.value ? '#在本地采购表里保存草稿' : '#save-a-draft-in-the-local-form')
 const topics = [
-  ['parallel', 'overview', 'Example', '采购示例'],
+  ['parallel', 'examples', 'Example', '采购示例'],
   ['desktop', 'workflow', 'Shared control', '人机双控'],
   ['delegate', 'tasks', 'Delegation', '异步委派'],
   ['compaction', 'context', 'Compaction', '上下文压缩']
@@ -26,7 +27,7 @@ const selected = ref('parallel')
       </a>
       <figcaption>
         {{ frontmatter.diagrams[key] }}
-        <a :href="withBase((zh ? '/zh/' : '/') + page + '.html')">{{ zh ? '查看' + cn : en }} →</a>
+        <a :href="withBase((zh ? '/zh/' : '/') + page + '.html' + (key === 'parallel' ? draft : ''))">{{ zh ? '查看' + cn : en }} →</a>
       </figcaption>
     </figure>
   </div>

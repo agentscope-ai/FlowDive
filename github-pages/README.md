@@ -24,7 +24,7 @@ Open the displayed localhost URL with the `/FlowDive/` prefix. For a working pre
 
 ## Update the site
 
-- Edit [README.md](../README.md) and [README_ZH.md](../README_ZH.md) together. The overview uses the introduction, purchase example and Why section. [The homepage](home.md.tpl) uses the demo, Quick Start and architecture introduction. Keep the three Quick Start command blocks identical to those in each language’s installation guide.
+- Edit [README.md](../README.md) and [README_ZH.md](../README_ZH.md) together. The overview and [homepage](home.md.tpl) share What and Why. Keep task walkthroughs in Examples. The homepage also uses the demo from Examples, Quick Start and the architecture introduction. Keep the three Quick Start command blocks identical to those in each language’s installation guide.
 - The English tagline also appears in [package metadata](../agent/pyproject.toml) and the GitHub About description. The build checks the two files. After a tagline change, update About through the GitHub CLI and verify it with `gh repo view agentscope-ai/FlowDive --json description`.
 - Both READMEs use the same GitHub attachment URL on a line of its own. GitHub renders it as an inline player. The documentation site inserts [DemoPlayer.vue](theme/DemoPlayer.vue) at the `<!-- demo:player -->` marker and serves the video and poster from [docs/demo](../docs/demo/). When the edit changes, update the attachment in both languages, the site assets and the chapter times together.
 - [DiagramGallery.vue](theme/DiagramGallery.vue) uses standalone SVGs in [docs/figure](../docs/figure/) and the translated alt text in the READMEs. Keep the asset list in [prepare.mjs](prepare.mjs) in sync. Readers can click a diagram to enlarge it.

@@ -31,32 +31,15 @@ https://github.com/user-attachments/assets/b40ec872-a4c3-4c5b-a518-fa48d7606def
 
 ## 💡 What is FlowDive?
 
-**FlowDive is an open-source computer use agent for macOS.** Tell it what you need by voice or text. It works on the display you choose, delegates time-consuming tasks and pauses when you speak up. Speech recognition runs on your Mac. Replies appear in the floating bar.
-
-### One slide and a website, in parallel
-
-In the recording, FlowDive makes a PowerPoint slide about ReMe while a background task builds an interactive guide. After saving the slide, FlowDive waits 8 minutes 30 seconds. Just 1.43 seconds after the guide arrives, it sends Chrome the command to open it, without another prompt.
-
-<!-- demo:player -->
-
-The Mac is on the left. English prompts and recorded actions are on the right. Follow the cyan line for desktop actions and the purple line for background work.
-
-### Try a purchase order
-
-> “We need 12 chairs. Compare these three quotes in the background, including shipping. Fill in the quantity now, pick the cheapest one and just save a draft.”
-
-<img src="docs/figure/parallel.svg" width="100%" alt="The Mac enters 12 chairs while a background task compares totals of $816, $540 and $948. FlowDive enters the lowest total of $540 and saves a draft.">
-
-In the [purchase form test](docs/guide/en/examples.md#save-a-draft-in-the-local-form), the second supplier charged $42 per chair plus $36 for shipping. The saved form showed **12 chairs, 青竹 and $540**. The test recorded one save and zero submissions.
+**FlowDive is an open-source computer use agent for macOS.** Use voice or text to control your Mac and delegate longer tasks to background agents in the same conversation.
 
 ## ✨ Why FlowDive?
 
-| What happens | How FlowDive responds |
-| --- | --- |
-| You want to check shipping before it enters the total. | **[Shared control](docs/guide/en/workflow.md)** lets you say “Leave the amount blank for now.” FlowDive pauses pending actions. You can also take over with the keyboard or mouse. |
-| The quantity is clear, but comparing quotes takes time. | **[Delegation](docs/guide/en/tasks.md)** lets FlowDive check the quotes in the background while it fills in the quantity. The desktop only waits when it needs the total. |
-| An early instruction still matters after a long session. | **[Context compaction](docs/guide/en/context.md)** summarizes earlier constraints and progress in the background. New corrections and results stay intact. The original log stays on your Mac. |
-| Your team already uses a background execution framework. | Developers can [integrate another Background Harness](docs/guide/en/harness.md) through an adapter and keep the same desktop actions and task cards. |
+- **[Real-time interaction](docs/guide/en/workflow.md)** — Give new instructions, interrupt an action or take over with your mouse and keyboard.
+- **[Parallel execution](docs/guide/en/tasks.md)** — FlowDive continues operating desktop apps while background agents handle independent tasks.
+- **[Long-running sessions](docs/guide/en/context.md)** — FlowDive automatically summarizes earlier turns to preserve goals, decisions and unfinished work.
+- **[Local speech recognition](docs/guide/en/controls.md#talk-or-type)** — Your Mac transcribes speech locally. The model receives the instruction as text.
+- **[Extensible architecture](docs/guide/en/harness.md)** — Switch between models that support the Responses API or connect another Background Harness through an adapter.
 
 ## 🚀 Quick start
 
@@ -108,7 +91,7 @@ The **Background Harness** runs delegated tasks and compacts history. The contro
 
 ### Shared control and interruptions
 
-Fast looks at the current screen and picks one action. If it types the quantity, the Mac reports whether it sent the input. The next screenshot shows whether the field actually says 12. Slow review is off by default, so you can start without waiting for a planning pass.
+Fast looks at the current screen and picks one action. When it enters a value, the Mac reports whether it sent the input. Fast checks the next screenshot to see whether the field contains the expected value. Slow review is off by default.
 
 <img src="docs/figure/desktop.svg" width="100%" alt="Fast picks an action from a screenshot. The Mac checks and sends it, then captures the new screen. Speech pauses dispatch until a correction or a fresh observation.">
 
@@ -118,7 +101,7 @@ The Mac keeps listening for speech and physical input while the model is working
 
 ### How a long session gets shorter
 
-Imagine the order took many rounds of discussion. Once the latest Fast request reaches **40%** of the default one-million-token window, an authorized, read-only background task can summarize the visible history. The desktop can keep working.
+Once the latest Fast request reaches **40%** of the default one-million-token window, an authorized, read-only background task can summarize the visible history. The desktop can keep working.
 
 <img src="docs/figure/compaction.svg" width="100%" alt="At 40%, a worker summarizes a snapshot while new corrections and quote results accumulate. The next request keeps those events intact. At 90% the foreground waits for any pending summary.">
 
@@ -140,6 +123,24 @@ After **Esc** stops the foreground, a late result cannot restart desktop actions
 
 [Inspect task files, resume rules and cancellation](docs/guide/en/tasks.md) · [Run the examples](docs/guide/en/examples.md)
 
+## 🎬 Examples
+
+### One slide and a website, in parallel
+
+In the recording, FlowDive makes a PowerPoint slide about ReMe while a background task builds an interactive guide. After saving the slide, FlowDive waits 8 minutes 30 seconds. Just 1.43 seconds after the guide arrives, it sends Chrome the command to open it, without another prompt.
+
+<!-- demo:player -->
+
+The Mac is on the left. English prompts and recorded actions are on the right. Follow the cyan line for desktop actions and the purple line for background work.
+
+### Try a purchase order
+
+> “We need 12 chairs. Compare these three quotes in the background, including shipping. Fill in the quantity now, pick the cheapest one and just save a draft.”
+
+<img src="docs/figure/parallel.svg" width="100%" alt="The Mac enters 12 chairs while a background task compares totals of $816, $540 and $948. FlowDive enters the lowest total of $540 and saves a draft.">
+
+In the [purchase form test](docs/guide/en/examples.md#save-a-draft-in-the-local-form), the second supplier charged $42 per chair plus $36 for shipping. The saved form showed **12 chairs, 青竹 and $540**. The test recorded one save and zero submissions.
+
 ## 📰 Latest updates
 
 - **December 2026** · The Mac app now uses the [Responses API](docs/guide/en/settings.md#model-settings) throughout. [Voice input](docs/guide/en/controls.md#talk-or-type) runs on your Mac and needs no speech service key.
@@ -148,7 +149,7 @@ After **Esc** stops the foreground, a late result cannot restart desktop actions
 
 ## 🤝 Community and contributing
 
-[Report a bug](https://github.com/agentscope-ai/FlowDive/issues/new/choose) with a reproducible example, [discuss a feature](https://github.com/agentscope-ai/FlowDive/issues) or [send a pull request](CONTRIBUTING.md). Start with [the developer guide](docs/guide/en/develop.md) and [roadmap](ROADMAP.md). Use [private reporting](SECURITY.md) for security or privacy issues.
+[Report a bug](https://github.com/agentscope-ai/FlowDive/issues/new/choose) with a reproducible example, [discuss a feature](https://github.com/agentscope-ai/FlowDive/issues) or [send a pull request](CONTRIBUTING.md). Start with [the developer guide](docs/guide/en/develop.md) and [roadmap](ROADMAP.md).
 
 ## 📑 Research and experiments
 

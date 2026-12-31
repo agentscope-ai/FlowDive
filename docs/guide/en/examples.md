@@ -61,6 +61,10 @@ The [verification script](../../../scripts/word/document.py) reads the saved fil
 
 ## Save a draft in the local form
 
+> “We need 12 chairs. Compare the three quotes in the background, including shipping. Fill in the quantity now, pick the cheapest supplier and save a draft. Don’t submit it.”
+
+![The Mac enters the quantity while the background agent compares the three delivered prices.](../../figure/parallel.svg)
+
 ```bash
 source .env
 scripts/quotes/native.sh
